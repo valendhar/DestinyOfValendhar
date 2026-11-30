@@ -8,3 +8,6 @@ __pycache__/
 # Private design docs, never published
 _Docs/
 _builder/images/inbox/
+
+# New material library (private, never published)
+Textures/

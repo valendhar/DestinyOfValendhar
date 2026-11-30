@@ -64,6 +64,30 @@
             "Timber footbridges over brooks, ditches and mill races.",
             "Holzstege über Bäche, Gräben und Mühlgräben."
           ]
+        },
+        "Treen": {
+          "de": "Treen",
+          "en": "Treen",
+          "intro": [
+            "Turned and carved wooden bowls, cups, mortars, boxes, scoops and spoons.",
+            "Gedrechselte und geschnitzte Holzschalen, Becher, Mörser, Dosen, Schöpfer und Löffel."
+          ]
+        },
+        "Household": {
+          "de": "Hausrat",
+          "en": "Household",
+          "intro": [
+            "Hourglasses, brooms, brushes and small tools of the household.",
+            "Sanduhren, Besen, Bürsten und kleines Werkzeug des Haushalts."
+          ]
+        },
+        "Carts": {
+          "de": "Wagen",
+          "en": "Carts",
+          "intro": [
+            "Ladder wagons and handcarts with spoked wheels.",
+            "Leiterwagen und Handkarren mit Speichenrädern."
+          ]
         }
       }
     },
@@ -119,6 +143,38 @@
             "Forged floor stands for candles and lamps, with a pan on top and splayed legs.",
             "Geschmiedete Standleuchter für Kerzen und Lampen, mit Schale oben und gespreizten Beinen."
           ]
+        },
+        "Cookware": {
+          "de": "Kochgeschirr",
+          "en": "Cookware",
+          "intro": [
+            "Cast iron, brass and bell-metal cooking vessels for the hearth: cauldrons, bail pots, posnets and skillets on three legs.",
+            "Gusseisernes, messingnes und glockenbronzenes Kochgeschirr für die Herdstelle: Kessel, Henkeltöpfe, Tiegel und Pfannen auf drei Beinen."
+          ]
+        },
+        "Cutlery": {
+          "de": "Essbesteck",
+          "en": "Cutlery",
+          "intro": [
+            "Knives and two-tined forks with wooden, horn and bone handles.",
+            "Messer und zweizinkige Gabeln mit Holz-, Horn- und Beingriffen."
+          ]
+        },
+        "Keys": {
+          "de": "Schlüssel",
+          "en": "Keys",
+          "intro": [
+            "Forged iron keys with diamond, oval and heart-shaped bows and cut bits.",
+            "Geschmiedete Eisenschlüssel mit rauten-, oval- und herzförmigen Reiden und gefeilten Bärten."
+          ]
+        },
+        "WallArms": {
+          "de": "Wandarme",
+          "en": "Wall arms",
+          "intro": [
+            "Forged wall arms for basins and lamps.",
+            "Geschmiedete Wandarme für Becken und Lampen."
+          ]
         }
       }
     },
@@ -140,9 +196,169 @@
             "Joined cupboards, dressers and shelves for kitchens, halls and taverns.",
             "Gezimmerte Schränke, Anrichten und Regale für Küchen, Stuben und Schenken."
           ]
+        },
+        "Chairs": {
+          "de": "Stühle",
+          "en": "Chairs",
+          "tall": true,
+          "intro": [
+            "Joined and carved chairs, armchairs and settles for halls, studios and parlours.",
+            "Gezimmerte und geschnitzte Stühle, Armlehnstühle und Sitzbänke für Hallen, Werkstuben und Stuben."
+          ]
+        },
+        "Stools": {
+          "de": "Hocker",
+          "en": "Stools",
+          "tall": true,
+          "intro": [
+            "Joint stools and three-legged stools for kitchens, workshops and taverns.",
+            "Brett- und Dreibeinhocker für Küchen, Werkstätten und Schenken."
+          ]
+        },
+        "Stands": {
+          "de": "Ständer",
+          "en": "Stands",
+          "tall": true,
+          "intro": [
+            "Turned candle stands on tripod and cross feet.",
+            "Gedrechselte Kerzenständer auf Dreibein- und Kreuzfüßen."
+          ]
+        },
+        "Cradles": {
+          "de": "Wiegen",
+          "en": "Cradles",
+          "intro": [
+            "Rocking cradles for the nursery.",
+            "Schaukelwiegen für die Kinderstube."
+          ]
+        },
+        "Washstands": {
+          "de": "Waschtische",
+          "en": "Washstands",
+          "intro": [
+            "Washstands and lavabos with basins, from painted cottage pieces to swan-neck Empire stands.",
+            "Waschtische und Waschständer mit Becken, vom bemalten Bauernstück bis zum Empire-Ständer mit Schwanenhals."
+          ]
+        },
+        "DressingTables": {
+          "de": "Toilettentische",
+          "en": "Dressing tables",
+          "intro": [
+            "Dressing tables with swing mirrors, galleries, basins and drawers.",
+            "Toilettentische mit Schwenkspiegeln, Galerien, Becken und Schubladen."
+          ]
+        },
+        "Shelves": {
+          "de": "Etageren",
+          "en": "Shelves and étagères",
+          "intro": [
+            "Étagères, serving tables and dumbwaiters with two or three tiers.",
+            "Etageren, Serviertische und stumme Diener mit zwei oder drei Böden."
+          ]
+        },
+        "Settees": {
+          "de": "Sitzbänke und Sofas",
+          "en": "Settees",
+          "intro": [
+            "Canapés, méridiennes and two-seat settees.",
+            "Kanapees, Méridiennes und Zweisitzer."
+          ]
+        },
+        "Mirrors": {
+          "de": "Spiegel",
+          "en": "Mirrors",
+          "intro": [
+            "Cheval, toilet and shaving mirrors on stands and boxes.",
+            "Stand-, Tisch- und Rasierspiegel auf Gestellen und Kästen."
+          ]
+        },
+        "Beds": {
+          "de": "Betten",
+          "en": "Beds",
+          "intro": [
+            "Beds with scrolled and swan-neck ends.",
+            "Betten mit geschwungenen Kopfteilen und Schwanenhälsen."
+          ]
+        },
+        "Desks": {
+          "de": "Schreibtische",
+          "en": "Desks",
+          "intro": [
+            "Writing desks, lady's desks, cylinder bureaus and writing slopes.",
+            "Schreibtische, Damensekretäre, Zylinderbüros und Schreibpulte."
+          ]
         }
       },
       "en": "Furniture"
+    },
+    "Metalwork": {
+      "de": "Metallarbeiten",
+      "en": "Metalwork",
+      "types": {
+        "Pewter": {
+          "de": "Zinn",
+          "en": "Pewter",
+          "intro": [
+            "Pewter porringers, chamber pots and tableware.",
+            "Zinnnäpfe, Nachttöpfe und Tischgeschirr."
+          ]
+        },
+        "Candlesticks": {
+          "de": "Leuchter",
+          "en": "Candlesticks",
+          "tall": true,
+          "intro": [
+            "Turned brass pricket and socket candlesticks for altars, halls and tables.",
+            "Gedrechselte Messing-Dorn- und Tüllenleuchter für Altäre, Hallen und Tische."
+          ]
+        },
+        "Bells": {
+          "de": "Glocken",
+          "en": "Bells",
+          "intro": [
+            "Cast bronze bells, from house bells to a church bell with its clapper.",
+            "Gegossene Bronzeglocken, von der Hausglocke bis zur Kirchenglocke mit Klöppel."
+          ]
+        },
+        "Lamps": {
+          "de": "Lampen",
+          "en": "Lamps",
+          "intro": [
+            "Hanging oil lamps on chains.",
+            "Hängende Öllampen an Ketten."
+          ]
+        },
+        "Ewers": {
+          "de": "Kannen",
+          "en": "Ewers",
+          "intro": [
+            "Pewter and brass ewers and flagons with spouts and hinged lids.",
+            "Zinn- und Messingkannen mit Ausgüssen und Klappdeckeln."
+          ]
+        }
+      }
+    },
+    "Ceramics": {
+      "de": "Keramik",
+      "en": "Ceramics",
+      "types": {
+        "Jugs": {
+          "de": "Krüge",
+          "en": "Jugs",
+          "intro": [
+            "Creamware and faience jugs, some with pewter lids.",
+            "Steingut- und Fayencekrüge, manche mit Zinndeckel."
+          ]
+        },
+        "Pots": {
+          "de": "Töpfe",
+          "en": "Pots",
+          "intro": [
+            "Stoneware pots and three-legged cooking pots.",
+            "Steinzeugtöpfe und dreibeinige Kochtöpfe."
+          ]
+        }
+      }
     }
   },
   "pieces": [
@@ -3892,6 +4108,4477 @@
       "method": "blender-modelled",
       "note": "Trim-modelling rule: a plinth with curled bracket feet and a shallow arch, mouldings, a face frame with a muntin, two frame-and-panel doors with fielded panels, small butterfly hinges and a drop pull, a counter with a moulded edge, an open upper stage with thick front stiles, vertical back boards, a shelf with a moulded front and bead, a scalloped valance, a top board with a moulded edge, a waved crest at the back and side galleries with three spikes each (build_crested_dresser.py). 1.10 m wide over the case, assumed.",
       "cutout": "warm"
+    },
+    {
+      "id": "HI-Chair_Studio_01",
+      "mesh": "SM_HI_Chair_Studio_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Arts and Crafts studio chair with a three-scroll crest",
+        "Werkstattstuhl im Arts-and-Crafts-Stil mit Dreifach-Volutenkrone"
+      ],
+      "size_cm": [
+        70,
+        100,
+        126
+      ],
+      "method": "blender-modelled",
+      "note": "From a period pen drawing of a studio chair designed and made by A. W. Simpson of Kendal: a tall solid back board raked 18 degrees, waisted with ears at the arms and widening to rounded shoulders under a crest of three lobes, each carved with a raised spiral scroll; a seat of five boards on a thick front rail, sloping back; side frames that sweep down behind the seat to arched feet; square tapering front legs; flat arms that widen to a rounded paddle over the legs and rise to the back (build_studio_chair.py). Sizes assumed for a low lounging chair (the drawing has no scale): seat 38 cm, arms 60 cm, 1.26 m tall."
+    },
+    {
+      "id": "HI-Cookware_BailPot_01",
+      "mesh": "SM_HI_Cookware_BailPot_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Brass bail pot with straight sides and a cast band",
+        "Messing-Henkeltopf mit geraden Wänden und Gussband"
+      ],
+      "size_cm": [
+        35,
+        34,
+        48
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P00.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_BellyCauldron_01",
+      "mesh": "SM_HI_Cookware_BellyCauldron_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Brass cauldron with a round belly and a folded bail",
+        "Messingkessel mit rundem Bauch und umgelegtem Henkel"
+      ],
+      "size_cm": [
+        36,
+        41,
+        30
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P01.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_FlaredCauldron_01",
+      "mesh": "SM_HI_Cookware_FlaredCauldron_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Iron cauldron with a wide flared rim, c. 1700",
+        "Eisenkessel mit weit ausgestelltem Rand, um 1700"
+      ],
+      "size_cm": [
+        41,
+        42,
+        32
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P02.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_WaistedPot_01",
+      "mesh": "SM_HI_Cookware_WaistedPot_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Iron pot with waisted sides, a flared base band and bail",
+        "Eisentopf mit eingezogenen Wänden, ausgestelltem Fußband und Henkel"
+      ],
+      "size_cm": [
+        36,
+        34,
+        52
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P03.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_LiddedPot_01",
+      "mesh": "SM_HI_Cookware_LiddedPot_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Iron pot with a lid with a ring knob and a bail",
+        "Eisentopf mit Deckel mit Ringknauf und Henkel"
+      ],
+      "size_cm": [
+        36,
+        34,
+        40
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P04.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_LoopLidPot_01",
+      "mesh": "SM_HI_Cookware_LoopLidPot_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Brass pot with a loop-handled lid and a folded bail",
+        "Messingtopf mit Bügeldeckel und umgelegtem Henkel"
+      ],
+      "size_cm": [
+        37,
+        39,
+        35
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P05.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_PanPot_01",
+      "mesh": "SM_HI_Cookware_PanPot_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Brass pan-pot with tapering sides, loop ears and bail",
+        "Messing-Pfannentopf mit schrägen Wänden, Ösen und Henkel"
+      ],
+      "size_cm": [
+        38,
+        35,
+        48
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P06.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_IronPot_01",
+      "mesh": "SM_HI_Cookware_IronPot_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Iron cooking pot with straight sides, ears and bail",
+        "Eiserner Kochtopf mit geraden Wänden, Ösen und Henkel"
+      ],
+      "size_cm": [
+        39,
+        36,
+        52
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P07.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_ShallowPan_01",
+      "mesh": "SM_HI_Cookware_ShallowPan_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Wide shallow brass pan on short legs with a hanging bail",
+        "Weite flache Messingpfanne auf kurzen Füßen mit hängendem Henkel"
+      ],
+      "size_cm": [
+        41,
+        41,
+        14
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P08.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_Posnet_01",
+      "mesh": "SM_HI_Cookware_Posnet_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Bell-metal cauldron with two angular handles and a mid band",
+        "Glockenbronzener Kessel mit zwei eckigen Handhaben und Mittelband"
+      ],
+      "size_cm": [
+        42,
+        35,
+        31
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P09.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_HoofCauldron_01",
+      "mesh": "SM_HI_Cookware_HoofCauldron_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Bronze cauldron on tall hoofed legs with a folded bail",
+        "Bronzekessel auf hohen Huffüßen mit umgelegtem Henkel"
+      ],
+      "size_cm": [
+        46,
+        50,
+        38
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P10.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_RoundCauldron_01",
+      "mesh": "SM_HI_Cookware_RoundCauldron_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Round bronze cauldron on tall legs with paw feet and a folded bail",
+        "Runder Bronzekessel auf hohen Beinen mit Tatzenfüßen und umgelegtem Henkel"
+      ],
+      "size_cm": [
+        42,
+        45,
+        40
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P11.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_HandledCauldron_01",
+      "mesh": "SM_HI_Cookware_HandledCauldron_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Bronze cauldron with angular handles on tall legs",
+        "Bronzekessel mit eckigen Handhaben auf hohen Beinen"
+      ],
+      "size_cm": [
+        39,
+        39,
+        43
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P12.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_Skillet_01",
+      "mesh": "SM_HI_Cookware_Skillet_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Iron skillet on three tall legs with a long handle",
+        "Eiserner Tiegel auf drei hohen Beinen mit langem Stiel"
+      ],
+      "size_cm": [
+        56,
+        31,
+        63
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P13.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_Ladle_01",
+      "mesh": "SM_HI_Cookware_Ladle_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Small iron pan on three rod legs with a long hooked handle",
+        "Kleine Eisenpfanne auf drei Stablbeinen mit langem Hakenstiel"
+      ],
+      "size_cm": [
+        67,
+        22,
+        63
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P14.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_PosnetSmall_01",
+      "mesh": "SM_HI_Cookware_PosnetSmall_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Small bronze posnet on three legs with a straight handle",
+        "Kleiner Bronzetiegel auf drei Beinen mit geradem Stiel"
+      ],
+      "size_cm": [
+        51,
+        28,
+        18
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P15.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_FryingPan_01",
+      "mesh": "SM_HI_Cookware_FryingPan_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Iron frying pan on three tall rod legs with a long handle",
+        "Eiserne Bratpfanne auf drei hohen Stablbeinen mit langem Stiel"
+      ],
+      "size_cm": [
+        55,
+        34,
+        72
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P16.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_LongPan_01",
+      "mesh": "SM_HI_Cookware_LongPan_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Small iron pan with a very long handle and an eye",
+        "Kleine Eisenpfanne mit sehr langem Stiel und Öse"
+      ],
+      "size_cm": [
+        90,
+        18,
+        6
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P17.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Stand_ScrewCandlestand_01",
+      "mesh": "SM_HI_Stand_ScrewCandlestand_01",
+      "category": "Furniture",
+      "type": "Stands",
+      "name": [
+        "Wooden candle stand with a screw rod and a tripod base",
+        "Hölzerner Kerzenständer mit Schraubenstange und Dreibeinfuß"
+      ],
+      "size_cm": [
+        54,
+        47,
+        72
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P18.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Stool_Cricket_01",
+      "mesh": "SM_HI_Stool_Cricket_01",
+      "category": "Furniture",
+      "type": "Stools",
+      "name": [
+        "Three-legged cricket stool with an octagonal top and stretchers",
+        "Dreibeiniger Hocker mit achteckiger Platte und Streben"
+      ],
+      "size_cm": [
+        38,
+        36,
+        62
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P19.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Stool_Joint_01",
+      "mesh": "SM_HI_Stool_Joint_01",
+      "category": "Furniture",
+      "type": "Stools",
+      "name": [
+        "Oak joint stool with turned legs, bun feet, aprons and stretchers",
+        "Eichener Brettstuhl-Hocker mit gedrechselten Beinen, Kugelfüßen, Zargen und Streben"
+      ],
+      "size_cm": [
+        46,
+        30,
+        56
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P20.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Stand_CrossFoot_01",
+      "mesh": "SM_HI_Stand_CrossFoot_01",
+      "category": "Furniture",
+      "type": "Stands",
+      "name": [
+        "Turned candle stand on a cross foot with a round top",
+        "Gedrechselter Kerzenständer auf Kreuzfuß mit runder Platte"
+      ],
+      "size_cm": [
+        50,
+        50,
+        69
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/P21.jpg in _Docs/Kit/Historical/Ironwork/Cookware): turned body with a real wall, cast bands, legs, handles and lids as photographed, or the joined and turned parts of the stool or stand (build_props.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Table_Hutch_01",
+      "mesh": "SM_HI_Table_Hutch_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Pine table with an oval top over a box base on shoe feet",
+        "Kieferntisch mit ovaler Platte über einem Kastenfuß auf Kufen"
+      ],
+      "size_cm": [
+        12400,
+        8800,
+        7050
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q00.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Table_TavernDrawer_01",
+      "mesh": "SM_HI_Table_TavernDrawer_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Tavern table with a drawer, turned legs and low stretchers",
+        "Wirtshaustisch mit Schublade, gedrechselten Beinen und tiefen Streben"
+      ],
+      "size_cm": [
+        9000,
+        6400,
+        7000
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q01.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Table_OvalTavern_01",
+      "mesh": "SM_HI_Table_OvalTavern_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Oval-top tavern table with splayed turned legs and stretchers",
+        "Ovaler Wirtshaustisch mit gespreizten gedrechselten Beinen und Streben"
+      ],
+      "size_cm": [
+        8400,
+        6000,
+        6622
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q02.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Table_TavernVase_01",
+      "mesh": "SM_HI_Table_TavernVase_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Tavern table with a drawer, vase-turned legs and box stretchers",
+        "Wirtshaustisch mit Schublade, vasenförmig gedrechselten Beinen und Kastenstreben"
+      ],
+      "size_cm": [
+        8000,
+        5400,
+        6800
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q03.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Table_Trestle_01",
+      "mesh": "SM_HI_Table_Trestle_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Long pine trestle table with a wedged through stretcher",
+        "Langer Kiefernbocktisch mit verkeilter Durchgangsstrebe"
+      ],
+      "size_cm": [
+        18000,
+        5500,
+        7200
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q04.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Chair_CaneBack_01",
+      "mesh": "SM_HI_Chair_CaneBack_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Carved high-back chair with a cane back and seat",
+        "Geschnitzter Hochlehnstuhl mit Rohrgeflecht in Lehne und Sitz"
+      ],
+      "size_cm": [
+        5060,
+        4460,
+        12700
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q05.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Chair_Banister_01",
+      "mesh": "SM_HI_Chair_Banister_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Banister-back side chair with a rush seat",
+        "Stuhl mit Balusterlehne und Binsensitz"
+      ],
+      "size_cm": [
+        5060,
+        4260,
+        11300
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q06.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Chair_BanisterArm_01",
+      "mesh": "SM_HI_Chair_BanisterArm_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Banister-back armchair with scrolled arms and a rush seat",
+        "Armlehnstuhl mit Balusterlehne, geschwungenen Armlehnen und Binsensitz"
+      ],
+      "size_cm": [
+        7313,
+        5371,
+        12100
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q07.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Chair_Windsor_01",
+      "mesh": "SM_HI_Chair_Windsor_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Sack-back Windsor armchair",
+        "Windsor-Armlehnstuhl mit Bügellehne"
+      ],
+      "size_cm": [
+        5700,
+        4848,
+        11220
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q08.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Chair_HighChild_01",
+      "mesh": "SM_HI_Chair_HighChild_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Child's ladder-back high chair with arms and a foot rest",
+        "Kinderhochstuhl mit Leiterlehne, Armlehnen und Fußstütze"
+      ],
+      "size_cm": [
+        4913,
+        3770,
+        10000
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q09.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Household_HourglassOcto_01",
+      "mesh": "SM_HI_Household_HourglassOcto_01",
+      "category": "Woodwork",
+      "type": "Household",
+      "name": [
+        "Hourglass in an octagonal frame with turned pillars",
+        "Sanduhr in achteckigem Gestell mit gedrechselten Säulen"
+      ],
+      "size_cm": [
+        1663,
+        1663,
+        3000
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q10.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Household_HourglassRound_01",
+      "mesh": "SM_HI_Household_HourglassRound_01",
+      "category": "Woodwork",
+      "type": "Household",
+      "name": [
+        "Hourglass in a round frame with square pillars",
+        "Sanduhr in rundem Gestell mit Vierkantstäben"
+      ],
+      "size_cm": [
+        1497,
+        1497,
+        3000
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q11.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_Pestle_01",
+      "mesh": "SM_HI_Treen_Pestle_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Turned wooden pestle with a heavy head",
+        "Gedrechselter Holzstößel mit schwerem Kopf"
+      ],
+      "size_cm": [
+        4200,
+        920,
+        920
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q12.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Pewter_ChamberPot_01",
+      "mesh": "SM_HI_Pewter_ChamberPot_01",
+      "category": "Metalwork",
+      "type": "Pewter",
+      "name": [
+        "Pewter chamber pot with a scrolled handle",
+        "Zinnerner Nachttopf mit geschwungenem Henkel"
+      ],
+      "size_cm": [
+        2782,
+        2316,
+        1464
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q13.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_PowderHorn_01",
+      "mesh": "SM_HI_Treen_PowderHorn_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Powder horn with a turned wooden base plug",
+        "Pulverhorn mit gedrechseltem Holzboden"
+      ],
+      "size_cm": [
+        3470,
+        740,
+        1290
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q14.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Jug_Creamware_01",
+      "mesh": "SM_HI_Jug_Creamware_01",
+      "category": "Ceramics",
+      "type": "Jugs",
+      "name": [
+        "Creamware jug with a pouring lip",
+        "Steingut-Krug mit Ausguss"
+      ],
+      "size_cm": [
+        2257,
+        1760,
+        2120
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q15.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Jug_FaiencePewter_01",
+      "mesh": "SM_HI_Jug_FaiencePewter_01",
+      "category": "Ceramics",
+      "type": "Jugs",
+      "name": [
+        "Painted faience jug with a pewter lid",
+        "Bemalter Fayencekrug mit Zinndeckel"
+      ],
+      "size_cm": [
+        2040,
+        2040,
+        3760
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q16.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_Skimmer_01",
+      "mesh": "SM_HI_Cookware_Skimmer_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Brass skimmer with a long iron handle",
+        "Messing-Schaumlöffel mit langem Eisenstiel"
+      ],
+      "size_cm": [
+        7351,
+        1640,
+        1262
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q17.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_WarmingPan_01",
+      "mesh": "SM_HI_Cookware_WarmingPan_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Brass warming pan with a pierced lid and long handle",
+        "Messing-Wärmepfanne mit durchbrochenem Deckel und langem Stiel"
+      ],
+      "size_cm": [
+        8544,
+        2320,
+        1355
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q18.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Household_TapAuger_01",
+      "mesh": "SM_HI_Household_TapAuger_01",
+      "category": "Woodwork",
+      "type": "Household",
+      "name": [
+        "Wooden tap auger with a T handle",
+        "Hölzerner Zapfenbohrer mit Quergriff"
+      ],
+      "size_cm": [
+        3000,
+        2200,
+        640
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q19.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cradle_Rocking_01",
+      "mesh": "SM_HI_Cradle_Rocking_01",
+      "category": "Furniture",
+      "type": "Cradles",
+      "name": [
+        "Pine rocking cradle with knobbed corner posts",
+        "Kiefernwiege auf Kufen mit Knaufpfosten"
+      ],
+      "size_cm": [
+        9620,
+        6000,
+        5700
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q20.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Household_Broom_01",
+      "mesh": "SM_HI_Household_Broom_01",
+      "category": "Woodwork",
+      "type": "Household",
+      "name": [
+        "Straw broom on a long handle",
+        "Strohbesen mit langem Stiel"
+      ],
+      "size_cm": [
+        16000,
+        2300,
+        1035
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q21.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Household_HearthBrush_01",
+      "mesh": "SM_HI_Household_HearthBrush_01",
+      "category": "Woodwork",
+      "type": "Household",
+      "name": [
+        "Bound straw hearth brush with a hanging ring",
+        "Gebundener Strohherdbesen mit Aufhängering"
+      ],
+      "size_cm": [
+        3832,
+        1700,
+        680
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q22.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_EmberTongs_01",
+      "mesh": "SM_HI_Cookware_EmberTongs_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Iron ember tongs with loop handles",
+        "Eiserne Glutzange mit Schlaufengriffen"
+      ],
+      "size_cm": [
+        3730,
+        3680,
+        80
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q23.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cookware_PipeTongs_01",
+      "mesh": "SM_HI_Cookware_PipeTongs_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Iron pipe tongs with curled jaws",
+        "Eiserne Pfeifenzange mit eingerollten Backen"
+      ],
+      "size_cm": [
+        3569,
+        1412,
+        200
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q24.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_FootedBowl_01",
+      "mesh": "SM_HI_Treen_FootedBowl_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Turned bowl on a broad waisted foot",
+        "Gedrechselte Schale auf breitem eingezogenem Fuß"
+      ],
+      "size_cm": [
+        2320,
+        2320,
+        1306
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q25.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_LiddedBox_01",
+      "mesh": "SM_HI_Treen_LiddedBox_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Turned round box with its lid",
+        "Gedrechselte Runddose mit Deckel"
+      ],
+      "size_cm": [
+        3300,
+        1820,
+        800
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q26.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_RibbedMortar_01",
+      "mesh": "SM_HI_Treen_RibbedMortar_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Turned mortar with ribbed sides",
+        "Gedrechselter Mörser mit gerippten Wänden"
+      ],
+      "size_cm": [
+        1540,
+        1540,
+        1600
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q27.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_StaveBox_01",
+      "mesh": "SM_HI_Treen_StaveBox_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Stave-built box with hoops and a carved lid with a knob",
+        "Gedaubte Dose mit Reifen und geschnitztem Deckel mit Knauf"
+      ],
+      "size_cm": [
+        4561,
+        2451,
+        1600
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q28.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_GobletMortar_01",
+      "mesh": "SM_HI_Treen_GobletMortar_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Turned goblet mortar on a stem and foot",
+        "Gedrechselter Pokalmörser auf Schaft und Fuß"
+      ],
+      "size_cm": [
+        1750,
+        1750,
+        2100
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q29.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_Beaker_01",
+      "mesh": "SM_HI_Treen_Beaker_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Turned wooden beaker with a footed base",
+        "Gedrechselter Holzbecher mit Standring"
+      ],
+      "size_cm": [
+        1320,
+        1320,
+        1700
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q30.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_BowlSpoon_01",
+      "mesh": "SM_HI_Treen_BowlSpoon_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Shallow wooden bowl with a carved spoon",
+        "Flache Holzschale mit geschnitztem Löffel"
+      ],
+      "size_cm": [
+        3600,
+        3600,
+        1500
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q31.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_Bowl_A_01",
+      "mesh": "SM_HI_Treen_Bowl_A_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Turned wooden bowl, wide",
+        "Gedrechselte Holzschale, weit"
+      ],
+      "size_cm": [
+        3800,
+        3800,
+        1200
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q32.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_Bowl_B_01",
+      "mesh": "SM_HI_Treen_Bowl_B_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Turned wooden dish, shallow",
+        "Gedrechselte Holzschüssel, flach"
+      ],
+      "size_cm": [
+        4000,
+        4000,
+        900
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q33.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_Bowl_C_01",
+      "mesh": "SM_HI_Treen_Bowl_C_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Turned wooden bowl with a straight flaring wall",
+        "Gedrechselte Holzschale mit gerader ausgestellter Wand"
+      ],
+      "size_cm": [
+        3400,
+        3400,
+        1200
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q34.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_Bowl_Round_01",
+      "mesh": "SM_HI_Treen_Bowl_Round_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Deep round burl bowl with an inturned rim",
+        "Tiefe runde Maserholzschale mit eingezogenem Rand"
+      ],
+      "size_cm": [
+        2480,
+        2480,
+        1800
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q35.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_Bowl_D_01",
+      "mesh": "SM_HI_Treen_Bowl_D_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Turned wooden bowl with a narrow foot",
+        "Gedrechselte Holzschale mit schmalem Fuß"
+      ],
+      "size_cm": [
+        3000,
+        3000,
+        1200
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q36.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_Bowl_E_01",
+      "mesh": "SM_HI_Treen_Bowl_E_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Hand-carved wooden bowl, deep",
+        "Handgeschnitzte Holzschale, tief"
+      ],
+      "size_cm": [
+        3400,
+        3400,
+        1300
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q37.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_Bowl_Burl_01",
+      "mesh": "SM_HI_Treen_Bowl_Burl_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Burl wooden bowl with a rounded body",
+        "Maserholzschale mit rundem Körper"
+      ],
+      "size_cm": [
+        3492,
+        3492,
+        1400
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q38.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_Dipper_01",
+      "mesh": "SM_HI_Treen_Dipper_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Wooden dipper with an upright flat handle",
+        "Holzschöpfer mit aufrechtem Flachgriff"
+      ],
+      "size_cm": [
+        1795,
+        1680,
+        2402
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q39.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_Bailer_01",
+      "mesh": "SM_HI_Treen_Bailer_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Carved wooden scoop with a short handle",
+        "Geschnitzte Holzschaufel mit kurzem Griff"
+      ],
+      "size_cm": [
+        3445,
+        2400,
+        1389
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q40.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_LiddedPorringer_01",
+      "mesh": "SM_HI_Treen_LiddedPorringer_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Lidded wooden porringer with a knob and lug handle",
+        "Holz-Napf mit Deckel, Knauf und Griffleiste"
+      ],
+      "size_cm": [
+        2940,
+        2080,
+        2220
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q41.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_Trough_01",
+      "mesh": "SM_HI_Treen_Trough_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Oval carved trough with a loop handle",
+        "Ovaler geschnitzter Trog mit Ringgriff"
+      ],
+      "size_cm": [
+        3575,
+        1761,
+        1000
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q42.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Pewter_Porringer_01",
+      "mesh": "SM_HI_Pewter_Porringer_01",
+      "category": "Metalwork",
+      "type": "Pewter",
+      "name": [
+        "Pewter porringer with a pierced handle",
+        "Zinnnapf mit durchbrochenem Griff"
+      ],
+      "size_cm": [
+        2532,
+        1464,
+        505
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q43.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cutlery_Knife_A_01",
+      "mesh": "SM_HI_Cutlery_Knife_A_01",
+      "category": "Ironwork",
+      "type": "Cutlery",
+      "name": [
+        "Table knife with a round-ended blade and wooden handle",
+        "Tischmesser mit abgerundeter Klinge und Holzgriff"
+      ],
+      "size_cm": [
+        2620,
+        250,
+        240
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q44.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cutlery_Fork_A_01",
+      "mesh": "SM_HI_Cutlery_Fork_A_01",
+      "category": "Ironwork",
+      "type": "Cutlery",
+      "name": [
+        "Two-tined fork with a long wooden handle",
+        "Zweizinkige Gabel mit langem Holzgriff"
+      ],
+      "size_cm": [
+        2100,
+        240,
+        240
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q45.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cutlery_Knife_B_01",
+      "mesh": "SM_HI_Cutlery_Knife_B_01",
+      "category": "Ironwork",
+      "type": "Cutlery",
+      "name": [
+        "Table knife with a curved blade and horn handle",
+        "Tischmesser mit gebogener Klinge und Horngriff"
+      ],
+      "size_cm": [
+        2320,
+        250,
+        240
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q46.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_Spoon_A_01",
+      "mesh": "SM_HI_Treen_Spoon_A_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Carved wooden spoon, oval bowl",
+        "Geschnitzter Holzlöffel, ovale Laffe"
+      ],
+      "size_cm": [
+        2228,
+        460,
+        192
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q47.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_Spoon_B_01",
+      "mesh": "SM_HI_Treen_Spoon_B_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Carved wooden spoon with a broad bowl",
+        "Geschnitzter Holzlöffel mit breiter Laffe"
+      ],
+      "size_cm": [
+        2532,
+        540,
+        219
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q48.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_Spoon_Horn_01",
+      "mesh": "SM_HI_Treen_Spoon_Horn_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Horn spoon with a tapering handle",
+        "Hornlöffel mit spitz zulaufendem Stiel"
+      ],
+      "size_cm": [
+        2023,
+        360,
+        165
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q49.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_Spoon_C_01",
+      "mesh": "SM_HI_Treen_Spoon_C_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Carved wooden spoon, short",
+        "Geschnitzter Holzlöffel, kurz"
+      ],
+      "size_cm": [
+        1929,
+        460,
+        205
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q50.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_Spoon_D_01",
+      "mesh": "SM_HI_Treen_Spoon_D_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Carved wooden spoon with a straight handle",
+        "Geschnitzter Holzlöffel mit geradem Stiel"
+      ],
+      "size_cm": [
+        2028,
+        440,
+        192
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q51.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Treen_Spoon_E_01",
+      "mesh": "SM_HI_Treen_Spoon_E_01",
+      "category": "Woodwork",
+      "type": "Treen",
+      "name": [
+        "Long carved wooden spoon",
+        "Langer geschnitzter Holzlöffel"
+      ],
+      "size_cm": [
+        2426,
+        420,
+        178
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q52.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cutlery_Fork_B_01",
+      "mesh": "SM_HI_Cutlery_Fork_B_01",
+      "category": "Ironwork",
+      "type": "Cutlery",
+      "name": [
+        "Two-tined fork with a curved antler handle",
+        "Zweizinkige Gabel mit gebogenem Geweihgriff"
+      ],
+      "size_cm": [
+        2230,
+        396,
+        160
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q53.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Cutlery_Knife_C_01",
+      "mesh": "SM_HI_Cutlery_Knife_C_01",
+      "category": "Ironwork",
+      "type": "Cutlery",
+      "name": [
+        "Table knife with a long blade and ribbed bone handle",
+        "Tischmesser mit langer Klinge und geripptem Beingriff"
+      ],
+      "size_cm": [
+        2820,
+        250,
+        240
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/Q54.jpg in _Docs/Kit/Historical/Woodwork/Treen), modelled part by part or turned from the photographed profile (build_household.py). Sizes assumed, the photo has no scale."
+    },
+    {
+      "id": "HI-Key_Diamond_01",
+      "mesh": "SM_HI_Key_Diamond_01",
+      "category": "Ironwork",
+      "type": "Keys",
+      "name": [
+        "Iron key with a diamond bow and a double bit",
+        "Eisenschlüssel mit Rautenreide und Doppelbart"
+      ],
+      "size_cm": [
+        1700,
+        522,
+        60
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R05.jpg in _Docs/Kit/Historical/Metalwork/Pewter): traced outline, flat forged iron (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Key_Oval_01",
+      "mesh": "SM_HI_Key_Oval_01",
+      "category": "Ironwork",
+      "type": "Keys",
+      "name": [
+        "Iron key with an oval bow and a pin end",
+        "Eisenschlüssel mit ovaler Reide und Dornende"
+      ],
+      "size_cm": [
+        1900,
+        553,
+        60
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R06.jpg in _Docs/Kit/Historical/Metalwork/Pewter): traced outline, flat forged iron (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Key_Heart_01",
+      "mesh": "SM_HI_Key_Heart_01",
+      "category": "Ironwork",
+      "type": "Keys",
+      "name": [
+        "Iron key with a heart-shaped bow",
+        "Eisenschlüssel mit herzförmiger Reide"
+      ],
+      "size_cm": [
+        1600,
+        483,
+        60
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R07.jpg in _Docs/Kit/Historical/Metalwork/Pewter): traced outline, flat forged iron (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Pewter_Ewer_Footed_01",
+      "mesh": "SM_HI_Pewter_Ewer_Footed_01",
+      "category": "Metalwork",
+      "type": "Pewter",
+      "name": [
+        "Pewter ewer with a cup-shaped body on a stem and foot",
+        "Zinnkanne mit becherförmigem Körper auf Schaft und Fuß"
+      ],
+      "size_cm": [
+        1513,
+        1327,
+        3200
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R08.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Pewter_Flagon_BallFeet_01",
+      "mesh": "SM_HI_Pewter_Flagon_BallFeet_01",
+      "category": "Metalwork",
+      "type": "Pewter",
+      "name": [
+        "Tall pewter flagon on three feet with a figure finial",
+        "Hohe Zinnkanne auf drei Füßen mit Figurenaufsatz"
+      ],
+      "size_cm": [
+        1586,
+        1489,
+        3662
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R09.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Pewter_Ewer_Lion_A_01",
+      "mesh": "SM_HI_Pewter_Ewer_Lion_A_01",
+      "category": "Metalwork",
+      "type": "Pewter",
+      "name": [
+        "Pewter baluster ewer with a lion-mask ring on a stemmed foot",
+        "Zinn-Balusterkanne mit Löwenmaske und Ring auf Schaftfuß"
+      ],
+      "size_cm": [
+        1374,
+        1304,
+        4200
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R10.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Pewter_Flagon_Beak_A_01",
+      "mesh": "SM_HI_Pewter_Flagon_Beak_A_01",
+      "category": "Metalwork",
+      "type": "Pewter",
+      "name": [
+        "Tall pewter beaked flagon with a stepped finial",
+        "Hohe Zinn-Schnabelkanne mit gestuftem Aufsatz"
+      ],
+      "size_cm": [
+        2455,
+        2340,
+        4500
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R11.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Pewter_Ewer_Lion_B_01",
+      "mesh": "SM_HI_Pewter_Ewer_Lion_B_01",
+      "category": "Metalwork",
+      "type": "Pewter",
+      "name": [
+        "Pewter baluster ewer with a lion-mask ring and figure finial",
+        "Zinn-Balusterkanne mit Löwenmaske, Ring und Figurenaufsatz"
+      ],
+      "size_cm": [
+        1256,
+        1250,
+        4200
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R12.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Pewter_Flagon_Beak_B_01",
+      "mesh": "SM_HI_Pewter_Flagon_Beak_B_01",
+      "category": "Metalwork",
+      "type": "Pewter",
+      "name": [
+        "Pewter beaked flagon with a curled handle",
+        "Zinn-Schnabelkanne mit geschwungenem Henkel"
+      ],
+      "size_cm": [
+        2654,
+        2008,
+        4000
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R13.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Pewter_Flagon_Beak_C_01",
+      "mesh": "SM_HI_Pewter_Flagon_Beak_C_01",
+      "category": "Metalwork",
+      "type": "Pewter",
+      "name": [
+        "Pewter beaked flagon with a bell-shaped body",
+        "Zinn-Schnabelkanne mit glockenförmigem Körper"
+      ],
+      "size_cm": [
+        2645,
+        2009,
+        4000
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R14.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Pewter_Flask_Square_A_01",
+      "mesh": "SM_HI_Pewter_Flask_Square_A_01",
+      "category": "Metalwork",
+      "type": "Pewter",
+      "name": [
+        "Square pewter screw flask with a spout and a ring handle",
+        "Vierkantige Zinn-Schraubflasche mit Ausguss und Ringgriff"
+      ],
+      "size_cm": [
+        1090,
+        835,
+        2578
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R15.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Pewter_Flagon_Beak_D_01",
+      "mesh": "SM_HI_Pewter_Flagon_Beak_D_01",
+      "category": "Metalwork",
+      "type": "Pewter",
+      "name": [
+        "Pewter beaked flagon on three ball feet",
+        "Zinn-Schnabelkanne auf drei Kugelfüßen"
+      ],
+      "size_cm": [
+        2296,
+        2007,
+        3851
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R16.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Pewter_Caddy_Hex_01",
+      "mesh": "SM_HI_Pewter_Caddy_Hex_01",
+      "category": "Metalwork",
+      "type": "Pewter",
+      "name": [
+        "Hexagonal pewter canister with a moulded cornice and ring handle",
+        "Sechseckige Zinndose mit profiliertem Gesims und Ringgriff"
+      ],
+      "size_cm": [
+        1552,
+        1792,
+        2574
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R17.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Pewter_Flask_Square_B_01",
+      "mesh": "SM_HI_Pewter_Flask_Square_B_01",
+      "category": "Metalwork",
+      "type": "Pewter",
+      "name": [
+        "Square pewter flask with a screw cap and ring handle",
+        "Vierkantige Zinnflasche mit Schraubdeckel und Ringgriff"
+      ],
+      "size_cm": [
+        820,
+        820,
+        2493
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R18.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Pewter_CoffeePot_Fluted_A_01",
+      "mesh": "SM_HI_Pewter_CoffeePot_Fluted_A_01",
+      "category": "Metalwork",
+      "type": "Pewter",
+      "name": [
+        "Fluted pewter coffee pot with an S-spout and strap handle",
+        "Gerippte Zinn-Kaffeekanne mit S-Ausguss und Bandhenkel"
+      ],
+      "size_cm": [
+        2344,
+        1517,
+        2567
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R19.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Pewter_Canister_Hex_01",
+      "mesh": "SM_HI_Pewter_Canister_Hex_01",
+      "category": "Metalwork",
+      "type": "Pewter",
+      "name": [
+        "Hexagonal pewter canister with a bud finial",
+        "Sechseckige Zinndose mit Knospenaufsatz"
+      ],
+      "size_cm": [
+        999,
+        1154,
+        2600
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R20.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Pewter_Box_Ring_01",
+      "mesh": "SM_HI_Pewter_Box_Ring_01",
+      "category": "Metalwork",
+      "type": "Pewter",
+      "name": [
+        "Pewter box with a ring handle and hasp",
+        "Zinnkasten mit Ringgriff und Überwurf"
+      ],
+      "size_cm": [
+        3000,
+        1870,
+        2420
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R21.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Pewter_Flagon_Small_01",
+      "mesh": "SM_HI_Pewter_Flagon_Small_01",
+      "category": "Metalwork",
+      "type": "Pewter",
+      "name": [
+        "Small pewter flagon with a lip and thumb-piece",
+        "Kleine Zinnkanne mit Lippe und Daumenrast"
+      ],
+      "size_cm": [
+        1925,
+        1347,
+        2141
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R22.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Pewter_CoffeePot_Fluted_B_01",
+      "mesh": "SM_HI_Pewter_CoffeePot_Fluted_B_01",
+      "category": "Metalwork",
+      "type": "Pewter",
+      "name": [
+        "Fluted pewter coffee pot with a knopped lid",
+        "Gerippte Zinn-Kaffeekanne mit Knaufdeckel"
+      ],
+      "size_cm": [
+        2253,
+        1465,
+        2800
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R23.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Candlestick_Pricket_A_01",
+      "mesh": "SM_HI_Candlestick_Pricket_A_01",
+      "category": "Metalwork",
+      "type": "Candlesticks",
+      "name": [
+        "Brass pricket candlestick with an urn knop and domed foot",
+        "Messing-Dornleuchter mit Urnennodus und gewölbtem Fuß"
+      ],
+      "size_cm": [
+        1600,
+        1600,
+        6000
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R24.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Candlestick_Pricket_B_01",
+      "mesh": "SM_HI_Candlestick_Pricket_B_01",
+      "category": "Metalwork",
+      "type": "Candlesticks",
+      "name": [
+        "Brass pricket candlestick with a baluster stem and stepped foot",
+        "Messing-Dornleuchter mit Balusterschaft und gestuftem Fuß"
+      ],
+      "size_cm": [
+        1632,
+        1632,
+        5500
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R25.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Candlestick_Tripod_01",
+      "mesh": "SM_HI_Candlestick_Tripod_01",
+      "category": "Metalwork",
+      "type": "Candlesticks",
+      "name": [
+        "Brass candlestick with a socket, drip pan and scrolled tripod base",
+        "Messingleuchter mit Tülle, Tropfschale und Volutendreifuß"
+      ],
+      "size_cm": [
+        2365,
+        2048,
+        5812
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R26.jpg in _Docs/Kit/Historical/Metalwork/Pewter): turned profile measured on the photo, with handles, spouts, lids and feet as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Stool_XFrame_01",
+      "mesh": "SM_HI_Stool_XFrame_01",
+      "category": "Furniture",
+      "type": "Stools",
+      "name": [
+        "X-frame stool with scrolled ends and rosettes",
+        "X-Hocker mit Volutenenden und Rosetten"
+      ],
+      "size_cm": [
+        6944,
+        4600,
+        5172
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R27.jpg in _Docs/Kit/Historical/Metalwork/Pewter): curved X legs, rails, back and leather sling as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_Dante_A_01",
+      "mesh": "SM_HI_Chair_Dante_A_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Dante chair with leather seat and back on paw feet",
+        "Dante-Stuhl mit Ledersitz und -lehne auf Tatzenfüßen"
+      ],
+      "size_cm": [
+        6944,
+        6098,
+        8272
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R28.jpg in _Docs/Kit/Historical/Metalwork/Pewter): curved X legs, rails, back and leather sling as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_Dante_B_01",
+      "mesh": "SM_HI_Chair_Dante_B_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Dante chair with leather seat and back on runners",
+        "Dante-Stuhl mit Ledersitz und -lehne auf Kufen"
+      ],
+      "size_cm": [
+        6944,
+        6450,
+        8300
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R29.jpg in _Docs/Kit/Historical/Metalwork/Pewter): curved X legs, rails, back and leather sling as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_XFrame_01",
+      "mesh": "SM_HI_Chair_XFrame_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Folding X-frame chair with straight legs and a shaped back board",
+        "Klappstuhl mit geraden gekreuzten Beinen und geschweiftem Lehnbrett"
+      ],
+      "size_cm": [
+        6800,
+        6016,
+        8825
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R30.jpg in _Docs/Kit/Historical/Metalwork/Pewter): curved X legs, rails, back and leather sling as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_Dante_C_01",
+      "mesh": "SM_HI_Chair_Dante_C_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Small Dante chair with a carved back and runners",
+        "Kleiner Dante-Stuhl mit geschnitzter Lehne und Kufen"
+      ],
+      "size_cm": [
+        6344,
+        6050,
+        7900
+      ],
+      "method": "blender-modelled",
+      "note": "From a period photograph (ref/R31.jpg in _Docs/Kit/Historical/Metalwork/Pewter): curved X legs, rails, back and leather sling as parts (build_batch3.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-WallArm_Basin_01",
+      "mesh": "SM_HI_WallArm_Basin_01",
+      "category": "Ironwork",
+      "type": "WallArms",
+      "name": [
+        "Twisted iron wall arm holding a copper basin",
+        "Gedrehter Eisenwandarm mit Kupferbecken"
+      ],
+      "size_cm": [
+        7298,
+        2556,
+        6805
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S000.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Washstand_White_01",
+      "mesh": "SM_HI_Washstand_White_01",
+      "category": "Furniture",
+      "type": "Washstands",
+      "name": [
+        "Painted washstand with arched gallery and mirror",
+        "Weiß gefasster Waschtisch mit Bogenaufsatz und Spiegel"
+      ],
+      "size_cm": [
+        6000,
+        4200,
+        14324
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S001.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Stand_Lectern_01",
+      "mesh": "SM_HI_Stand_Lectern_01",
+      "category": "Furniture",
+      "type": "Stands",
+      "name": [
+        "Folding X-frame lectern with turned stretchers",
+        "Klapppult mit gekreuzten Beinen und gedrechselten Streben"
+      ],
+      "size_cm": [
+        5680,
+        7508,
+        13326
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S002.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Stand_Pedestal_01",
+      "mesh": "SM_HI_Stand_Pedestal_01",
+      "category": "Furniture",
+      "type": "Stands",
+      "name": [
+        "Tall tapering pedestal stand with a carved apron",
+        "Hoher verjüngter Ständer mit geschnitzter Zarge"
+      ],
+      "size_cm": [
+        4400,
+        4400,
+        10700
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S003.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Stand_Octagonal_01",
+      "mesh": "SM_HI_Stand_Octagonal_01",
+      "category": "Furniture",
+      "type": "Stands",
+      "name": [
+        "Octagonal stand on four columns and plinths",
+        "Achteckiger Ständer auf vier Säulen mit Sockeln"
+      ],
+      "size_cm": [
+        4065,
+        4065,
+        9600
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S004.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Bell_Loop_01",
+      "mesh": "SM_HI_Bell_Loop_01",
+      "category": "Metalwork",
+      "type": "Bells",
+      "name": [
+        "Bronze bell with a looped crown",
+        "Bronzeglocke mit Henkelkrone"
+      ],
+      "size_cm": [
+        4400,
+        4400,
+        4547
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S005.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Bell_Cap_01",
+      "mesh": "SM_HI_Bell_Cap_01",
+      "category": "Metalwork",
+      "type": "Bells",
+      "name": [
+        "Bronze bell with a cap and ring",
+        "Bronzeglocke mit Haube und Öse"
+      ],
+      "size_cm": [
+        4800,
+        4800,
+        4409
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S006.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Lamp_Hanging_01",
+      "mesh": "SM_HI_Lamp_Hanging_01",
+      "category": "Metalwork",
+      "type": "Lamps",
+      "name": [
+        "Brass hanging lamp on three chains",
+        "Messing-Hängelampe an drei Ketten"
+      ],
+      "size_cm": [
+        3262,
+        3340,
+        11541
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S007.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Bell_Church_01",
+      "mesh": "SM_HI_Bell_Church_01",
+      "category": "Metalwork",
+      "type": "Bells",
+      "name": [
+        "Church bell with a six-arm crown and clapper",
+        "Kirchenglocke mit sechsarmiger Krone und Klöppel"
+      ],
+      "size_cm": [
+        6000,
+        6000,
+        7340
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S008.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_Westphalian_01",
+      "mesh": "SM_HI_Chair_Westphalian_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Westphalian triangular turned chair",
+        "Westfälischer Dreibein-Drechselstuhl"
+      ],
+      "size_cm": [
+        6000,
+        3760,
+        10700
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S009.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_Egerland_01",
+      "mesh": "SM_HI_Chair_Egerland_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Egerland peasant chair with a plank seat and spindle back",
+        "Egerländer Bauernstuhl mit Brettsitz und Spindellehne"
+      ],
+      "size_cm": [
+        5752,
+        4421,
+        7644
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S010.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Washstand_SwanNeck_01",
+      "mesh": "SM_HI_Washstand_SwanNeck_01",
+      "category": "Furniture",
+      "type": "Washstands",
+      "name": [
+        "Round washstand on swan-neck legs",
+        "Runder Waschständer mit Schwanenhalsbeinen"
+      ],
+      "size_cm": [
+        4062,
+        4101,
+        9323
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S011.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-DressingTable_Toilette_01",
+      "mesh": "SM_HI_DressingTable_Toilette_01",
+      "category": "Furniture",
+      "type": "DressingTables",
+      "name": [
+        "Dressing table with a gallery, open drawer, basin and swing mirror",
+        "Toilettentisch mit Galerie, offener Schublade, Becken und Schwenkspiegel"
+      ],
+      "size_cm": [
+        8000,
+        7790,
+        12935
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S012.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Armchair_Wing_01",
+      "mesh": "SM_HI_Armchair_Wing_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Wing armchair frame with scrolled arms",
+        "Ohrensesselgestell mit geschwungenen Armlehnen"
+      ],
+      "size_cm": [
+        7886,
+        8473,
+        11140
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S013.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Armchair_Bergere_01",
+      "mesh": "SM_HI_Armchair_Bergere_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Armchair frame with rolled crest and scrolled arms",
+        "Sesselgestell mit gerollter Lehne und geschwungenen Armlehnen"
+      ],
+      "size_cm": [
+        6898,
+        7970,
+        10320
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S014.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_Bouillotte_01",
+      "mesh": "SM_HI_Table_Bouillotte_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Demi-lune table on ring-turned legs",
+        "Halbrunder Tisch auf ringgedrechselten Beinen"
+      ],
+      "size_cm": [
+        9000,
+        4500,
+        7200
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S015.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_PedestalScroll_01",
+      "mesh": "SM_HI_Table_PedestalScroll_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Round marble-top pedestal table on scroll feet",
+        "Runder Säulentisch mit Marmorplatte auf Volutenfüßen"
+      ],
+      "size_cm": [
+        9000,
+        9000,
+        7400
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S016.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_PedestalPaw_01",
+      "mesh": "SM_HI_Table_PedestalPaw_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Round marble-top pedestal table on paw feet",
+        "Runder Säulentisch mit Marmorplatte auf Tatzenfüßen"
+      ],
+      "size_cm": [
+        9600,
+        9600,
+        7406
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S017.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Shelf_Console_01",
+      "mesh": "SM_HI_Shelf_Console_01",
+      "category": "Furniture",
+      "type": "Shelves",
+      "name": [
+        "Three-tier étagère with a galleried top and drawer",
+        "Dreistöckige Etagere mit Galerie und Schublade"
+      ],
+      "size_cm": [
+        11000,
+        4200,
+        9900
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S018.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Shelf_Etagere_01",
+      "mesh": "SM_HI_Shelf_Etagere_01",
+      "category": "Furniture",
+      "type": "Shelves",
+      "name": [
+        "Three-tier étagère with ring-turned posts",
+        "Dreistöckige Etagere mit ringgedrechselten Pfosten"
+      ],
+      "size_cm": [
+        11000,
+        4000,
+        9900
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S019.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Settee_Canape_01",
+      "mesh": "SM_HI_Settee_Canape_01",
+      "category": "Furniture",
+      "type": "Settees",
+      "name": [
+        "Canapé frame with scrolled arms",
+        "Kanapee-Gestell mit Volutenarmlehnen"
+      ],
+      "size_cm": [
+        20207,
+        7542,
+        9574
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S020.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cupboard_Secretaire_01",
+      "mesh": "SM_HI_Cupboard_Secretaire_01",
+      "category": "Furniture",
+      "type": "Cupboards",
+      "name": [
+        "Secrétaire à abattant with the fall front open",
+        "Sekretär mit geöffneter Schreibklappe"
+      ],
+      "size_cm": [
+        10100,
+        8350,
+        14750
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S021.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-DressingTable_Console_01",
+      "mesh": "SM_HI_DressingTable_Console_01",
+      "category": "Furniture",
+      "type": "DressingTables",
+      "name": [
+        "Dressing table on scroll consoles with an oval swing mirror",
+        "Toilettentisch auf Volutenkonsolen mit ovalem Schwenkspiegel"
+      ],
+      "size_cm": [
+        9000,
+        7790,
+        12535
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S022.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Armchair_Open_A_01",
+      "mesh": "SM_HI_Armchair_Open_A_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Armchair frame with an open back and scrolled arms",
+        "Sesselgestell mit offener Lehne und Volutenarmlehnen"
+      ],
+      "size_cm": [
+        7486,
+        7873,
+        10139
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S023.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Armchair_Open_B_01",
+      "mesh": "SM_HI_Armchair_Open_B_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Armchair frame with rosette scrolls",
+        "Sesselgestell mit Rosettenvoluten"
+      ],
+      "size_cm": [
+        7486,
+        8073,
+        10545
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S024.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_Gondola_01",
+      "mesh": "SM_HI_Chair_Gondola_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Gondola chair with a solid curved back",
+        "Gondelstuhl mit geschlossener gebogener Lehne"
+      ],
+      "size_cm": [
+        6119,
+        6574,
+        8304
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S025.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_TwoRail_01",
+      "mesh": "SM_HI_Chair_TwoRail_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Chair frame with a scrolled crest and two rails",
+        "Stuhlgestell mit gerollter Lehne und zwei Querstreben"
+      ],
+      "size_cm": [
+        5919,
+        6814,
+        8955
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S026.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_Splat_01",
+      "mesh": "SM_HI_Chair_Splat_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Chair frame with a wide crest and vase splat",
+        "Stuhlgestell mit breiter Lehne und Vasenbrett"
+      ],
+      "size_cm": [
+        5919,
+        6504,
+        8904
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S027.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Mirror_Shaving_01",
+      "mesh": "SM_HI_Mirror_Shaving_01",
+      "category": "Furniture",
+      "type": "Mirrors",
+      "name": [
+        "Shaving stand with a round swing mirror on a tripod",
+        "Rasierständer mit rundem Schwenkspiegel auf Dreifuß"
+      ],
+      "size_cm": [
+        5032,
+        4358,
+        14452
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S028.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_WorkLid_01",
+      "mesh": "SM_HI_Table_WorkLid_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Work table on X legs with the lid and drawer open",
+        "Nähtisch auf gekreuzten Beinen mit offenem Deckel und Schublade"
+      ],
+      "size_cm": [
+        6000,
+        6939,
+        11385
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S029.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Mirror_Psyche_01",
+      "mesh": "SM_HI_Mirror_Psyche_01",
+      "category": "Furniture",
+      "type": "Mirrors",
+      "name": [
+        "Cheval mirror between turned posts",
+        "Standspiegel zwischen gedrechselten Säulen"
+      ],
+      "size_cm": [
+        9400,
+        4800,
+        17480
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S030.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cupboard_SecretaireRosewood_01",
+      "mesh": "SM_HI_Cupboard_SecretaireRosewood_01",
+      "category": "Furniture",
+      "type": "Cupboards",
+      "name": [
+        "Rosewood secrétaire with inlaid panels, fall front closed",
+        "Palisander-Sekretär mit Einlagen, Schreibklappe geschlossen"
+      ],
+      "size_cm": [
+        10100,
+        4810,
+        14750
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S031.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_Tricoteuse_01",
+      "mesh": "SM_HI_Table_Tricoteuse_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Tricoteuse tray table on X legs with a turned stretcher",
+        "Tricoteuse-Tabletttisch auf gekreuzten Beinen mit gedrechselter Strebe"
+      ],
+      "size_cm": [
+        5800,
+        4000,
+        7800
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S032.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Desk_Lady_01",
+      "mesh": "SM_HI_Desk_Lady_01",
+      "category": "Furniture",
+      "type": "Desks",
+      "name": [
+        "Lady's desk with a gradin of drawers and an open drawer",
+        "Damenschreibtisch mit Schubladenaufsatz und offener Schublade"
+      ],
+      "size_cm": [
+        10000,
+        8990,
+        9400
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S033.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_Kidney_01",
+      "mesh": "SM_HI_Table_Kidney_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Kidney-shaped table on saber legs",
+        "Nierentisch auf Säbelbeinen"
+      ],
+      "size_cm": [
+        7200,
+        4424,
+        7255
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S034.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_Square_01",
+      "mesh": "SM_HI_Table_Square_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Square table on turned legs",
+        "Quadratischer Tisch auf gedrechselten Beinen"
+      ],
+      "size_cm": [
+        9000,
+        7000,
+        7400
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S035.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_BoxSeat_01",
+      "mesh": "SM_HI_Chair_BoxSeat_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Chair with a lidded box seat",
+        "Stuhl mit Kastensitz und Deckel"
+      ],
+      "size_cm": [
+        6119,
+        6504,
+        9153
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S036.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Washstand_Lavabo_01",
+      "mesh": "SM_HI_Washstand_Lavabo_01",
+      "category": "Furniture",
+      "type": "Washstands",
+      "name": [
+        "Round lavabo on three curved legs with a basin",
+        "Runder Waschständer auf drei geschwungenen Beinen mit Becken"
+      ],
+      "size_cm": [
+        4177,
+        4179,
+        9333
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S037.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_WorkBag_01",
+      "mesh": "SM_HI_Table_WorkBag_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Work table with a pleated bag and casters",
+        "Nähtisch mit gefaltetem Beutel und Rollen"
+      ],
+      "size_cm": [
+        5600,
+        4200,
+        7415
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S038.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_ServanteBasins_01",
+      "mesh": "SM_HI_Table_ServanteBasins_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Three-tier serving table with a marble top and two basins",
+        "Dreistöckiger Serviertisch mit Marmorplatte und zwei Becken"
+      ],
+      "size_cm": [
+        7000,
+        4400,
+        8200
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S039.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_ServanteCane_01",
+      "mesh": "SM_HI_Table_ServanteCane_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Three-tier serving table with caned shelves",
+        "Dreistöckiger Serviertisch mit Rohrgeflecht-Böden"
+      ],
+      "size_cm": [
+        6600,
+        4200,
+        8200
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S040.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Household_CutleryTray_01",
+      "mesh": "SM_HI_Household_CutleryTray_01",
+      "category": "Woodwork",
+      "type": "Household",
+      "name": [
+        "Mahogany cutlery tray with a pierced handle",
+        "Mahagoni-Besteckkorb mit Grifföffnung"
+      ],
+      "size_cm": [
+        6800,
+        3200,
+        2000
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S041.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Armchair_Gondola_01",
+      "mesh": "SM_HI_Armchair_Gondola_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Gondola armchair with volute arm supports",
+        "Gondelsessel mit Volutenarmstützen"
+      ],
+      "size_cm": [
+        6690,
+        7030,
+        8655
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S042.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Armchair_Reclining_01",
+      "mesh": "SM_HI_Armchair_Reclining_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Reclining armchair frame with volute arms",
+        "Liegesesselgestell mit Volutenarmlehnen"
+      ],
+      "size_cm": [
+        6886,
+        8660,
+        10535
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S043.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cupboard_BedsideRound_01",
+      "mesh": "SM_HI_Cupboard_BedsideRound_01",
+      "category": "Furniture",
+      "type": "Cupboards",
+      "name": [
+        "Round bedside cupboard with a marble top",
+        "Runder Nachtschrank mit Marmorplatte"
+      ],
+      "size_cm": [
+        4300,
+        4420,
+        7800
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S044.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_Commode_01",
+      "mesh": "SM_HI_Chair_Commode_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Commode armchair with a box base",
+        "Nachtstuhl mit Kastenunterbau"
+      ],
+      "size_cm": [
+        6919,
+        7104,
+        8955
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S045.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cupboard_BedsideSquare_01",
+      "mesh": "SM_HI_Cupboard_BedsideSquare_01",
+      "category": "Furniture",
+      "type": "Cupboards",
+      "name": [
+        "Square bedside cupboard with a door and marble top",
+        "Quadratischer Nachtschrank mit Tür und Marmorplatte"
+      ],
+      "size_cm": [
+        4700,
+        4010,
+        8050
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S046.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cupboard_Bookcase_01",
+      "mesh": "SM_HI_Cupboard_Bookcase_01",
+      "category": "Furniture",
+      "type": "Cupboards",
+      "name": [
+        "Bookcase with two glazed doors over panelled cupboards",
+        "Bücherschrank mit zwei Glastüren über Füllungstüren"
+      ],
+      "size_cm": [
+        11600,
+        4610,
+        21000
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S047.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Mirror_TableRound_01",
+      "mesh": "SM_HI_Mirror_TableRound_01",
+      "category": "Furniture",
+      "type": "Mirrors",
+      "name": [
+        "Toilet mirror on a box with a drawer, round glass",
+        "Tischspiegel auf Kasten mit Schublade, rundes Glas"
+      ],
+      "size_cm": [
+        6200,
+        4390,
+        6135
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S048.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Mirror_TableOval_01",
+      "mesh": "SM_HI_Mirror_TableOval_01",
+      "category": "Furniture",
+      "type": "Mirrors",
+      "name": [
+        "Toilet mirror on a box with a drawer, oval glass",
+        "Tischspiegel auf Kasten mit Schublade, ovales Glas"
+      ],
+      "size_cm": [
+        6600,
+        4590,
+        5535
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S049.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-DressingTable_Lid_01",
+      "mesh": "SM_HI_DressingTable_Lid_01",
+      "category": "Furniture",
+      "type": "DressingTables",
+      "name": [
+        "Dressing table with the lid raised over a basin and bottles",
+        "Toilettentisch mit geöffnetem Deckel über Becken und Flakons"
+      ],
+      "size_cm": [
+        7000,
+        5299,
+        12530
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S050.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cupboard_Buffet_01",
+      "mesh": "SM_HI_Cupboard_Buffet_01",
+      "category": "Furniture",
+      "type": "Cupboards",
+      "name": [
+        "Low buffet with two doors and a marble top",
+        "Niedriges Buffet mit zwei Türen und Marmorplatte"
+      ],
+      "size_cm": [
+        12500,
+        5410,
+        9850
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S051.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_Gueridon_01",
+      "mesh": "SM_HI_Table_Gueridon_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Guéridon with an inlaid top on a tapering column and tripod",
+        "Guéridon mit eingelegter Platte auf konischer Säule und Dreifuß"
+      ],
+      "size_cm": [
+        6072,
+        6419,
+        7429
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S052.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Desk_Tronchin_01",
+      "mesh": "SM_HI_Desk_Tronchin_01",
+      "category": "Furniture",
+      "type": "Desks",
+      "name": [
+        "Table à la Tronchin with a raised reading top",
+        "Tronchin-Tisch mit hochgestellter Lesefläche"
+      ],
+      "size_cm": [
+        10000,
+        8990,
+        8000
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S053.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_TricoteuseGallery_01",
+      "mesh": "SM_HI_Table_TricoteuseGallery_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Two-tier tricoteuse on lyre ends with a gallery",
+        "Zweistöckige Tricoteuse auf Lyrafüßen mit Galerie"
+      ],
+      "size_cm": [
+        6000,
+        4000,
+        8500
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S054.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_Sofa_01",
+      "mesh": "SM_HI_Table_Sofa_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Sofa table with drop leaves and drawers",
+        "Sofatisch mit Klappen und Schubladen"
+      ],
+      "size_cm": [
+        12000,
+        6000,
+        7200
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S055.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Armchair_Open_C_01",
+      "mesh": "SM_HI_Armchair_Open_C_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Armchair frame with carved scrolled arms",
+        "Sesselgestell mit geschnitzten Volutenarmlehnen"
+      ],
+      "size_cm": [
+        6690,
+        7860,
+        10527
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S056.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Armchair_Toilette_01",
+      "mesh": "SM_HI_Armchair_Toilette_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Fauteuil à toilette with a low scrolled back",
+        "Toilettensessel mit niedriger gerollter Lehne"
+      ],
+      "size_cm": [
+        7286,
+        7683,
+        9330
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S057.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cupboard_ArmoireMirror_01",
+      "mesh": "SM_HI_Cupboard_ArmoireMirror_01",
+      "category": "Furniture",
+      "type": "Cupboards",
+      "name": [
+        "Mirrored armoire with a drawer below",
+        "Spiegelschrank mit Schublade unten"
+      ],
+      "size_cm": [
+        10600,
+        5400,
+        22000
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S058.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Bed_Rosewood_01",
+      "mesh": "SM_HI_Bed_Rosewood_01",
+      "category": "Furniture",
+      "type": "Beds",
+      "name": [
+        "Rosewood bed with inlaid scrolled ends",
+        "Palisanderbett mit eingelegten geschwungenen Kopfteilen"
+      ],
+      "size_cm": [
+        21200,
+        11200,
+        9500
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S059.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_Card_01",
+      "mesh": "SM_HI_Table_Card_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Card table with the baize top unfolded",
+        "Spieltisch mit aufgeklappter Filzplatte"
+      ],
+      "size_cm": [
+        8400,
+        8300,
+        7400
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S060.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_Ecarte_01",
+      "mesh": "SM_HI_Table_Ecarte_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Écarté card table on scroll legs with a turned stretcher",
+        "Écarté-Spieltisch auf Volutenbeinen mit gedrechselter Strebe"
+      ],
+      "size_cm": [
+        8647,
+        8531,
+        7505
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S061.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Stand_MusicCanterbury_01",
+      "mesh": "SM_HI_Stand_MusicCanterbury_01",
+      "category": "Furniture",
+      "type": "Stands",
+      "name": [
+        "Music canterbury with slatted divisions on casters",
+        "Notenständer-Kasten mit Lattenfächern auf Rollen"
+      ],
+      "size_cm": [
+        6000,
+        4000,
+        8200
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S062.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Desk_LadyCasier_01",
+      "mesh": "SM_HI_Desk_LadyCasier_01",
+      "category": "Furniture",
+      "type": "Desks",
+      "name": [
+        "Lady's desk with a galleried casier and open drawer",
+        "Damenschreibtisch mit Galerieaufsatz und offener Schublade"
+      ],
+      "size_cm": [
+        9600,
+        8390,
+        9600
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S063.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_ConsoleScroll_01",
+      "mesh": "SM_HI_Table_ConsoleScroll_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Console table on scroll supports with a plinth",
+        "Konsoltisch auf Volutenstützen mit Sockelplatte"
+      ],
+      "size_cm": [
+        12377,
+        5597,
+        8972
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S064.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cupboard_CommodeRosewood_01",
+      "mesh": "SM_HI_Cupboard_CommodeRosewood_01",
+      "category": "Furniture",
+      "type": "Cupboards",
+      "name": [
+        "Rosewood commode with inlaid doors",
+        "Palisanderkommode mit eingelegten Türen"
+      ],
+      "size_cm": [
+        12500,
+        5660,
+        9450
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S065.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-DressingTable_Tombeau_01",
+      "mesh": "SM_HI_DressingTable_Tombeau_01",
+      "category": "Furniture",
+      "type": "DressingTables",
+      "name": [
+        "Toilette à tombeau on scroll legs with an oval shelf",
+        "Toilette à tombeau auf Volutenbeinen mit ovaler Ablage"
+      ],
+      "size_cm": [
+        7490,
+        5506,
+        8328
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S066.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-DressingTable_Duchesse_01",
+      "mesh": "SM_HI_DressingTable_Duchesse_01",
+      "category": "Furniture",
+      "type": "DressingTables",
+      "name": [
+        "Duchesse dressing table on scroll legs with an oval mirror",
+        "Duchesse-Toilettentisch auf Volutenbeinen mit ovalem Spiegel"
+      ],
+      "size_cm": [
+        10135,
+        6153,
+        13284
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S067.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Armchair_Volute_A_01",
+      "mesh": "SM_HI_Armchair_Volute_A_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Armchair frame with volute arms and carved supports",
+        "Sesselgestell mit Volutenarmlehnen und geschnitzten Stützen"
+      ],
+      "size_cm": [
+        7486,
+        8273,
+        10545
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S068.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Armchair_Volute_B_01",
+      "mesh": "SM_HI_Armchair_Volute_B_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Armchair frame with volute arms",
+        "Sesselgestell mit Volutenarmlehnen"
+      ],
+      "size_cm": [
+        7486,
+        8273,
+        10347
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S069.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Armchair_Volute_C_01",
+      "mesh": "SM_HI_Armchair_Volute_C_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Armchair frame with long volute arms",
+        "Sesselgestell mit langen Volutenarmlehnen"
+      ],
+      "size_cm": [
+        7686,
+        8673,
+        10554
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S070.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Armchair_Volute_D_01",
+      "mesh": "SM_HI_Armchair_Volute_D_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Reclining armchair frame with volute arms on casters",
+        "Liegesesselgestell mit Volutenarmlehnen auf Rollen"
+      ],
+      "size_cm": [
+        7686,
+        9473,
+        10767
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S071.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-DressingTable_DuchesseCasier_01",
+      "mesh": "SM_HI_DressingTable_DuchesseCasier_01",
+      "category": "Furniture",
+      "type": "DressingTables",
+      "name": [
+        "Duchesse dressing table on lyre ends with a casier and mirror",
+        "Duchesse-Toilettentisch auf Lyrafüßen mit Aufsatz und Spiegel"
+      ],
+      "size_cm": [
+        8400,
+        7190,
+        13135
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S072.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Stand_Music_01",
+      "mesh": "SM_HI_Stand_Music_01",
+      "category": "Furniture",
+      "type": "Stands",
+      "name": [
+        "Music stand with a double rack on a tripod",
+        "Notenpult mit Doppelständer auf Dreifuß"
+      ],
+      "size_cm": [
+        6440,
+        4871,
+        13185
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S073.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Desk_FlatGallery_01",
+      "mesh": "SM_HI_Desk_FlatGallery_01",
+      "category": "Furniture",
+      "type": "Desks",
+      "name": [
+        "Bureau plat with a gallery and an open drawer",
+        "Flacher Schreibtisch mit Galerie und offener Schublade"
+      ],
+      "size_cm": [
+        11000,
+        9590,
+        7925
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S074.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Shelf_ConsoleGallery_01",
+      "mesh": "SM_HI_Shelf_ConsoleGallery_01",
+      "category": "Furniture",
+      "type": "Shelves",
+      "name": [
+        "Three-tier étagère with side braces and a gallery",
+        "Dreistöckige Etagere mit Seitenkreuzen und Galerie"
+      ],
+      "size_cm": [
+        11000,
+        4400,
+        10025
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S075.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cupboard_Chiffonnier_01",
+      "mesh": "SM_HI_Cupboard_Chiffonnier_01",
+      "category": "Furniture",
+      "type": "Cupboards",
+      "name": [
+        "Tall chiffonnier with eight drawers and a marble top",
+        "Hoher Chiffonnier mit acht Schubladen und Marmorplatte"
+      ],
+      "size_cm": [
+        7500,
+        4590,
+        15250
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S076.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Stool_PianoBack_01",
+      "mesh": "SM_HI_Stool_PianoBack_01",
+      "category": "Furniture",
+      "type": "Stools",
+      "name": [
+        "Piano stool with a carved back on a tripod",
+        "Klavierhocker mit geschnitzter Lehne auf Dreifuß"
+      ],
+      "size_cm": [
+        4686,
+        4319,
+        8816
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S077.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_ThreeTops_01",
+      "mesh": "SM_HI_Table_ThreeTops_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Table à trois fins with the top lifted and drawer open",
+        "Tisch mit wendbarer Platte, abgehoben, und offener Schublade"
+      ],
+      "size_cm": [
+        9000,
+        8590,
+        7540
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S078.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cradle_Hanging_01",
+      "mesh": "SM_HI_Cradle_Hanging_01",
+      "category": "Furniture",
+      "type": "Cradles",
+      "name": [
+        "Hanging cradle on a stand with a swan-neck arm",
+        "Hängewiege im Gestell mit Schwanenhalsarm"
+      ],
+      "size_cm": [
+        10480,
+        6000,
+        14816
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S079.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-DressingTable_OvalMirror_01",
+      "mesh": "SM_HI_DressingTable_OvalMirror_01",
+      "category": "Furniture",
+      "type": "DressingTables",
+      "name": [
+        "Dressing table with a basin, open drawer and oval mirror",
+        "Toilettentisch mit Becken, offener Schublade und ovalem Spiegel"
+      ],
+      "size_cm": [
+        7600,
+        7590,
+        11935
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S080.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Desk_Caisson_01",
+      "mesh": "SM_HI_Desk_Caisson_01",
+      "category": "Furniture",
+      "type": "Desks",
+      "name": [
+        "Writing desk with a drawer pedestal, gradin and slide",
+        "Schreibtisch mit Schubladenkasten, Aufsatz und Auszug"
+      ],
+      "size_cm": [
+        14000,
+        10990,
+        9200
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S081.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Bed_SwanNeck_01",
+      "mesh": "SM_HI_Bed_SwanNeck_01",
+      "category": "Furniture",
+      "type": "Beds",
+      "name": [
+        "Bed with swan-neck scrolled ends",
+        "Bett mit Schwanenhals-Kopfteilen"
+      ],
+      "size_cm": [
+        22467,
+        12200,
+        10089
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S082.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-DressingTable_Anglaise_01",
+      "mesh": "SM_HI_DressingTable_Anglaise_01",
+      "category": "Furniture",
+      "type": "DressingTables",
+      "name": [
+        "English washstand cabinet with basin, gallery and round mirror",
+        "Englischer Waschschrank mit Becken, Galerie und rundem Spiegel"
+      ],
+      "size_cm": [
+        7500,
+        4810,
+        12385
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S083.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_Trompe_01",
+      "mesh": "SM_HI_Table_Trompe_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Round marble-top table on a trumpet column",
+        "Runder Tisch mit Marmorplatte auf Trompetensäule"
+      ],
+      "size_cm": [
+        8800,
+        8800,
+        7400
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S084.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_SwanColumn_01",
+      "mesh": "SM_HI_Table_SwanColumn_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Round table on a column with swan supports and paw feet",
+        "Runder Tisch auf Säule mit Schwanenstützen und Tatzenfüßen"
+      ],
+      "size_cm": [
+        8800,
+        8800,
+        7400
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S085.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Stool_Piano_01",
+      "mesh": "SM_HI_Stool_Piano_01",
+      "category": "Furniture",
+      "type": "Stools",
+      "name": [
+        "Round piano stool on a tripod",
+        "Runder Klavierhocker auf Dreifuß"
+      ],
+      "size_cm": [
+        4686,
+        4319,
+        5016
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S086.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Settee_Meridienne_01",
+      "mesh": "SM_HI_Settee_Meridienne_01",
+      "category": "Furniture",
+      "type": "Settees",
+      "name": [
+        "Méridienne frame with a high scrolled end",
+        "Méridienne-Gestell mit hohem geschwungenem Ende"
+      ],
+      "size_cm": [
+        19207,
+        7742,
+        9615
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S086.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Desk_WritingSlope_01",
+      "mesh": "SM_HI_Desk_WritingSlope_01",
+      "category": "Furniture",
+      "type": "Desks",
+      "name": [
+        "Writing slope with a leather-covered top",
+        "Schreibpult mit Lederauflage"
+      ],
+      "size_cm": [
+        6300,
+        4700,
+        2430
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S087.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cupboard_Cartonnier_01",
+      "mesh": "SM_HI_Cupboard_Cartonnier_01",
+      "category": "Furniture",
+      "type": "Cupboards",
+      "name": [
+        "Cartonnier with four drawers and a writing slide",
+        "Kartonnier mit vier Schubladen und Schreibauszug"
+      ],
+      "size_cm": [
+        9400,
+        5390,
+        11800
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S088.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_Extending_01",
+      "mesh": "SM_HI_Table_Extending_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Extending dining table with the leaves out",
+        "Ausziehbarer Esstisch mit eingelegten Platten"
+      ],
+      "size_cm": [
+        20000,
+        12000,
+        7400
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S089.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Desk_Cylinder_01",
+      "mesh": "SM_HI_Desk_Cylinder_01",
+      "category": "Furniture",
+      "type": "Desks",
+      "name": [
+        "Cylinder desk with the slide and a drawer out",
+        "Zylinderbüro mit ausgezogener Platte und Schublade"
+      ],
+      "size_cm": [
+        13000,
+        10190,
+        10200
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S090.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-DressingTable_Tiered_01",
+      "mesh": "SM_HI_DressingTable_Tiered_01",
+      "category": "Furniture",
+      "type": "DressingTables",
+      "name": [
+        "Washstand with drawers, a lower nested table and mirror",
+        "Waschtisch mit Schubladen, eingeschobenem Untertisch und Spiegel"
+      ],
+      "size_cm": [
+        7000,
+        6990,
+        12135
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S091.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_Trictrac_01",
+      "mesh": "SM_HI_Table_Trictrac_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Tric-trac games table with the top lifted off",
+        "Tricktrack-Spieltisch mit abgehobener Platte"
+      ],
+      "size_cm": [
+        11000,
+        6490,
+        7540
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S092.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Screen_Fire_01",
+      "mesh": "SM_HI_Screen_Fire_01",
+      "category": "Furniture",
+      "type": "Stands",
+      "name": [
+        "Fire screen with a pleated silk panel between baluster posts",
+        "Ofenschirm mit gefalteter Seidenbespannung zwischen Balusterpfosten"
+      ],
+      "size_cm": [
+        6440,
+        4000,
+        10400
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S093.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Screen_Secretary_01",
+      "mesh": "SM_HI_Screen_Secretary_01",
+      "category": "Furniture",
+      "type": "Stands",
+      "name": [
+        "Écran secrétaire with a writing flap",
+        "Schreibschirm mit Schreibklappe"
+      ],
+      "size_cm": [
+        6440,
+        5400,
+        14000
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S094.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cupboard_CommodeDoucine_01",
+      "mesh": "SM_HI_Cupboard_CommodeDoucine_01",
+      "category": "Furniture",
+      "type": "Cupboards",
+      "name": [
+        "Commode with an ogee frieze drawer and three drawers",
+        "Kommode mit gekehltem Friesschub und drei Schubladen"
+      ],
+      "size_cm": [
+        13000,
+        6000,
+        9450
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S095.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Table_ConsoleModillon_01",
+      "mesh": "SM_HI_Table_ConsoleModillon_01",
+      "category": "Furniture",
+      "type": "Tables",
+      "name": [
+        "Console table on scroll supports with a marble top",
+        "Konsoltisch auf Volutenstützen mit Marmorplatte"
+      ],
+      "size_cm": [
+        12421,
+        5643,
+        9194
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S096.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Shelf_Dumbwaiter_01",
+      "mesh": "SM_HI_Shelf_Dumbwaiter_01",
+      "category": "Furniture",
+      "type": "Shelves",
+      "name": [
+        "English dumbwaiter with three round tiers",
+        "Englischer stummer Diener mit drei runden Etagen"
+      ],
+      "size_cm": [
+        5725,
+        5819,
+        11018
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S097.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Stand_Jardiniere_01",
+      "mesh": "SM_HI_Stand_Jardiniere_01",
+      "category": "Furniture",
+      "type": "Stands",
+      "name": [
+        "Jardinière on lyre ends with a gallery and liner",
+        "Blumentisch auf Lyrafüßen mit Galerie und Einsatz"
+      ],
+      "size_cm": [
+        8090,
+        5507,
+        8653
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S098.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_CommodeBox_01",
+      "mesh": "SM_HI_Chair_CommodeBox_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Box commode stool with the lid raised",
+        "Kastennachtstuhl mit geöffnetem Deckel"
+      ],
+      "size_cm": [
+        5000,
+        5805,
+        8735
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S099.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Pot_Stoneware_01",
+      "mesh": "SM_HI_Pot_Stoneware_01",
+      "category": "Ceramics",
+      "type": "Pots",
+      "name": [
+        "Stoneware pot with a ribbed neck",
+        "Steinzeugtopf mit geripptem Hals"
+      ],
+      "size_cm": [
+        2480,
+        2480,
+        2000
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S100.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Jug_SpiralRib_01",
+      "mesh": "SM_HI_Jug_SpiralRib_01",
+      "category": "Ceramics",
+      "type": "Jugs",
+      "name": [
+        "Stoneware jug with spiral ribs",
+        "Steinzeugkrug mit Spiralrippen"
+      ],
+      "size_cm": [
+        2419,
+        2000,
+        2600
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S101.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Pot_Tripod_01",
+      "mesh": "SM_HI_Pot_Tripod_01",
+      "category": "Ceramics",
+      "type": "Pots",
+      "name": [
+        "Three-legged stoneware cooking pot with a handle",
+        "Dreibeiniger Steinzeug-Kochtopf mit Henkel"
+      ],
+      "size_cm": [
+        2889,
+        2472,
+        2604
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S102.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Jug_Fluted_01",
+      "mesh": "SM_HI_Jug_Fluted_01",
+      "category": "Ceramics",
+      "type": "Jugs",
+      "name": [
+        "Fluted stoneware jug with a pinched spout",
+        "Kannelierter Steinzeugkrug mit Schnaupe"
+      ],
+      "size_cm": [
+        2437,
+        1600,
+        2780
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S103.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cookware_Kochkessel_01",
+      "mesh": "SM_HI_Cookware_Kochkessel_01",
+      "category": "Ironwork",
+      "type": "Cookware",
+      "name": [
+        "Bronze cooking kettle on three legs with a bail",
+        "Bronzener Kochkessel auf drei Beinen mit Henkel"
+      ],
+      "size_cm": [
+        3080,
+        3179,
+        4845
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S104.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Ewer_Spout_A_01",
+      "mesh": "SM_HI_Ewer_Spout_A_01",
+      "category": "Metalwork",
+      "type": "Ewers",
+      "name": [
+        "Pewter ewer on a stem with an animal spout",
+        "Zinnkanne auf Schaft mit Tierausguss"
+      ],
+      "size_cm": [
+        2795,
+        2200,
+        4500
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S105.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Ewer_Spout_B_01",
+      "mesh": "SM_HI_Ewer_Spout_B_01",
+      "category": "Metalwork",
+      "type": "Ewers",
+      "name": [
+        "Pewter ewer with a figural spout and cross finial",
+        "Zinnkanne mit Figurenausguss und Kreuzaufsatz"
+      ],
+      "size_cm": [
+        2815,
+        2080,
+        4600
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S106.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Ewer_Tall_01",
+      "mesh": "SM_HI_Ewer_Tall_01",
+      "category": "Metalwork",
+      "type": "Ewers",
+      "name": [
+        "Tall pewter flagon on a trumpet foot",
+        "Hohe Zinnkanne auf Trompetenfuß"
+      ],
+      "size_cm": [
+        2450,
+        1880,
+        4900
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S107.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Ewer_Brass_01",
+      "mesh": "SM_HI_Ewer_Brass_01",
+      "category": "Metalwork",
+      "type": "Ewers",
+      "name": [
+        "Brass ewer with a mask spout on a stepped foot",
+        "Messingkanne mit Maskenausguss auf gestuftem Fuß"
+      ],
+      "size_cm": [
+        3215,
+        2600,
+        3800
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S108.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Ewer_Pewter_01",
+      "mesh": "SM_HI_Ewer_Pewter_01",
+      "category": "Metalwork",
+      "type": "Ewers",
+      "name": [
+        "Pewter pitcher with a hinged lid",
+        "Zinnkanne mit Klappdeckel"
+      ],
+      "size_cm": [
+        2770,
+        2120,
+        3900
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S109.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cutlery_Knife_D_01",
+      "mesh": "SM_HI_Cutlery_Knife_D_01",
+      "category": "Ironwork",
+      "type": "Cutlery",
+      "name": [
+        "Broad-bladed knife with an inlaid handle",
+        "Breites Messer mit eingelegtem Griff"
+      ],
+      "size_cm": [
+        3500,
+        578,
+        140
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S110.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cutlery_Knife_E_01",
+      "mesh": "SM_HI_Cutlery_Knife_E_01",
+      "category": "Ironwork",
+      "type": "Cutlery",
+      "name": [
+        "Long slim knife with a carved animal pommel",
+        "Langes schmales Messer mit geschnitztem Tierknauf"
+      ],
+      "size_cm": [
+        3300,
+        276,
+        140
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S111.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cutlery_Knife_F_01",
+      "mesh": "SM_HI_Cutlery_Knife_F_01",
+      "category": "Ironwork",
+      "type": "Cutlery",
+      "name": [
+        "Pointed knife with a panelled handle",
+        "Spitzes Messer mit gefeldertem Griff"
+      ],
+      "size_cm": [
+        3400,
+        320,
+        140
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S112.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cutlery_Knife_G_01",
+      "mesh": "SM_HI_Cutlery_Knife_G_01",
+      "category": "Ironwork",
+      "type": "Cutlery",
+      "name": [
+        "Slim table knife with a bone handle",
+        "Schlankes Tischmesser mit Beingriff"
+      ],
+      "size_cm": [
+        2600,
+        276,
+        140
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S113.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cutlery_Knife_H_01",
+      "mesh": "SM_HI_Cutlery_Knife_H_01",
+      "category": "Ironwork",
+      "type": "Cutlery",
+      "name": [
+        "Table knife with a faceted bone handle",
+        "Tischmesser mit facettiertem Beingriff"
+      ],
+      "size_cm": [
+        2800,
+        276,
+        140
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S114.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cutlery_Knife_Broad_01",
+      "mesh": "SM_HI_Cutlery_Knife_Broad_01",
+      "category": "Ironwork",
+      "type": "Cutlery",
+      "name": [
+        "Broad square-ended knife",
+        "Breites Messer mit gerader Spitze"
+      ],
+      "size_cm": [
+        3300,
+        600,
+        140
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S115.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cutlery_Fork_C_01",
+      "mesh": "SM_HI_Cutlery_Fork_C_01",
+      "category": "Ironwork",
+      "type": "Cutlery",
+      "name": [
+        "Two-tined fork with a long twisted shank",
+        "Zweizinkige Gabel mit langem gedrehtem Schaft"
+      ],
+      "size_cm": [
+        3802,
+        200,
+        190
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S116.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Cart_Ladder_01",
+      "mesh": "SM_HI_Cart_Ladder_01",
+      "category": "Woodwork",
+      "type": "Carts",
+      "name": [
+        "Ladder wagon with spoked wheels and a drawbar",
+        "Leiterwagen mit Speichenrädern und Deichsel"
+      ],
+      "size_cm": [
+        30068,
+        12200,
+        12260
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S117.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_Settle_01",
+      "mesh": "SM_HI_Chair_Settle_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Wooden box armchair with slatted back and curved arms",
+        "Holzarmstuhl mit Lattenlehne und geschwungenen Armlehnen"
+      ],
+      "size_cm": [
+        8200,
+        5800,
+        10000
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S118.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_Stick_01",
+      "mesh": "SM_HI_Chair_Stick_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Three-legged stick chair with a spindle back",
+        "Dreibeiniger Brettstuhl mit Spindellehne"
+      ],
+      "size_cm": [
+        4164,
+        4322,
+        8742
+      ],
+      "method": "blender-modelled",
+      "note": "From a period picture (ref/S119.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianPiercedSplat_01",
+      "mesh": "SM_HI_Chair_GeorgianPiercedSplat_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a pierced splat and cabriole legs",
+        "Georgianischer Stuhl mit durchbrochenem Brett und Cabriole-Beinen"
+      ],
+      "size_cm": [
+        6043,
+        5346,
+        9002
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S125.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianPiercedSplatArm_01",
+      "mesh": "SM_HI_Chair_GeorgianPiercedSplatArm_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian armchair with a pierced splat and cabriole legs",
+        "Georgianischer Armlehnstuhl mit durchbrochenem Brett und Cabriole-Beinen"
+      ],
+      "size_cm": [
+        6567,
+        5702,
+        9208
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S126.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianBarBackArm_01",
+      "mesh": "SM_HI_Chair_GeorgianBarBackArm_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian armchair with a four-bar back",
+        "Georgianischer Armlehnstuhl mit Stablehne"
+      ],
+      "size_cm": [
+        6543,
+        5387,
+        9062
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S127.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianPiercedPanel_01",
+      "mesh": "SM_HI_Chair_GeorgianPiercedPanel_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a pierced panel back",
+        "Georgianischer Stuhl mit durchbrochener Lehne"
+      ],
+      "size_cm": [
+        5400,
+        5038,
+        9475
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S128.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianBarBackCane_01",
+      "mesh": "SM_HI_Chair_GeorgianBarBackCane_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a five-bar back and cane seat",
+        "Georgianischer Stuhl mit Stablehne und Rohrsitz"
+      ],
+      "size_cm": [
+        5400,
+        5002,
+        9183
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S129.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Settee_GeorgianTwinSplat_01",
+      "mesh": "SM_HI_Settee_GeorgianTwinSplat_01",
+      "category": "Furniture",
+      "type": "Settees",
+      "name": [
+        "Georgian settee with a twin pierced splats",
+        "Georgianischer Zweisitzer mit zwei durchbrochenen Brettern"
+      ],
+      "size_cm": [
+        13942,
+        6354,
+        10017
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S130.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianInterlacedSplat_01",
+      "mesh": "SM_HI_Chair_GeorgianInterlacedSplat_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a interlaced splat",
+        "Georgianischer Stuhl mit verschlungenem Brett"
+      ],
+      "size_cm": [
+        6299,
+        5025,
+        9484
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S131.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianPiercedSplatArm_B_01",
+      "mesh": "SM_HI_Chair_GeorgianPiercedSplatArm_B_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian armchair with a pierced splat",
+        "Georgianischer Armlehnstuhl mit durchbrochenem Brett"
+      ],
+      "size_cm": [
+        6540,
+        5379,
+        8998
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S132.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianRibbonSplat_01",
+      "mesh": "SM_HI_Chair_GeorgianRibbonSplat_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a ribbon splat",
+        "Georgianischer Stuhl mit Bandwerkbrett"
+      ],
+      "size_cm": [
+        6067,
+        5015,
+        9288
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S133.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianVaseSplat_01",
+      "mesh": "SM_HI_Chair_GeorgianVaseSplat_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a solid vase splat",
+        "Georgianischer Stuhl mit vasenförmigem Brett"
+      ],
+      "size_cm": [
+        5554,
+        4929,
+        8592
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S134.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianVaseSplatArm_01",
+      "mesh": "SM_HI_Chair_GeorgianVaseSplatArm_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian armchair with a solid vase splat",
+        "Georgianischer Armlehnstuhl mit vasenförmigem Brett"
+      ],
+      "size_cm": [
+        6540,
+        5356,
+        8611
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S135.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianVaseSplatArm_B_01",
+      "mesh": "SM_HI_Chair_GeorgianVaseSplatArm_B_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian armchair with a solid vase splat",
+        "Georgianischer Armlehnstuhl mit vasenförmigem Brett"
+      ],
+      "size_cm": [
+        6543,
+        5346,
+        8148
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S136.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianLattice_01",
+      "mesh": "SM_HI_Chair_GeorgianLattice_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a lattice back",
+        "Georgianischer Stuhl mit Gitterlehne"
+      ],
+      "size_cm": [
+        5400,
+        5008,
+        8871
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S137.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianGothicSplat_01",
+      "mesh": "SM_HI_Chair_GeorgianGothicSplat_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a Gothic tracery splat",
+        "Georgianischer Stuhl mit gotischem Maßwerkbrett"
+      ],
+      "size_cm": [
+        5401,
+        5072,
+        9459
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S138.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianFretArm_01",
+      "mesh": "SM_HI_Chair_GeorgianFretArm_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian armchair with a Chinese fret back and claw feet",
+        "Georgianischer Armlehnstuhl mit chinesischer Gitterlehne und Klauenfüßen"
+      ],
+      "size_cm": [
+        6542,
+        5737,
+        9568
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S139.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianShieldArm_01",
+      "mesh": "SM_HI_Chair_GeorgianShieldArm_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian armchair with a shield back",
+        "Georgianischer Armlehnstuhl mit Schildlehne"
+      ],
+      "size_cm": [
+        6543,
+        5457,
+        9628
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S140.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianShield_01",
+      "mesh": "SM_HI_Chair_GeorgianShield_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a shield back",
+        "Georgianischer Stuhl mit Schildlehne"
+      ],
+      "size_cm": [
+        5400,
+        4989,
+        9073
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S141.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianShieldArm_B_01",
+      "mesh": "SM_HI_Chair_GeorgianShieldArm_B_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian armchair with a shield back",
+        "Georgianischer Armlehnstuhl mit Schildlehne"
+      ],
+      "size_cm": [
+        6543,
+        5434,
+        9559
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S142.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianScrollSplatArm_01",
+      "mesh": "SM_HI_Chair_GeorgianScrollSplatArm_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian armchair with a pierced scroll splat",
+        "Georgianischer Armlehnstuhl mit durchbrochenem Volutenbrett"
+      ],
+      "size_cm": [
+        6540,
+        5411,
+        9253
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S143.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianInterlacedClaw_01",
+      "mesh": "SM_HI_Chair_GeorgianInterlacedClaw_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a interlaced splat and claw feet",
+        "Georgianischer Stuhl mit verschlungenem Brett und Klauenfüßen"
+      ],
+      "size_cm": [
+        6003,
+        5365,
+        9235
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S144.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianCarvedSplatArm_01",
+      "mesh": "SM_HI_Chair_GeorgianCarvedSplatArm_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian armchair with a carved splat",
+        "Georgianischer Armlehnstuhl mit geschnitztem Brett"
+      ],
+      "size_cm": [
+        6542,
+        5403,
+        9681
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S145.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianWheatSplat_01",
+      "mesh": "SM_HI_Chair_GeorgianWheatSplat_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a wheat-sheaf splat",
+        "Georgianischer Stuhl mit Ährenbrett"
+      ],
+      "size_cm": [
+        5400,
+        4967,
+        9286
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S146.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianFanSplat_01",
+      "mesh": "SM_HI_Chair_GeorgianFanSplat_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a fan splat",
+        "Georgianischer Stuhl mit Fächerbrett"
+      ],
+      "size_cm": [
+        5400,
+        5060,
+        10047
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S147.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianPiercedSplat_B_01",
+      "mesh": "SM_HI_Chair_GeorgianPiercedSplat_B_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a pierced splat",
+        "Georgianischer Stuhl mit durchbrochenem Brett"
+      ],
+      "size_cm": [
+        5400,
+        4990,
+        8979
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S148.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianLoopBack_01",
+      "mesh": "SM_HI_Chair_GeorgianLoopBack_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a triple loop back",
+        "Georgianischer Stuhl mit dreifacher Schleifenlehne"
+      ],
+      "size_cm": [
+        5400,
+        5054,
+        9235
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S149.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianVasePierced_01",
+      "mesh": "SM_HI_Chair_GeorgianVasePierced_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a pierced vase splat",
+        "Georgianischer Stuhl mit durchbrochenem Vasenbrett"
+      ],
+      "size_cm": [
+        5400,
+        5121,
+        10148
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S150.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianPiercedSplat_C_01",
+      "mesh": "SM_HI_Chair_GeorgianPiercedSplat_C_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a pierced splat",
+        "Georgianischer Stuhl mit durchbrochenem Brett"
+      ],
+      "size_cm": [
+        5400,
+        4955,
+        8877
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S151.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianLadder_01",
+      "mesh": "SM_HI_Chair_GeorgianLadder_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a ribbon ladder back",
+        "Georgianischer Stuhl mit Leiterlehne mit Wellensprossen"
+      ],
+      "size_cm": [
+        5400,
+        4919,
+        8722
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S152.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianLadderArm_01",
+      "mesh": "SM_HI_Chair_GeorgianLadderArm_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian armchair with a ladder back",
+        "Georgianischer Armlehnstuhl mit Leiterlehne"
+      ],
+      "size_cm": [
+        6543,
+        5387,
+        9062
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S153.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianLadder_B_01",
+      "mesh": "SM_HI_Chair_GeorgianLadder_B_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a ladder back",
+        "Georgianischer Stuhl mit Leiterlehne"
+      ],
+      "size_cm": [
+        5400,
+        4970,
+        9371
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S154.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianBarBackArm_B_01",
+      "mesh": "SM_HI_Chair_GeorgianBarBackArm_B_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian armchair with a four-bar back",
+        "Georgianischer Armlehnstuhl mit Stablehne"
+      ],
+      "size_cm": [
+        6540,
+        5706,
+        11654
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S155.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianBarBackArm_C_01",
+      "mesh": "SM_HI_Chair_GeorgianBarBackArm_C_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian armchair with a three-bar back",
+        "Georgianischer Armlehnstuhl mit Stablehne"
+      ],
+      "size_cm": [
+        6543,
+        5484,
+        9846
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S156.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianBarBackArm_D_01",
+      "mesh": "SM_HI_Chair_GeorgianBarBackArm_D_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian armchair with a three-bar back",
+        "Georgianischer Armlehnstuhl mit Stablehne"
+      ],
+      "size_cm": [
+        6543,
+        5438,
+        9244
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S157.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianLadder_C_01",
+      "mesh": "SM_HI_Chair_GeorgianLadder_C_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a ladder back",
+        "Georgianischer Stuhl mit Leiterlehne"
+      ],
+      "size_cm": [
+        5400,
+        5016,
+        9352
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S158.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianLadderArm_B_01",
+      "mesh": "SM_HI_Chair_GeorgianLadderArm_B_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian armchair with a ladder back",
+        "Georgianischer Armlehnstuhl mit Leiterlehne"
+      ],
+      "size_cm": [
+        6541,
+        5271,
+        8111
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S159.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Chair_GeorgianLadder_D_01",
+      "mesh": "SM_HI_Chair_GeorgianLadder_D_01",
+      "category": "Furniture",
+      "type": "Chairs",
+      "name": [
+        "Georgian side chair with a ladder back",
+        "Georgianischer Stuhl mit Leiterlehne"
+      ],
+      "size_cm": [
+        5400,
+        5025,
+        9676
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S160.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Settee_GeorgianTwinVase_01",
+      "mesh": "SM_HI_Settee_GeorgianTwinVase_01",
+      "category": "Furniture",
+      "type": "Settees",
+      "name": [
+        "Georgian settee with a twin vase splats and claw feet",
+        "Georgianischer Zweisitzer mit zwei Vasenbrettern und Klauenfüßen"
+      ],
+      "size_cm": [
+        14343,
+        6612,
+        9589
+      ],
+      "method": "blender-modelled",
+      "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S161.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
     }
   ]
 }
