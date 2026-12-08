@@ -95,4 +95,5 @@ NAMES = {
 
 # 2026-11-16: the coats of arms block on Props and the barrow kit's stone variant on Wolfwood
 NAMES.update({"Coat of arms of Hayn": "Wappen von Hayn", "Coat of arms of the kingdom": "Wappen des Königreichs",
-              "Barrow architecture kit, mottled stone variant": "Bauteile des Hügelgrabs, gefleckter Stein"})
+              "Barrow architecture kit, mottled stone variant": "Bauteile des Hügelgrabs, gefleckter Stein",
+              "Jost Hermannsohn": "Jost Hermannsohn", "Old Elfriede": "Die alte Elfriede", "Clotilde": "Clotilde", "Lyvara": "Lyvara"})

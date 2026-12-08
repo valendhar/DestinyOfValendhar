@@ -13,6 +13,10 @@ from concept_de import NAMES, SUFFIX
 SHEETS = json.loads((Path(__file__).resolve().parent.parent / "concept_sheets.json").read_text(encoding="utf-8"))
 # Images filed outside the prompt list that still belong on a page (user, 2026-11-16: show every image we made).
 SHEETS += [{"id": "DK-01b", "name": "Barrow architecture kit, mottled stone variant", "number": 0, "folder": "wolfwood"}]
+# The story's new people, made from the slice prompts (gen_slice_prompts.py), not from gen_order.py.
+SHEETS += [{"id": f"CH-{key}-{part}", "name": f"{name}, {suffix}", "number": 0, "folder": "people"}
+           for key, name in [("JOST", "Jost Hermannsohn"), ("ELFRIEDE", "Old Elfriede"), ("CLOTILDE", "Clotilde"), ("LYVARA", "Lyvara")]
+           for part, suffix in [("PT", "portrait"), ("FULL", "full body"), ("C1", "CC5 1: four-view character")]]
 BY_ID = {e["id"]: e for e in SHEETS}
 EXTRA = re.compile(r"-(E1|E2|D)$")
 SHOW_EN = {"CC5 1: four-view character": "model sheet"}

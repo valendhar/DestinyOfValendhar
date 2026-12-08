@@ -10,6 +10,13 @@ PEOPLE = [
       "Aufgabe und die meisten danach."),
      ("You can hold a weapon? Good. That puts you ahead of most of my watch.",
       "Du kannst eine Waffe halten? Gut. Damit bist du den meisten meiner Wache voraus.")),
+    ("CH-JOST-PT", ("Jost Hermannsohn", "Jost Hermannsohn"), ("Crossbowman of the watch", "Armbrustschütze der Wache"),
+     ("South Gate", "Südtor"),
+     ("The smith's son, and the first face you see in Hayn. Dry, mocking and loyal, he guards the South Gate with a crossbow and "
+      "rides along when the merchant's cart leaves for Frankfurt.",
+      "Der Sohn des Schmieds und das erste Gesicht, das du in Hayn siehst. Trocken, spöttisch und treu bewacht er das Südtor mit "
+      "einer Armbrust und reitet mit, wenn der Karren des Händlers nach Frankfurt aufbricht."),
+     ("Don't salute him, he hates it.", "Salutier nicht vor ihm, das hasst er.")),
     ("CH-BRON", ("Bron", "Bron"), ("Drill master · Paladin guild", "Drillmeister · Paladin-Gilde"),
      ("Barracks & Training Yard", "Kaserne & Übungsplatz"),
      ("Gruff, loud, and right more often than anyone likes. Bron has trained every guard in Hayn.",
@@ -33,14 +40,33 @@ PEOPLE = [
       "Turmfenster ist die einzige Magie, die die meisten Stadtbewohner je sehen."),
      ("Ah, a student. Mind the books. And the floor. And that.", "Ah, ein Schüler. Pass auf die Bücher auf. Und den Boden. Und darauf.")),
     ("CH-HALDOR", ("Hermann", "Hermann"), ("The smith", "Der Schmied"), ("The forge", "Die Schmiede"),
-     ("Hermann sells weapons and armour, buys pelts, and will teach anyone with five pelts and some iron how to make a pair of bracers.",
-      "Hermann verkauft Waffen und Rüstungen, kauft Felle und bringt jedem, der fünf Felle und etwas Eisen hat, bei, wie man Armschienen macht."),
+     ("Jost's father. Hermann sells weapons and armour, buys pelts, and will teach anyone with five pelts and some iron how to make a pair of bracers.",
+      "Josts Vater. Hermann verkauft Waffen und Rüstungen, kauft Felle und bringt jedem, der fünf Felle und etwas Eisen hat, bei, wie man Armschienen macht."),
      ("Pelts. Not scraps. Pelts.", "Felle. Keine Fetzen. Felle.")),
+    ("CH-ELFRIEDE-PT", ("Old Elfriede", "Die alte Elfriede"), ("Storekeeper", "Krämerin"), ("General store", "Krämerladen"),
+     ("Potions, rope, lamps and bags, on the square. Old Elfriede remembers everyone who ever came through the stones, and she "
+      "looks at you a little too long.",
+      "Tränke, Seile, Lampen und Taschen, am Platz. Die alte Elfriede erinnert sich an jeden, der je durch die Steine kam, und sie "
+      "sieht dich ein wenig zu lange an."),
+     ("Bags, bread, bandages. If it's not here, you don't need it.",
+      "Taschen, Brot, Verbände. Was es hier nicht gibt, brauchst du nicht.")),
+    ("CH-CLOTILDE-PT", ("Clotilde", "Clotilde"), ("Innkeeper", "Wirtin"), ("The Wolf's Rest", "Die Wolfsrast"),
+     ("Runs the Wolf's Rest: a bed, a hot stew and a place to come back to. She feeds you first and hears the gossip second.",
+      "Führt die Wolfsrast: ein Bett, ein heißer Eintopf und ein Ort, zu dem man zurückkehrt. Sie gibt dir erst zu essen und hört "
+      "sich dann den Klatsch an."),
+     ("Bed, stew, ale. In that order, if you've any sense.",
+      "Bett, Eintopf, Bier. In der Reihenfolge, wenn du Verstand hast.")),
+    ("CH-LYVARA-PT", ("Lyvara", "Lyvara"), ("Mender of the Order", "Heilerin des Ordens"),
+     ("The barrow beneath the hill", "Das Hügelgrab unter dem Hügel"),
+     ("A Shumadii on her way back to Frankfurt from the eastern posts. Cheerful, quick and talkative, and nobody's fool. You "
+      "meet her beneath the hill, with her staff at your throat.",
+      "Eine Shumadii auf dem Rückweg von den östlichen Posten nach Frankfurt. Fröhlich, schnell und gesprächig, und niemandes "
+      "Närrin. Du triffst sie unter dem Hügel, mit ihrem Stab an deiner Kehle."),
+     ("Don't move. I've cracked better skulls than yours today.",
+      "Keine Bewegung. Ich habe heute schon bessere Schädel als deinen eingeschlagen.")),
 ]
 
 OTHERS = [
-    (("The innkeeper", "Der Wirt"), ("Runs the Wolf's Rest. Bed, food and a place to come back to.", "Führt die Wolfsrast. Bett, Essen und ein Ort, zu dem man zurückkehrt.")),
-    (("The storekeeper", "Der Krämer"), ("Potions, rope, lamps and bags, on the square.", "Tränke, Seile, Lampen und Taschen, am Platz.")),
     (("The woodcutter", "Der Holzfäller"), ("At the forest edge, with something to say about the wolves.", "Am Waldrand, mit etwas zu den Wölfen zu sagen.")),
     (("The merchant", "Der Händler"), ("Waiting at the North Gate for someone to see his cart to Frankfurt.", "Wartet am Nordtor auf jemanden, der seinen Karren nach Frankfurt bringt.")),
     (("The wounded scout", "Der verwundete Kundschafter"), ("Found on the road, past the ambush.", "Auf der Straße zu finden, hinter dem Hinterhalt.")),
@@ -87,8 +113,8 @@ def creatures(ctx):
 PAGES = {
     "characters/index.html": dict(
         title=("People of Hayn", "Die Leute von Hayn"), kicker=("Characters", "Figuren"),
-        lede=("A captain, four guild masters, a smith, and the town around them.",
-              "Ein Hauptmann, vier Gildenmeister, ein Schmied und die Stadt um sie herum."),
+        lede=("A captain, his gate guard, four guild masters, a smith, a storekeeper, an innkeeper, a Mender from the road, and the town around them.",
+              "Ein Hauptmann, sein Torwächter, vier Gildenmeister, ein Schmied, eine Krämerin, eine Wirtin, eine Heilerin von der Straße und die Stadt um sie herum."),
         banner=["PEOPLE-BANNER", "KA-02"], body=people),
     "characters/creatures.html": dict(
         title=("Creatures", "Kreaturen"), kicker=("Characters", "Figuren"),
