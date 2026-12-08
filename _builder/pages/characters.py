@@ -10,7 +10,7 @@ PEOPLE = [
       "Aufgabe und die meisten danach."),
      ("You can hold a weapon? Good. That puts you ahead of most of my watch.",
       "Du kannst eine Waffe halten? Gut. Damit bist du den meisten meiner Wache voraus.")),
-    ("CH-JOST-PT", ("Jost Hermannsohn", "Jost Hermannsohn"), ("Crossbowman of the watch", "Armbrustschütze der Wache"),
+    ("CH-JOST", ("Jost Hermannsohn", "Jost Hermannsohn"), ("Crossbowman of the watch", "Armbrustschütze der Wache"),
      ("South Gate", "Südtor"),
      ("The smith's son, and the first face you see in Hayn. Dry, mocking and loyal, he guards the South Gate with a crossbow and "
       "rides along when the merchant's cart leaves for Frankfurt.",
@@ -43,20 +43,20 @@ PEOPLE = [
      ("Jost's father. Hermann sells weapons and armour, buys pelts, and will teach anyone with five pelts and some iron how to make a pair of bracers.",
       "Josts Vater. Hermann verkauft Waffen und Rüstungen, kauft Felle und bringt jedem, der fünf Felle und etwas Eisen hat, bei, wie man Armschienen macht."),
      ("Pelts. Not scraps. Pelts.", "Felle. Keine Fetzen. Felle.")),
-    ("CH-ELFRIEDE-PT", ("Old Elfriede", "Die alte Elfriede"), ("Storekeeper", "Krämerin"), ("General store", "Krämerladen"),
+    ("CH-ELFRIEDE", ("Old Elfriede", "Die alte Elfriede"), ("Storekeeper", "Krämerin"), ("General store", "Krämerladen"),
      ("Potions, rope, lamps and bags, on the square. Old Elfriede remembers everyone who ever came through the stones, and she "
       "looks at you a little too long.",
       "Tränke, Seile, Lampen und Taschen, am Platz. Die alte Elfriede erinnert sich an jeden, der je durch die Steine kam, und sie "
       "sieht dich ein wenig zu lange an."),
      ("Bags, bread, bandages. If it's not here, you don't need it.",
       "Taschen, Brot, Verbände. Was es hier nicht gibt, brauchst du nicht.")),
-    ("CH-CLOTILDE-PT", ("Clotilde", "Clotilde"), ("Innkeeper", "Wirtin"), ("The Wolf's Rest", "Die Wolfsrast"),
+    ("CH-CLOTILDE", ("Clotilde", "Clotilde"), ("Innkeeper", "Wirtin"), ("The Wolf's Rest", "Die Wolfsrast"),
      ("Runs the Wolf's Rest: a bed, a hot stew and a place to come back to. She feeds you first and hears the gossip second.",
       "Führt die Wolfsrast: ein Bett, ein heißer Eintopf und ein Ort, zu dem man zurückkehrt. Sie gibt dir erst zu essen und hört "
       "sich dann den Klatsch an."),
      ("Bed, stew, ale. In that order, if you've any sense.",
       "Bett, Eintopf, Bier. In der Reihenfolge, wenn du Verstand hast.")),
-    ("CH-LYVARA-PT", ("Lyvara", "Lyvara"), ("Mender of the Order", "Heilerin des Ordens"),
+    ("CH-LYVARA", ("Lyvara", "Lyvara"), ("Mender of the Order", "Heilerin des Ordens"),
      ("The barrow beneath the hill", "Das Hügelgrab unter dem Hügel"),
      ("A Shumadii on her way back to Frankfurt from the eastern posts. Cheerful, quick and talkative, and nobody's fool. You "
       "meet her beneath the hill, with her staff at your throat.",
