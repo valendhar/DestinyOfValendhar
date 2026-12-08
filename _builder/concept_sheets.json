@@ -37,7 +37,7 @@
 },
 {
 "id": "BL-07",
-"name": "Inn \"The Golden Acorn\"",
+"name": "Inn \"The Wolf's Rest\"",
 "number": 258,
 "folder": "buildings"
 },
@@ -2749,7 +2749,7 @@
 },
 {
 "id": "BL-31",
-"name": "Saxenhausen Watchtower (slice end)",
+"name": "Sachsenhausen Warte (slice end)",
 "number": 314,
 "folder": "buildings"
 }
