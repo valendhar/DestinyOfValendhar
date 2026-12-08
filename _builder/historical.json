@@ -88,6 +88,14 @@
             "Ladder wagons and handcarts with spoked wheels.",
             "Leiterwagen und Handkarren mit Speichenrädern."
           ]
+        },
+        "Panels": {
+          "de": "Füllungen",
+          "en": "Carved panels",
+          "intro": [
+            "Carved panels for doors, wainscots and furniture.",
+            "Geschnitzte Füllungen für Türen, Vertäfelungen und Möbel."
+          ]
         }
       }
     },
@@ -187,6 +195,15 @@
           "intro": [
             "Joined and turned tables for halls, inns and parlours.",
             "Gezimmerte und gedrechselte Tische für Hallen, Wirtsstuben und Stuben."
+          ]
+        },
+        "LinenPresses": {
+          "de": "Wäscheschränke",
+          "en": "Linen presses",
+          "tall": true,
+          "intro": [
+            "Tall two-part presses for linen: a cupboard with doors standing on a chest of drawers.",
+            "Hohe zweiteilige Wäscheschränke: ein Türenschrank auf einer Schubladenkommode."
           ]
         },
         "Cupboards": {
@@ -8579,6 +8596,41 @@
       ],
       "method": "blender-modelled",
       "note": "From a front-view photo, back traced with every pierced opening (prep_georgian.py) (ref/S161.jpg in _Docs/Kit/Historical/Furniture/Batch04), built part by part at real size: turned parts lathed, frames, drawers, doors, shelves, mirrors and hardware as parts (build_batch4.py). Size assumed, the picture has no scale."
+    },
+    {
+      "id": "HI-Panel_GothicRosette_01",
+      "mesh": "SM_HI_Panel_GothicRosette_01",
+      "category": "Woodwork",
+      "type": "Panels",
+      "name": [
+        "Carved Gothic panel with pinwheel leaves and a rosette",
+        "Geschnitzte gotische Füllung mit Wirbelblättern und Rosette"
+      ],
+      "size_cm": [
+        40,
+        3,
+        40
+      ],
+      "method": "blender-modelled",
+      "note": "The carved field is a height map read from the picture (four-fold symmetry averaging, rounded strap shoulders from a distance field, piercings, punched ground), the rosette domed petals and boss, the frame a swept moulding profile (prep_relief.py, build_panel_relief.py). 40 cm square assumed."
+    },
+    {
+      "id": "HI-LinenPress_Bonnet_01",
+      "mesh": "SM_HI_LinenPress_Bonnet_01",
+      "category": "Furniture",
+      "type": "LinenPresses",
+      "name": [
+        "Baroque oak linen press with a bonnet top over a block-front chest of drawers",
+        "Barocker Wäscheschrank aus Eiche mit geschweiftem Giebel auf einer Kommode mit geblockter Front"
+      ],
+      "size_cm": [
+        129,
+        57,
+        230
+      ],
+      "method": "blender-modelled",
+      "note": "Hero prop, built from the picture through its worked-out camera (lp_cam.py) and the traced bonnet silhouette: cornice of fillets, bead, cavetto and astragal swept along the double-ogee outline with curved mitres at the scroll tips, boarded roof, tablet with a raised panel, two frame-and-panel doors with shouldered ogee heads and raised fielded panels, iron butt hinges, waist mouldings and brushing slide with brass knobs, four graduated block-front drawers with blocked rails and base moulding, cusped bracket feet, eight brass bail pulls and six escutcheons (build_linen_press.py). 205,900 triangles. 2.30 m to the crown assumed; case 115.8 x 50 cm.",
+      "cutout": "warm"
     }
   ]
 }

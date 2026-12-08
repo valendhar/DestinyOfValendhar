@@ -120,35 +120,35 @@ def combat(ctx):
 
 
 JOB_DETAILS = [
-    ("paladin", "VW-04", ("Paladin", "Paladin"), ("Tank · sword and shield, blessed", "Tank · Schwert und Schild, gesegnet"),
+    ("paladin", "VW-04", ("Paladin", "Paladin"), ("Tank · sword and shield, warding", "Tank · Schwert und Schild, Wehrkunst"),
      ("Bron, drill master of the Barracks and Training Yard", "Bron, Drillmeister der Kaserne und des Übungsplatzes"),
      ("Oxblood red, the kingdom's golden eagle", "Ochsenblutrot, der goldene Adler des Königreichs"),
      ("Paladins stand in front. They hold an enemy's attention, take the blows and keep the rest of the party out of harm's way.",
       "Paladine stehen vorn. Sie halten die Aufmerksamkeit eines Gegners, stecken die Schläge ein und halten den Rest der Gruppe aus der Gefahr."),
-     ["Combo strike", "Shield Bash", "Provoke", "Holy Guard", "Radiant Sweep"],
+     ["Warden's Chain", "Shield Bash", "Challenge", "Amber Guard", "Ward Sweep"],
      ("Shield up. Again. The wolf won't wait for you to be ready.", "Schild hoch. Nochmal. Der Wolf wartet nicht, bis du bereit bist."), "Bron"),
     ("ranger", "VW-05", ("Ranger", "Ranger"), ("Ranged damage · bow", "Fernkampf-Schaden · Bogen"),
      ("Hagen, ranger master of the Hunters' Lodge", "Hagen, Rangermeister der Jägerhütte"),
      ("Forest green, a bow", "Waldgrün, ein Bogen"),
      ("Rangers fight from a distance, set traps and leap back out of reach when a wolf gets too close.",
       "Ranger kämpfen aus der Distanz, stellen Fallen und springen zurück, wenn ein Wolf zu nah kommt."),
-     ["Quick Shot", "Piercing Arrow", "Volley", "Snare Trap", "Disengage"],
+     ["Quick Shot", "Piercing Arrow", "Volley", "Snare Trap", "Spring Back"],
      ("Breathe out, then loose. The forest is patient. Be more patient.", "Ausatmen, dann loslassen. Der Wald ist geduldig. Sei geduldiger."), "Hagen"),
     ("whitemage", "VW-06", ("White Mage", "Weißmagier"), ("Healer · staff", "Heiler · Stab"),
      ("Mira, herbalist of the Herbalist's House and the Spring Shrine", "Mira, Kräuterkundige im Kräuterhaus und am Quellschrein"),
      ("White and pale gold, a water drop", "Weiß und Blassgold, ein Wassertropfen"),
-     ("White Mages keep people alive: heals for one or for everyone, healing over time, cleansing poison, and raising the fallen.",
-      "Weißmagier halten Leute am Leben: Heilung für einen oder alle, Heilung über Zeit, Gift reinigen und Gefallene wiederbeleben."),
-     ["Stone", "Cure", "Medica", "Regen", "Esuna", "Raise"],
+     ("White Mages keep people alive: heals for one or for everyone, healing over time, cleansing poison, and bringing back friends who are down.",
+      "Weißmagier halten Leute am Leben: Heilung für einen oder alle, Heilung über Zeit, Gift reinigen und gestürzte Freunde wieder auf die Beine bringen."),
+     ["Flint Shard", "Mend", "Circle of Mending", "Living Current", "Cleanse", "Rekindle"],
      ("Keep them standing. That is the whole job, and it is enough.", "Halt sie auf den Beinen. Das ist die ganze Arbeit, und sie reicht."), "Mira"),
     ("elementalist", "VW-07", ("Elementalist", "Elementarist"), ("Magic damage · staff", "Magie-Schaden · Stab"),
      ("Elwyn, the mage of Elwyn's Tower", "Elwyn, der Magier aus Elwyns Turm"),
      ("Deep indigo, a golden four-pointed star", "Tiefes Indigo, ein goldener vierzackiger Stern"),
-     ("Elementalists throw fire, frost, lightning and earth: bolts, cones, channelled beams and spikes from the ground, with a "
-      "short blink to get clear.",
-      "Elementaristen schleudern Feuer, Frost, Blitz und Erde: Geschosse, Kegel, gebündelte Strahlen und Stacheln aus dem Boden, "
-      "dazu ein kurzer Sprung, um freizukommen."),
-     ["Fire Bolt", "Frost Cone", "Lightning Beam", "Earth Spike", "Blink"],
+     ("Elementalists throw fire, rime, storm and earth: bolts, cones, channelled lances and spikes from the ground, with a "
+      "short windstep to get clear.",
+      "Elementaristen schleudern Feuer, Raureif, Sturm und Erde: Geschosse, Kegel, gebündelte Lanzen und Stacheln aus dem Boden, "
+      "dazu ein kurzer Windschritt, um freizukommen."),
+     ["Fire Bolt", "Rime Cone", "Storm Lance", "Earth Spike", "Windstep"],
      ("Fire is easy. Stopping is the hard part. Mind the books.", "Feuer ist leicht. Aufhören ist das Schwere. Pass auf die Bücher auf."), "Elwyn"),
 ]
 
@@ -157,16 +157,16 @@ JOB_DETAILS = [
 JOB_ACTION = {
     "paladin": [("JOB-PAL-3", ("First lessons in the training yard", "Erste Lektionen auf dem Übungsplatz")),
                 ("JOB-PAL-1", ("Shield Bash", "Schildstoß")),
-                ("JOB-PAL-2", ("Radiant Sweep: a cone of holy light", "Strahlender Hieb: ein Kegel aus heiligem Licht"))],
+                ("JOB-PAL-2", ("Ward Sweep: an arc of golden light", "Wehrschwung: ein Bogen aus goldenem Licht"))],
     "ranger": [("JOB-RAN-3", ("First lessons on the archery range", "Erste Lektionen auf dem Schießplatz")),
                ("JOB-RAN-1", ("Volley: arrows rain down on a marked circle", "Salve: Pfeile regnen auf einen markierten Kreis")),
-               ("JOB-RAN-2", ("Snare Trap, then Disengage", "Schlingfalle, dann Rückzugssprung"))],
+               ("JOB-RAN-2", ("Snare Trap, then Spring Back", "Schlingfalle, dann Rücksprung"))],
     "whitemage": [("JOB-WM-3", ("First lessons at the spring shrine", "Erste Lektionen am Quellschrein")),
-                  ("JOB-WM-1", ("Medica: one heal for the whole group", "Medica: eine Heilung für die ganze Gruppe")),
-                  ("JOB-WM-2", ("Raise: bringing a fallen friend back", "Wiederbeleben: einen gefallenen Freund zurückholen"))],
+                  ("JOB-WM-1", ("Circle of Mending: one heal for the whole group", "Kreis der Heilung: eine Heilung für die ganze Gruppe")),
+                  ("JOB-WM-2", ("Rekindle: bringing a downed friend back", "Wiederentfachen: einen gestürzten Freund zurückholen"))],
     "elementalist": [("JOB-ELE-3", ("First lessons in the rune circle", "Erste Lektionen im Runenkreis")),
-                     ("JOB-ELE-1", ("Lightning Beam", "Blitzstrahl")),
-                     ("JOB-ELE-2", ("Frost Cone and Earth Spike", "Frostkegel und Erdstachel"))],
+                     ("JOB-ELE-1", ("Storm Lance", "Sturmlanze")),
+                     ("JOB-ELE-2", ("Rime Cone and Earth Spike", "Raureifkegel und Erdstachel"))],
 }
 
 
