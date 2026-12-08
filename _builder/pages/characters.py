@@ -106,8 +106,8 @@ def creatures(ctx):
     ("CR-08", ("Brown bear", "Braunbär"), ("Not in the vertical slice for certain. If it comes, it lives deep in the spruce.",
                                           "In der Vertical Slice noch nicht sicher. Wenn er kommt, lebt er tief im Fichtenwald.")),
 ])}
-<p class="lede" style="margin-top:56px">{t("Past the wolves, bandits wait on the road east, and the dead of an old wolf-cult guard the barrow beneath the hill.",
-                                         "Hinter den Wölfen lauern Banditen auf der Straße nach Osten, und die Toten eines alten Wolfskults bewachen das Hügelgrab unter dem Hügel.")}</p>""")
+<p class="lede" style="margin-top:56px">{t("Past the wolves, bandits wait on the road east, and the restless dead of an old knight's barrow guard the hill.",
+                                         "Hinter den Wölfen lauern Banditen auf der Straße nach Osten, und die ruhelosen Toten im Hügelgrab eines alten Ritters bewachen den Hügel.")}</p>""")
 
 
 PAGES = {

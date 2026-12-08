@@ -219,9 +219,9 @@ def road(ctx):
 <div style="margin-top:80px">
 {feature(ctx, "DG-01", ("Beneath the hill", "Unter dem Hügel"), ("The dungeon", "Das Verlies"), [
     ("An entrance hall, three rooms of enemies, a bridge, a round boss chamber thirty metres across, and a tunnel back out to "
-     "the road. Best with other players. It is the barrow of a forgotten wolf-cult, and its dead still stand guard.",
+     "the road. Best with other players. It is the grave of an old knight, kept by the forgotten Wolf Vigil. Hayn remembers it as a wolf-cult's barrow, and its dead still stand guard.",
      "Eine Eingangshalle, drei Räume voller Gegner, eine Brücke, eine runde Bosskammer von dreißig Metern und ein Tunnel zurück "
-     "zur Straße. Am besten mit anderen Spielern. Es ist das Hügelgrab eines vergessenen Wolfskults, und seine Toten halten noch immer Wache.")],
+     "zur Straße. Am besten mit anderen Spielern. Es ist das Grab eines alten Ritters, gehütet von der vergessenen Wolfswacht. Hayn erinnert sich daran als Hügelgrab eines Wolfskults, und seine Toten halten noch immer Wache.")],
     flip=True)}
 </div>
 {barrow(ctx)}""")
@@ -232,7 +232,7 @@ def barrow(ctx):
     shots = [(i, t(*c)) for i, c in [
         ("DG-02", ("The first pack, in the entrance hall", "Das erste Rudel in der Eingangshalle")),
         ("DG-03", ("The bridge: skeleton archers and a bone wolf over the chasm", "Die Brücke: Skelettbogenschützen und ein Knochenwolf über dem Abgrund")),
-        ("DG-07", ("The wolf-cult altar, and a sealed door that starts to open", "Der Altar des Wolfskults und eine versiegelte Tür, die sich öffnet")),
+        ("DG-07", ("The Wolf Vigil's altar, and a sealed door that starts to open", "Der Altar der Wolfswacht und eine versiegelte Tür, die sich öffnet")),
         ("DG-04", ("The Barrow Warden wakes: step out of the line of its blow", "Der Hügelgrabwächter erwacht: Raus aus der Bahn seines Hiebs")),
         ("DG-05", ("Phase two: the wolf spirit breaks free", "Phase zwei: Der Wolfsgeist bricht hervor")),
         ("DG-06", ("Back into the light, out through the tunnel to the road", "Zurück ins Licht, durch den Tunnel hinaus zur Straße")),

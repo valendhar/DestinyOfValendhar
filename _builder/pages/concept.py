@@ -13,6 +13,13 @@ from concept_de import NAMES, SUFFIX
 SHEETS = json.loads((Path(__file__).resolve().parent.parent / "concept_sheets.json").read_text(encoding="utf-8"))
 # Images filed outside the prompt list that still belong on a page (user, 2026-11-16: show every image we made).
 SHEETS += [{"id": "DK-01b", "name": "Barrow architecture kit, mottled stone variant", "number": 0, "folder": "wolfwood"}]
+# The bone wolf's head study and poses, made from the slice prompts (Part G) on 8 Dec 2026.
+SHEETS += [{"id": "EN-06C-H", "name": "Barrow hound, head study", "number": 0, "folder": "creatures"},
+           {"id": "EN-06C-P", "name": "Barrow hound, attack poses", "number": 0, "folder": "creatures"}]
+# Names the story changed after gen_order.py wrote the list (8 Dec 2026: the barrow belongs to the Wolf Vigil, not a wolf-cult).
+RENAMED = {"DK-08": "Wolf Vigil altar and relics"}
+for e in SHEETS:
+    e["name"] = RENAMED.get(e["id"], e["name"])
 # The story's new people, made from the slice prompts (gen_slice_prompts.py), not from gen_order.py.
 SHEETS += [{"id": f"CH-{key}-{part}", "name": f"{name}, {suffix}", "number": 0, "folder": "people"}
            for key, name in [("JOST", "Jost Hermannsohn"), ("ELFRIEDE", "Old Elfriede"), ("CLOTILDE", "Clotilde"), ("LYVARA", "Lyvara")]
