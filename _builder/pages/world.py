@@ -65,6 +65,18 @@ def valendhar(ctx):
      "adventure begins. The vertical slice ends on the hill above it, at the Sachsenhausen Warte, with the city in view.",
      "In Frankfurt lernen die Helden ihr Handwerk wirklich, in den großen Häusern ihrer Gilden, und hier beginnt das "
      "eigentliche Abenteuer. Die Vertical Slice endet auf dem Hügel darüber, an der Sachsenhäuser Warte, mit der Stadt in Sicht.")])}
+{feature(ctx, "MAP-EUROPE-250", ("The map", "Die Karte"), ("Europe in the year 250 of the New Home", "Europa im Jahr 250 der Neuen Heimat"), [
+    ("In the west lies the Europe people know: England, France, Italy and the United German Kingdom, from Cologne and Hamburg "
+     "to Dresden on its eastern border. East of the kingdom the continent was torn open in the Fall, and new land came down "
+     "from other worlds: the ice mountains of Ilvaren, the golden Weeping Wood and, beyond them, the Fallen Land.",
+     "Im Westen liegt das Europa, das man kennt: England, Frankreich, Italien und das Vereinigte Deutsche Königreich, von Köln "
+     "und Hamburg bis Dresden an seiner Ostgrenze. Östlich des Königreichs wurde der Kontinent im Fall aufgerissen, und neues "
+     "Land kam aus anderen Welten herab: die Eisberge von Ilvaren, der goldene Weinende Wald und dahinter das Gefallene Land."),
+    ("Between the kingdom and the new lands lie the abandoned provinces, where the old roads break off. Bohemia, Poland and "
+     "Hungary now lie far to the east, beyond lands that nobody in Hayn has seen.",
+     "Zwischen dem Königreich und den neuen Ländern liegen die verlassenen Provinzen, wo die alten Straßen abbrechen. Böhmen, "
+     "Polen und Ungarn liegen jetzt weit im Osten, hinter Ländern, die in Hayn noch niemand gesehen hat.")],
+    flip=True)}
 <h2 style="margin-top:56px">{t("Explore", "Erkunden")}</h2>
 {modes(ctx, [
     (("The town", "Die Stadt"), (f'<a href="{ctx.url("world/hayn.html")}">Hayn</a>',) * 2,

@@ -27,6 +27,8 @@ ORIGINALS = HERE / "images" / "originals"
 # Character images and the concept sheets are published too (the Concept Art pages). originals come last, so they win on a shared id.
 SOURCES = [HERE / "images" / "characters", HERE / "images" / "sheets", ORIGINALS]
 PRIVATE_SHEETS = HERE / "images" / "sheets" / "materials"  # material and texture library: private, never built
+# the modular kit and the historical pieces left the site on 2026-12-09 ("they do not fit it"): no web copies
+OFF_SITE_SHEETS = [HERE / "images" / "sheets" / "kit", HERE / "images" / "sheets" / "historical"]
 IMG_OUT = OUT / "assets" / "img"
 
 SITE_TITLE = "Destiny of Valendhar"
@@ -268,7 +270,7 @@ def process_images():
     # _Docs/Tools/cutout.py) replace the portraits of the same name in characters.
     chosen = {}
     for src in [f for d in SOURCES for f in sorted(d.rglob("*"))]:
-        if PRIVATE_SHEETS in src.parents or (HERE / "images" / "sheets" / "cc5") in src.parents:
+        if PRIVATE_SHEETS in src.parents or (HERE / "images" / "sheets" / "cc5") in src.parents or any(d in src.parents for d in OFF_SITE_SHEETS):
             continue  # the CC5 base-body templates are working references for the prompts, not site pictures  # the material library stays off the site (2026-11-11): no web copy, so nothing is published
         if src.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
             chosen[src.stem.strip().upper()] = src  # a stray space before the extension happens when saving
@@ -503,7 +505,7 @@ TAB_SHORT = {
     "concept/index.html": ("Overview", "Überblick"), "concept/heroes.html": ("Heroes", "Helden"),
     "concept/people.html": ("People", "Leute"), "concept/creatures.html": ("Creatures", "Kreaturen"),
     "concept/buildings.html": ("Buildings", "Gebäude"), "concept/props.html": ("Props", "Requisiten"),
-    "concept/wolfwood.html": ("Wolfwood", "Wolfwood"), "concept/kit.html": ("Modular kit", "Baukasten"),
+    "concept/wolfwood.html": ("Wolfwood", "Wolfwood"),
     "concept/gear.html": ("Gear", "Ausrüstung"),
     "game/index.html": ("Overview", "Überblick"), "journey/index.html": ("Portal to Watchtower", "Portal zur Warte"),
 }
