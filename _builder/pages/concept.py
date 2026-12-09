@@ -24,6 +24,18 @@ for e in SHEETS:
 SHEETS += [{"id": f"CH-{key}-{part}", "name": f"{name}, {suffix}", "number": 0, "folder": "people"}
            for key, name in [("JOST", "Jost Hermannsohn"), ("ELFRIEDE", "Old Elfriede"), ("CLOTILDE", "Clotilde"), ("LYVARA", "Lyvara")]
            for part, suffix in [("PT", "portrait"), ("FULL", "full body"), ("C1", "CC5 1: four-view character")]]
+# The recruit squad, the barrow's new dead and rooms, and the den's scorched side: slice prompts S100-S120, filed 9 Dec 2026.
+SHEETS += [{"id": f"CH-{key}-{part}", "name": f"{name}, {suffix}", "number": 0, "folder": "people"}
+           for key, name in [("RUPRECHT", "Ruprecht"), ("AGNES", "Agnes"), ("KASPAR", "Kaspar"), ("IDA", "Ida")]
+           for part, suffix in [("PT", "portrait"), ("FULL", "full body")]]
+SHEETS += [{"id": i, "name": n, "number": 0, "folder": f} for i, n, f in [
+    ("EN-06D-S", "Vigil acolyte, design sheet", "creatures"), ("EN-06E-S", "Barrow knight, design sheet", "creatures"),
+    ("EN-06F-S", "Lamp-shade, design sheet", "creatures"), ("EN-10-S", "Gerwin the Huntsman, design sheet", "creatures"),
+    ("EN-11-S", "The Bone Colossus, design sheet", "creatures"), ("EN-12-S", "Margarethe Venn, the Last Keeper, design sheet", "creatures"),
+    ("DK-12", "The kennel court", "wolfwood"), ("DK-13", "The ledge path along the chasm", "wolfwood"),
+    ("DK-14", "The chain landing", "wolfwood"), ("DK-15", "The keepers' cells", "wolfwood"),
+    ("DK-16", "The lamp hall", "wolfwood"), ("DK-17", "The processional", "wolfwood"),
+    ("FS-10", "Wolf den arena, the scorched side", "wolfwood")] if i not in {e["id"] for e in SHEETS}]
 BY_ID = {e["id"]: e for e in SHEETS}
 EXTRA = re.compile(r"-(E1|E2|D)$")
 SHOW_EN = {"CC5 1: four-view character": "model sheet"}
@@ -146,8 +158,8 @@ def creatures(ctx):
               pick("creatures", r"^EN-0[124]-"), first=True)
         + block(ctx, ("Beasts of the forest", "Tiere des Waldes"), None, pick("creatures", r"^(EN-03-|CR-)"))
         + block(ctx, ("Road bandits", "Straßenräuber"), None, pick("creatures", r"^EN-05"), tall=True)
-        + block(ctx, ("Beneath the hill", "Unter dem Hügel"), ("The barrow's dead and the Warden who guards them.",
-                                                              "Die Toten im Hügelgrab und der Hüter, der über sie wacht."), pick("creatures", r"^EN-0[67]"), tall=True)
+        + block(ctx, ("Beneath the hill", "Unter dem Hügel"), ("The barrow's dead, the keepers who stayed, and the Warden who guards them.",
+                                                              "Die Toten im Hügelgrab, die Hüter, die geblieben sind, und der Wächter, der über sie wacht."), pick("creatures", r"^EN-(0[67]|1[0-2])"), tall=True)
         + block(ctx, ("Farm animals", "Hoftiere"), None, pick("creatures", r"^AN-")))
 
 

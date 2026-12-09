@@ -97,4 +97,12 @@ NAMES = {
 NAMES.update({"Coat of arms of Hayn": "Wappen von Hayn", "Coat of arms of the kingdom": "Wappen des Königreichs",
               "Barrow architecture kit, mottled stone variant": "Bauteile des Hügelgrabs, gefleckter Stein",
               "Jost Hermannsohn": "Jost Hermannsohn", "Old Elfriede": "Die alte Elfriede", "Clotilde": "Clotilde", "Lyvara": "Lyvara",
-              "Wolf Vigil altar and relics": "Altar und Reliquien der Wolfswacht"})
+              "Wolf Vigil altar and relics": "Altar und Reliquien der Wolfswacht",
+              "Ruprecht": "Ruprecht", "Agnes": "Agnes", "Kaspar": "Kaspar", "Ida": "Ida",
+              "Vigil acolyte": "Akolyth der Wolfswacht", "Barrow knight": "Ritter des Hügelgrabs", "Lamp-shade": "Lampenschatten",
+              "Gerwin the Huntsman": "Gerwin der Jäger", "The Bone Colossus": "Der Knochenkoloss",
+              "Margarethe Venn, the Last Keeper": "Margarethe Venn, die letzte Hüterin",
+              "The kennel court": "Der Zwingerhof", "The ledge path along the chasm": "Der Felspfad an der Schlucht",
+              "The chain landing": "Die Kettenplattform", "The keepers' cells": "Die Zellen der Hüter",
+              "The lamp hall": "Die Lampenhalle", "The processional": "Der Prozessionsgang",
+              "Wolf den arena, the scorched side": "Arena im Wolfsbau, die verbrannte Seite"})
