@@ -260,12 +260,176 @@ def barrow(ctx):
             + ctx.gallery(shots, "gallery-3 gallery-169"))
 
 
+def story(ctx):
+    t = ctx.t
+    slice_shots = [
+        ("STORY-01", ("A letter of posting at the South Gate, and Jost, the first friend", "Ein Marschbefehl am Südtor, und Jost, der erste Freund")),
+        ("STORY-02", ("On the road to Frankfurt, the cart is ambushed", "Auf der Straße nach Frankfurt wird der Wagen überfallen")),
+        ("STORY-03", ("Blood knows blood: every dead lamp in the barrow burns gold", "Blut erkennt Blut: Jede tote Lampe im Hügelgrab brennt golden")),
+        ("STORY-04", ("Lyvara, and a staff at the throat", "Lyvara, und ein Stab an der Kehle")),
+    ]
+    shots = [(i, t(*c)) for i, c in slice_shots]
+    return section(f"""
+<div class="intro" style="margin-bottom:80px">
+  <div class="prose">
+    <p class="big">{t("Two hundred and fifty years ago a dragon fell out of the sky, and the world grew around it. "
+                      "Destiny of Valendhar begins in a quiet forest town, with a recruit who came to serve a term and go home.",
+                      "Vor zweihundertfünfzig Jahren fiel ein Drache vom Himmel, und die Welt wuchs um ihn herum. "
+                      "Destiny of Valendhar beginnt in einer stillen Waldstadt, mit einem Rekruten, der gekommen ist, um seine Zeit abzudienen "
+                      "und wieder heimzugehen.")}</p>
+    <p>{t("A hopeful epic with grim edges: old forests and half-timbered towns, new peoples from other worlds, and a wound in "
+          "the sky that everyone in the kingdom has grown up under. This page tells the world's story up to the end of the "
+          "vertical slice, and only hints at what comes after.",
+          "Ein hoffnungsvolles Epos mit dunklen Rändern: alte Wälder und Fachwerkstädte, neue Völker aus anderen Welten und eine "
+          "Wunde am Himmel, unter der jeder im Königreich aufgewachsen ist. Diese Seite erzählt die Geschichte der Welt bis zum Ende "
+          "der Vertical Slice und deutet nur an, was danach kommt.")}</p>
+  </div>
+  {facts(ctx, [
+      (("The year", "Das Jahr"), ("250 NH, “of the New Home”", "250 NH, „der Neuen Heimat“")),
+      (("The world", "Die Welt"), ("Valendhar, Earth and the lands that fell into it", "Valendhar, die Erde und die Länder, die in sie fielen")),
+      (("The kingdom", "Das Königreich"), ("The United German Kingdom, ruled from Frankfurt", "Das Vereinigte Deutsche Königreich, regiert von Frankfurt aus")),
+      (("Its patron", "Sein Schutzpatron"), ("Saint Michael the Archangel", "Der heilige Erzengel Michael")),
+      (("In the sky", "Am Himmel"), ("The Halo, a black rift ringed with silver", "Der Halo, ein schwarzer Riss mit silbernem Rand")),
+  ])}
+</div>
+
+<h2>{t("Saint Michael and the dragon", "Der heilige Michael und der Drache")}</h2>
+<div class="prose" style="margin-bottom:56px">
+  <p>{t("In Valendhar, God and His angels are real. The story never contradicts the faith, but it also never preaches: the faith "
+        "lives in the background, in a wayside shrine on the road, a word before a fight, a gesture at a grave. Churches are "
+        "places of prayer, not quest hubs.",
+        "In Valendhar sind Gott und Seine Engel wirklich. Die Geschichte widerspricht dem Glauben nie, aber sie predigt auch nicht: "
+        "Der Glaube lebt im Hintergrund, in einem Bildstock an der Straße, einem Wort vor dem Kampf, einer Geste an einem Grab. "
+        "Kirchen sind Orte des Gebets, keine Questzentren.")}</p>
+  <p>{t("Long ago there was war in heaven. The great dragon, servant of the Adversary, rose with the angels who followed it, and "
+        "the archangel Michael led the host of the faithful against it. The dragon was defeated and cast down, as the old "
+        "scriptures tell. Every angel had to choose a side. Most stood with Michael, some went with the dragon and became the "
+        "Fallen, and a few refused to choose at all.",
+        "Vor langer Zeit gab es Krieg im Himmel. Der große Drache, Diener des Widersachers, erhob sich mit den Engeln, die ihm "
+        "folgten, und der Erzengel Michael führte das Heer der Treuen gegen ihn. Der Drache wurde besiegt und hinabgestürzt, wie es "
+        "die alten Schriften erzählen. Jeder Engel musste eine Seite wählen. Die meisten standen zu Michael, manche gingen mit dem "
+        "Drachen und wurden zu den Gefallenen, und einige wenige weigerten sich, überhaupt zu wählen.")}</p>
+  <p>{t("God made many worlds, each with its own people and its own angels, kept apart by walls. Beneath one of them the dragon "
+        "was bound with five bindings. In the year that became the first of a new calendar, it broke two of them and struck at "
+        "Earth, the world the faithful believe God Himself once walked. Michael's host cast it down a second time.",
+        "Gott schuf viele Welten, jede mit ihrem eigenen Volk und ihren eigenen Engeln, getrennt durch Mauern. Unter einer von ihnen "
+        "wurde der Drache mit fünf Fesseln gebunden. In dem Jahr, das zum ersten eines neuen Kalenders wurde, zerriss er zwei davon "
+        "und schlug nach der Erde, der Welt, auf der nach dem Glauben der Treuen Gott selbst einst wandelte. Michaels Heer stürzte "
+        "ihn ein zweites Mal hinab.")}</p>
+  <p>{t("This time it fell through the worlds and dragged their lands with it. Since that day Saint Michael has been the "
+        "patron of the kingdom. His name is on the knightly Order that holds the borders, his dragon-slaying is carved over old "
+        "graves and gates, and when a watch-fire is lit on the Landwehr, it is his name the guards say.",
+        "Diesmal stürzte er durch die Welten und riss ihre Länder mit sich. Seit jenem Tag ist der heilige Michael der Schutzpatron "
+        "des Königreichs. Sein Name steht über dem Ritterorden, der die Grenzen hält, sein Kampf mit dem Drachen ist über alte "
+        "Gräber und Tore gemeißelt, und wenn auf der Landwehr ein Wachfeuer entzündet wird, sprechen die Wachen seinen Namen.")}</p>
+</div>
+
+{feature(ctx, "MAP-EUROPE-250", ("Year 1 of the New Home", "Jahr 1 der Neuen Heimat"), ("The Fall, and the world that grew", "Der Sturz, und die Welt, die wuchs"), [
+    ("Where the dragon came down, in the east of Europe, the world grew. Land from other worlds came down with it: the "
+     "mountain realm of the elf-like Shumadii, the singing forest of the feline Caithians, and the ruined homeland of the "
+     "Dharcons, a hard people ruled by fallen angels who pose as their gods. Above the place where the dragon fell, a wound "
+     "in the sky still burns: the Halo. Smaller rifts opened all over Europe.",
+     "Wo der Drache niederging, im Osten Europas, wuchs die Welt. Land aus anderen Welten kam mit ihm herab: das Bergreich der "
+     "elfenhaften Shumadii, der singende Wald der katzenhaften Caithianer und die zerstörte Heimat der Dharconen, eines harten "
+     "Volkes, das von gefallenen Engeln beherrscht wird, die sich als seine Götter ausgeben. Über der Stelle, an der der Drache "
+     "fiel, brennt noch immer eine Wunde am Himmel: der Halo. Kleinere Risse öffneten sich überall in Europa."),
+    ("The Shumadii keep their own covenant with the same God, in sagas and runes that rhyme with the kingdom's faith. They "
+     "named the merged world Valendhar, the new home, and the calendar still counts from the Fall.",
+     "Die Shumadii halten ihren eigenen Bund mit demselben Gott, in Sagas und Runen, die sich mit dem Glauben des Königreichs "
+     "reimen. Sie nannten die verschmolzene Welt Valendhar, die neue Heimat, und der Kalender zählt bis heute vom Sturz an.")])}
+
+{feature(ctx, "OH-GATE", ("The Storm", "Der Sturm"), ("The Landwehr and the Order of Saint Michael", "Die Landwehr und der Orden des heiligen Michael"), [
+    ("The Fallen and the dragon's brood came with the lands, and whole provinces in the east were lost. The great cities held "
+     "behind their Landwehr: rings of ramparts, farmsteads and watchtowers called Warten, warded by the first Magi and manned by "
+     "the new Order of Saint Michael, founded in Frankfurt. Frankfurt's ring was the first and the model for all the others.",
+     "Die Gefallenen und die Brut des Drachen kamen mit den Ländern, und ganze Provinzen im Osten gingen verloren. Die großen "
+     "Städte hielten sich hinter ihrer Landwehr: Ringen aus Wällen, Höfen und Wachtürmen, den Warten, geschützt von den ersten "
+     "Magiern und bemannt vom neuen Orden des heiligen Michael, gegründet in Frankfurt. Frankfurts Ring war der erste und das "
+     "Vorbild für alle anderen."),
+    ("When the Storm was over, the surviving cities united under Frankfurt's king as the United German Kingdom. Everyone "
+     "learned to draw on vael, the life-energy woven into all creation, stored in amber and set into Artifacts. About a "
+     "century later a knight of Hayn, Sir Wolfram, fell fighting the brood and was buried under a hill. His comrades kept "
+     "lamps burning in his grave until they died out, and the town forgot why.",
+     "Als der Sturm vorüber war, vereinten sich die überlebenden Städte unter Frankfurts König zum Vereinigten Deutschen "
+     "Königreich. Alle lernten, Vael zu nutzen, die Lebenskraft, die in alle Schöpfung gewoben ist, gespeichert in Bernstein und "
+     "gefasst in Artefakte. Etwa ein Jahrhundert später fiel ein Ritter aus Hayn, Sir Wolfram, im Kampf gegen die Brut und wurde "
+     "unter einem Hügel begraben. Seine Gefährten hielten in seinem Grab Lampen am Brennen, bis sie selbst starben und die Stadt "
+     "vergaß, warum.")],
+    flip=True)}
+
+<h2 style="margin-top:72px">{t("250 NH: Blood knows blood", "250 NH: Blut erkennt Blut")}</h2>
+<div class="prose" style="margin-bottom:28px">
+  <p>{t("The vertical slice. The brood is stirring again, and far in the east a warlord gathers an army under the Black "
+        "Dragon Banner. In Hayn, nobody has heard of it yet. You step off the floating stone of a Rune Portal as a recruit of "
+        "the Landwehr, with a letter of posting and a plan to serve your term. You choose a discipline, learn to draw on vael, "
+        "and help the Watch with wolves that have come too far out of the Wolfwood.",
+        "Die Vertical Slice. Die Brut regt sich wieder, und weit im Osten sammelt ein Kriegsherr ein Heer unter dem Banner des "
+        "Schwarzen Drachen. In Hayn hat davon noch niemand gehört. Du trittst als Rekrut der Landwehr vom schwebenden Stein eines "
+        "Runenportals, mit einem Marschbefehl und dem Plan, deine Zeit abzudienen. Du wählst eine Disziplin, lernst Vael zu nutzen "
+        "und hilfst der Wache gegen Wölfe, die zu weit aus dem Wolfwood gekommen sind.")}</p>
+  <p>{t("The wolves are not the problem. Something has driven them out of the deep wood, and it left a black scale behind. "
+        "Escorting a merchant with the captain's report to Frankfurt, you are sent under a hill where the dead have started to "
+        "walk at dusk. In the deepest chamber you free Sir Wolfram from what held him. With his last breath the old knight "
+        "looks at you and knows you: blood knows blood. His Artifact turns gold in your hand, every dead lamp in the barrow "
+        "lights at once, and you fall.",
+        "Die Wölfe sind nicht das Problem. Etwas hat sie aus dem tiefen Wald getrieben, und es hat eine schwarze Schuppe "
+        "zurückgelassen. Als du einen Händler mit dem Bericht des Hauptmanns nach Frankfurt begleitest, wirst du unter einen Hügel "
+        "geschickt, wo die Toten in der Dämmerung zu wandeln begonnen haben. In der tiefsten Kammer befreist du Sir Wolfram von "
+        "dem, was ihn festhielt. Mit seinem letzten Atemzug sieht der alte Ritter dich an und erkennt dich: Blut erkennt Blut. "
+        "Sein Artefakt wird in deiner Hand golden, jede tote Lampe im Hügelgrab entzündet sich zugleich, und du stürzt.")}</p>
+  <p>{t("You wake with a staff at your throat. Lyvara, a young Shumadii healer of the Order, saw the hill light up and came in. "
+        "At first light the two of you reach the Sachsenhausen Warte and look down on Frankfurt. Nobody is waiting, and nobody "
+        "knows what happened under the hill. Not yet.",
+        "Du erwachst mit einem Stab an der Kehle. Lyvara, eine junge Shumadii-Heilerin des Ordens, sah den Hügel aufleuchten und "
+        "kam herein. Im ersten Licht erreicht ihr beide die Sachsenhäuser Warte und blickt auf Frankfurt hinab. Niemand wartet, "
+        "und niemand weiß, was unter dem Hügel geschehen ist. Noch nicht.")}</p>
+</div>
+{ctx.gallery(shots, "gallery-2 gallery-169")}
+
+<h2 style="margin-top:72px">{t("What awaits in the full game", "Was dich im ganzen Spiel erwartet")}</h2>
+<div class="prose" style="margin-bottom:28px">
+  <p>{t("The vertical slice ends where the real adventure begins. In the full game Frankfurt becomes your home: the great "
+        "houses of the guilds where you truly learn your craft, the newcomers' quarters of Shumadii and Caithians, and the "
+        "trials that wait outside the walls. What woke in you under the hill does not stay quiet. Old Artifacts answer your "
+        "touch, and people start to notice, some of them to help you and some to use you.",
+        "Die Vertical Slice endet dort, wo das eigentliche Abenteuer beginnt. Im ganzen Spiel wird Frankfurt deine Heimat: die "
+        "großen Häuser der Gilden, in denen du dein Handwerk wirklich lernst, die Viertel der Neuankömmlinge, Shumadii und "
+        "Caithianer, und die Prüfungen vor den Mauern. Was unter dem Hügel in dir erwacht ist, bleibt nicht still. Alte Artefakte "
+        "antworten auf deine Berührung, und die Leute beginnen, es zu bemerken, manche, um dir zu helfen, und manche, um dich zu "
+        "benutzen.")}</p>
+  <p>{t("From Frankfurt the road leads east, over the mountains of the Shumadii and into lands no one in Hayn has seen. The "
+        "war comes closer, the Halo burns brighter, and you learn why the dragon's bindings matter, and what it costs to keep "
+        "them. Lyvara and the friends you make in Hayn walk much of that road with you. Whose blood you carry is the question "
+        "the whole story keeps asking.",
+        "Von Frankfurt führt die Straße nach Osten, über die Berge der Shumadii und in Länder, die in Hayn noch niemand gesehen "
+        "hat. Der Krieg kommt näher, der Halo brennt heller, und du erfährst, warum die Fesseln des Drachen wichtig sind und was "
+        "es kostet, sie zu halten. Lyvara und die Freunde, die du in Hayn gewinnst, gehen einen großen Teil dieses Weges mit dir. "
+        "Wessen Blut du trägst, ist die Frage, die die ganze Geschichte immer wieder stellt.")}</p>
+</div>
+{modes(ctx, [
+    (("A city to call home", "Eine Stadt als Heimat"), ("Frankfurt on the Main", "Frankfurt am Main"),
+     ("Guild halls, the newcomers' quarters and the first trials beyond the walls.",
+      "Gildenhäuser, die Viertel der Neuankömmlinge und die ersten Prüfungen vor den Mauern.")),
+    (("A journey east", "Eine Reise nach Osten"), ("Into the lands that fell", "In die Länder, die fielen"),
+     ("Mountain longhalls, singing forests and the edge of the blight.",
+      "Langhäuser in den Bergen, singende Wälder und der Rand der Fäule.")),
+    (("A question", "Eine Frage"), ("Blood knows blood", "Blut erkennt Blut"),
+     ("What woke under the hill, and who else is looking for it.",
+      "Was unter dem Hügel erwacht ist, und wer sonst danach sucht.")),
+])}""")
+
+
 PAGES = {
     "world/index.html": dict(
         title=("Valendhar", "Valendhar"), kicker=("World", "Welt"),
         lede=("A medieval Germany that never was: old forests, walled towns and the floating stones that bring travellers in.",
               "Ein mittelalterliches Deutschland, das es nie gab: alte Wälder, ummauerte Städte und die schwebenden Steine, die Reisende herbringen."),
         banner=["WORLD-BANNER", "BE-01"], body=valendhar),
+    "world/story.html": dict(
+        title=("The Story", "Die Geschichte"), kicker=("World", "Welt"),
+        lede=("Saint Michael, a fallen dragon, a world that grew, and a recruit who wakes something under a hill.",
+              "Der heilige Michael, ein gestürzter Drache, eine Welt, die wuchs, und ein Rekrut, der unter einem Hügel etwas weckt."),
+        banner=["STORY-BANNER", "STORY-03"], body=story),
     "world/hayn.html": dict(
         title=("Hayn", "Hayn"), kicker=("World", "Welt"),
         lede=("A half-timbered town behind a stone wall, in the king's forest of Three-Oaks.",

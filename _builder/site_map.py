@@ -21,6 +21,7 @@ NAV = [
     ]),
     (("World", "Welt"), "world/index.html", [
         (("Valendhar", "Valendhar"), "world/index.html", []),
+        (("The Story", "Die Geschichte"), "world/story.html", []),
         (("Hayn", "Hayn"), "world/hayn.html", []),
         (("The Wolfwood", "Der Wolfwood"), "world/wolfwood.html", []),
         (("Road to Frankfurt", "Straße nach Frankfurt"), "world/road.html", []),
