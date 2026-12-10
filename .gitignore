@@ -11,3 +11,6 @@ _builder/images/inbox/
 
 # New material library (private, never published)
 Textures/
+
+# Meshy meshes from the split prop sheets (they belong to the Unreal project, not the site)
+Meshes/
