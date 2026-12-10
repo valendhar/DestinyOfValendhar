@@ -62,7 +62,7 @@ def valendhar(ctx):
      "gebaut sind, führt hinüber nach Sachsenhausen am Südufer, einem Viertel der Fischer, Gärten und Obstwiesen, und Mauern "
      "und Türme umschließen beide Hälften der Stadt. Über den steilen Dächern ragen der Domturm und die Halle des Königs auf."),
     ("Frankfurt is where the heroes truly learn their craft, in the great houses of their guilds, and where the real "
-     "adventure begins. The vertical slice ends on the hill above it, at the Sachsenhausen Warte, with the city in view.",
+     "adventure begins. The vertical slice ends on the hill above it, at the Sachsenhausen Watchtower, with the city in view.",
      "In Frankfurt lernen die Helden ihr Handwerk wirklich, in den großen Häusern ihrer Gilden, und hier beginnt das "
      "eigentliche Abenteuer. Die Vertical Slice endet auf dem Hügel darüber, an der Sachsenhäuser Warte, mit der Stadt in Sicht.")])}
 {feature(ctx, "MAP-EUROPE-250", ("The map", "Die Karte"), ("Europe in the year 250 of the New Home", "Europa im Jahr 250 der Neuen Heimat"), [
@@ -215,7 +215,7 @@ def road(ctx):
         (("The ambush point", "Der Hinterhalt"), ("An overturned cart and scattered crates. Two waves to survive.", "Ein umgestürzter Karren und verstreute Kisten. Zwei Wellen zu überleben.")),
         (("The wounded scout", "Der verwundete Kundschafter"), ("He has seen what is under the hill.", "Er hat gesehen, was unter dem Hügel ist.")),
         (("The dungeon entrance", "Der Verlieseingang"), ("An overgrown stone archway into a hillside, carved with wolf heads.", "Ein überwucherter Steinbogen in einen Hang, mit eingemeißelten Wolfsköpfen.")),
-        (("The Sachsenhausen Warte", "Die Sachsenhäuser Warte"), ("The end of the vertical slice, with Frankfurt below.", "Das Ende der Vertical Slice, mit Frankfurt darunter.")),
+        (("The Sachsenhausen Watchtower", "Die Sachsenhäuser Warte"), ("The end of the vertical slice, with Frankfurt below.", "Das Ende der Vertical Slice, mit Frankfurt darunter.")),
     ]
     return section(f"""
 {feature(ctx, "VW-08", ("Leaving Hayn", "Hayn verlassen"), ("The road to the capital", "Die Straße zur Hauptstadt"), [
@@ -318,7 +318,7 @@ def story(ctx):
         "ihn ein zweites Mal hinab.")}</p>
   <p>{t("This time it fell through the worlds and dragged their lands with it. Since that day Saint Michael has been the "
         "patron of the kingdom. His name is on the knightly Order that holds the borders, his dragon-slaying is carved over old "
-        "graves and gates, and when a watch-fire is lit on the Landwehr, it is his name the guards say.",
+        "graves and gates, and when a watch-fire is lit on the Ramparts, it is his name the guards say.",
         "Diesmal stürzte er durch die Welten und riss ihre Länder mit sich. Seit jenem Tag ist der heilige Michael der Schutzpatron "
         "des Königreichs. Sein Name steht über dem Ritterorden, der die Grenzen hält, sein Kampf mit dem Drachen ist über alte "
         "Gräber und Tore gemeißelt, und wenn auf der Landwehr ein Wachfeuer entzündet wird, sprechen die Wachen seinen Namen.")}</p>
@@ -338,9 +338,9 @@ def story(ctx):
      "Die Shumadii halten ihren eigenen Bund mit demselben Gott, in Sagas und Runen, die sich mit dem Glauben des Königreichs "
      "reimen. Sie nannten die verschmolzene Welt Valendhar, die neue Heimat, und der Kalender zählt bis heute vom Sturz an.")])}
 
-{feature(ctx, "OH-GATE", ("The Storm", "Der Sturm"), ("The Landwehr and the Order of Saint Michael", "Die Landwehr und der Orden des heiligen Michael"), [
+{feature(ctx, "OH-GATE", ("The Storm", "Der Sturm"), ("The Ramparts and the Order of Saint Michael", "Die Landwehr und der Orden des heiligen Michael"), [
     ("The Fallen and the dragon's brood came with the lands, and whole provinces in the east were lost. The great cities held "
-     "behind their Landwehr: rings of ramparts, farmsteads and watchtowers called Warten, warded by the first Magi and manned by "
+     "behind their Ramparts: rings of earth walls, farmsteads and watchtowers, warded by the first Magi and manned by "
      "the new Order of Saint Michael, founded in Frankfurt. Frankfurt's ring was the first and the model for all the others.",
      "Die Gefallenen und die Brut des Drachen kamen mit den Ländern, und ganze Provinzen im Osten gingen verloren. Die großen "
      "Städte hielten sich hinter ihrer Landwehr: Ringen aus Wällen, Höfen und Wachtürmen, den Warten, geschützt von den ersten "
@@ -361,7 +361,7 @@ def story(ctx):
 <div class="prose" style="margin-bottom:28px">
   <p>{t("The vertical slice. The brood is stirring again, and far in the east a warlord gathers an army under the Black "
         "Dragon Banner. In Hayn, nobody has heard of it yet. You step off the floating stone of a Rune Portal as a recruit of "
-        "the Landwehr, with a letter of posting and a plan to serve your term. You choose a discipline, learn to draw on vael, "
+        "the Rampart Guard, with a letter of posting and a plan to serve your term. You choose a discipline, learn to draw on vael, "
         "and help the Watch with wolves that have come too far out of the Wolfwood.",
         "Die Vertical Slice. Die Brut regt sich wieder, und weit im Osten sammelt ein Kriegsherr ein Heer unter dem Banner des "
         "Schwarzen Drachen. In Hayn hat davon noch niemand gehört. Du trittst als Rekrut der Landwehr vom schwebenden Stein eines "
@@ -378,7 +378,7 @@ def story(ctx):
         "dem, was ihn festhielt. Mit seinem letzten Atemzug sieht der alte Ritter dich an und erkennt dich: Blut erkennt Blut. "
         "Sein Artefakt wird in deiner Hand golden, jede tote Lampe im Hügelgrab entzündet sich zugleich, und du stürzt.")}</p>
   <p>{t("You wake with a staff at your throat. Lyvara, a young Shumadii healer of the Order, saw the hill light up and came in. "
-        "At first light the two of you reach the Sachsenhausen Warte and look down on Frankfurt. Nobody is waiting, and nobody "
+        "At first light the two of you reach the Sachsenhausen Watchtower and look down on Frankfurt. Nobody is waiting, and nobody "
         "knows what happened under the hill. Not yet.",
         "Du erwachst mit einem Stab an der Kehle. Lyvara, eine junge Shumadii-Heilerin des Ordens, sah den Hügel aufleuchten und "
         "kam herein. Im ersten Licht erreicht ihr beide die Sachsenhäuser Warte und blickt auf Frankfurt hinab. Niemand wartet, "

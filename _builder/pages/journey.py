@@ -32,7 +32,7 @@ STOPS = [
                "Begleite einen Händlerkarren aus dem Nordtor und wehre dann zwei Wellen von Angreifern ab.")),
     (("DG-02", "DG-01"), ("A wounded scout warns you about the hill. Three packs, a two-phase boss, and a way back out to the road.",
                "Ein verwundeter Kundschafter warnt dich vor dem Hügel. Drei Gruppen, ein Boss mit zwei Phasen und ein Weg zurück zur Straße.")),
-    ("ACT-WARTE-ARRIVAL", ("Follow the last stretch of road up to the Sachsenhausen Warte, where Frankfurt lies below and the vertical slice ends.",
+    ("ACT-WARTE-ARRIVAL", ("Follow the last stretch of road up to the Sachsenhausen Watchtower, where Frankfurt lies below and the vertical slice ends.",
                  "Folge dem letzten Stück Straße hinauf zur Sachsenhäuser Warte, unter der Frankfurt liegt und wo die Vertical Slice endet.")),
 ]
 
@@ -78,7 +78,7 @@ QUESTS = [
     ("Ambush!", "Hinterhalt!", "Defend the cart through two waves.", "Verteidige den Karren gegen zwei Wellen."),
     ("The Wounded Scout", "Der verwundete Kundschafter", "Optional: help the scout and hear his warning.", "Optional: Hilf dem Kundschafter und hör dir seine Warnung an."),
     ("Beneath the Hill", "Unter dem Hügel", "Clear the dungeon and defeat its boss.", "Säubere das Verlies und besiege seinen Boss."),
-    ("The Sachsenhausen Warte", "Die Sachsenhäuser Warte", "Follow the road to the watchtower above Frankfurt.", "Folge der Straße bis zur Warte über Frankfurt."),
+    ("The Sachsenhausen Watchtower", "Die Sachsenhäuser Warte", "Follow the road to the watchtower above Frankfurt.", "Folge der Straße bis zur Warte über Frankfurt."),
 ]
 
 

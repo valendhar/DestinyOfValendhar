@@ -23,7 +23,7 @@ ACTS = [
      ("One merchant's cart, and one already overturned.", "Ein Händlerkarren, und einer, der schon umgestürzt ist."), ""),
     (("Act 9", "Akt 9"), ("Beneath the hill", "Unter dem Hügel"),
      ("Old stone, and something older behind it.", "Alter Stein, und dahinter etwas noch Älteres."), ""),
-    (("Act 10", "Akt 10"), ("The Sachsenhausen Warte", "Die Sachsenhäuser Warte"),
+    (("Act 10", "Akt 10"), ("The Sachsenhausen Watchtower", "Die Sachsenhäuser Warte"),
      ("Frankfurt below, and the end of the vertical slice.", "Unten liegt Frankfurt, und hier endet die Vertical Slice."), "end"),
 ]
 
@@ -60,7 +60,7 @@ def body(ctx):
          t("The Wolfwood is built in rings. The deeper you go, the darker the trees and the bolder the wolves.",
            "Der Wolfwood ist in Ringen angelegt. Je tiefer du gehst, desto dunkler die Bäume und desto kühner die Wölfe.")),
         (("RD-02", "VW-08"), t("The road goes on", "Die Straße geht weiter"),
-         t("Guard a merchant's cart, survive an ambush, clear a dungeon under the hill and reach the Sachsenhausen Warte above Frankfurt.",
+         t("Guard a merchant's cart, survive an ambush, clear a dungeon under the hill and reach the Sachsenhausen Watchtower above Frankfurt.",
            "Begleite einen Händlerkarren, überlebe einen Hinterhalt, säubere ein Verlies unter dem Hügel und erreiche die Sachsenhäuser Warte über Frankfurt.")),
     ]
     pillar_html = "".join(f'<li class="pillar">{ctx.figure(i, caption=n, alt=n, show_caption=False)}<h3>{n}</h3><p>{d}</p></li>' for i, n, d in pillars)
@@ -130,7 +130,7 @@ def body(ctx):
       <p class="hero-hook">{t("A forest town at the edge of a wood that has grown bold.",
                               "Eine Waldstadt am Rand eines Waldes, der kühn geworden ist.")}</p>
       <p class="hero-sub">{t("Destiny of Valendhar is a fantasy online MMO, played by many players at the same time, with tab-target combat and four job guilds. "
-                             "This site shows its vertical slice, not the full game: from the Rune Portal through Hayn and the Wolfwood to the Sachsenhausen Warte above Frankfurt.",
+                             "This site shows its vertical slice, not the full game: from the Rune Portal through Hayn and the Wolfwood to the Sachsenhausen Watchtower above Frankfurt.",
                              "Destiny of Valendhar ist ein Fantasy-Online-MMO, das viele Spieler gleichzeitig spielen, mit Tab-Target-Kampf und vier Job-Gilden. "
                              "Diese Seite zeigt seine Vertical Slice, nicht das ganze Spiel: vom Runenportal durch Hayn und den Wolfwood bis zur Sachsenhäuser Warte über Frankfurt.")}</p>
       <div class="cta-row">
@@ -150,7 +150,7 @@ def body(ctx):
                       "einer ummauerten Stadt im Königsforst Dreieich, am Rand des Wolfwoods.")}</p>
     <p>{t("Captain Roland is short of people and the pack has started coming out of the trees. You choose your first job at one of four guilds, "
           "learn to fight and gather, thin out the wolves, gear up at the forge and finally face the Alpha in its den. Then the road "
-          "north opens: a merchant to protect, an ambush to survive, a dungeon under the hill, and at the end the Sachsenhausen Warte, with Frankfurt below.",
+          "north opens: a merchant to protect, an ambush to survive, a dungeon under the hill, and at the end the Sachsenhausen Watchtower, with Frankfurt below.",
           "Hauptmann Roland fehlen Leute, und das Rudel kommt neuerdings aus den Bäumen. Du wählst deinen ersten Job in einer von vier Gilden, lernst "
           "zu kämpfen und zu sammeln, dünnst die Wölfe aus, rüstest dich in der Schmiede aus und stellst dich schließlich dem Alpha in "
           "seinem Bau. Dann öffnet sich die Straße nach Norden: ein Händler, den du beschützen musst, ein Hinterhalt, den du überleben "
@@ -209,7 +209,7 @@ def body(ctx):
     <div class="trail-head">
       <div>
         <p class="kicker">{t("The vertical slice", "Die Vertical Slice")}</p>
-        <h2>{t("From the Rune Portal to the Sachsenhausen Warte", "Vom Runenportal bis zur Sachsenhäuser Warte")}</h2>
+        <h2>{t("From the Rune Portal to the Sachsenhausen Watchtower", "Vom Runenportal bis zur Sachsenhäuser Warte")}</h2>
         <p>{t("Eleven stops on one road. Each one teaches something new, from the first step to a boss fight and a dungeon.",
               "Elf Stationen auf einer Straße. Jede bringt dir etwas Neues bei, vom ersten Schritt bis zum Bosskampf und zum Verlies.")}</p>
       </div>
@@ -238,7 +238,7 @@ PAGES = {
     "index.html": dict(
         title=("Home", "Start"),
         description=("Destiny of Valendhar: a fantasy online MMO. This site shows its vertical slice, which runs from the forest town of Hayn "
-                     "through the Wolfwood to the Sachsenhausen Warte above Frankfurt.",
+                     "through the Wolfwood to the Sachsenhausen Watchtower above Frankfurt.",
                      "Destiny of Valendhar: ein Fantasy-Online-MMO. Diese Seite zeigt seine Vertical Slice, die von der Waldstadt Hayn "
                      "durch den Wolfwood bis zur Sachsenhäuser Warte über Frankfurt führt."),
         body=body,

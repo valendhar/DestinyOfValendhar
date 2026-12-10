@@ -684,8 +684,8 @@ def main():
             if lang == "de":
                 # German names (the user's choice, 2026-11-08): the forest Three-Oaks is the Dreieich, the Wolfwood the Wolfsforst.
                 html_out = html_out.replace("Three-Oaks", "Dreieich").replace("Wolfwoods", "Wolfsforsts").replace("Wolfwood", "Wolfsforst")
-                # English writes "Sachsenhausen Warte" (decided 2026-12-08); German says Sachsenhäuser Warte
-                html_out = html_out.replace("Sachsenhausen Warte", "Sachsenhäuser Warte")
+                # English writes "Sachsenhausen Watchtower" (decided 2026-12-10, no German words on the English pages); German says Sachsenhäuser Warte
+                html_out = html_out.replace("Sachsenhausen Watchtower", "Sachsenhäuser Warte")
             target.write_text(html_out, encoding="utf-8")
             built += 1
     # Pages that moved when Timberwatch became Three-Oaks and then Hayn: the old addresses forward, so shared links keep working.

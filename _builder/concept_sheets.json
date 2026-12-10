@@ -169,7 +169,7 @@
 },
 {
 "id": "BL-29",
-"name": "Market fountain (Marktbrunnen)",
+"name": "Market fountain",
 "number": 306,
 "folder": "buildings"
 },
@@ -583,7 +583,7 @@
 },
 {
 "id": "IN-06",
-"name": "Tiled stove (Kachelofen) with bench",
+"name": "Tiled stove with bench",
 "number": 378,
 "folder": "props"
 },
@@ -2749,7 +2749,7 @@
 },
 {
 "id": "BL-31",
-"name": "Saxenhausen Watchtower (slice end)",
+"name": "Sachsenhausen Watchtower (slice end)",
 "number": 314,
 "folder": "buildings"
 }
