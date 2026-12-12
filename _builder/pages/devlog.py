@@ -19,6 +19,14 @@ SERIES = {
               "part picks up where the last one stopped.",
               "Einfache Blöcke für jedes Gebäude, jede Gasse, Mauer und jedes Tor, zu Fuß abgelaufen, um Größe und Gefühl der "
               "Stadt zu prüfen. Jeder Teil macht dort weiter, wo der letzte aufgehört hat.")),
+    "dungeon": dict(
+        path="devlog/dungeon.html", name=("Dungeon greyboxing", "Greyboxing der Verliese"),
+        lede=("The game's first dungeon laid out in Unreal Engine and walked from end to end.",
+              "Das erste Verlies des Spiels, in der Unreal Engine angelegt und von Anfang bis Ende abgelaufen."),
+        text=("The barrow beneath the hill, laid out at full size before it gets its final look: walked through to check its halls, "
+              "its passages and the way from one to the next.",
+              "Das Hügelgrab unter dem Hügel, in voller Größe angelegt, bevor es sein endgültiges Aussehen bekommt: zu Fuß abgelaufen, "
+              "um die Hallen, die Gänge und den Weg dazwischen zu prüfen.")),
     "gameplay": dict(
         path="devlog/gameplay.html", name=("Gameplay greyboxing", "Gameplay-Greyboxing"),
         lede=("The game's systems blocked out and tested before they go into the town.",
@@ -177,6 +185,13 @@ VIDEOS = [
                "fight feels before combat moves into the town and the forest.",
                "Der Kampf bekommt seinen ersten Test auf dem Bootcamp: Die Spielfigur tritt gegen Gegner an, um Angriffe, Fähigkeiten "
                "und das Gefühl eines Kampfes auszuprobieren, bevor der Kampf in die Stadt und den Wald kommt.")),
+    dict(loom="8e675d171a76469ba7a26cc34ebee9c6", series="dungeon", ratio="4 / 3", minutes=("5 min", "5 Min."), when=("December 2026", "Dezember 2026"),
+         title=("A walk through the barrow", "Ein Gang durch das Hügelgrab"),
+         text=("A walkthrough of the greybox of the first dungeon, the barrow beneath the hill. The layout stands in Unreal Engine at "
+               "full size, to see how the old knight's grave feels on foot before the final look, the light and the enemies go in.",
+               "Ein Rundgang durch das Greyboxing des ersten Verlieses, des Hügelgrabs unter dem Hügel. Der Grundriss steht in voller "
+               "Größe in der Unreal Engine, um zu sehen, wie sich das Grab des alten Ritters zu Fuß anfühlt, bevor das endgültige "
+               "Aussehen, das Licht und die Gegner dazukommen.")),
 ]
 
 

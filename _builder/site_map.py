@@ -48,6 +48,7 @@ NAV = [
     (("DevLog", "DevLog"), "devlog/index.html", [
         (("Latest", "Neuestes"), "devlog/index.html", []),
         (("Town greyboxing", "Greyboxing der Stadt"), "devlog/greyboxing.html", []),
+        (("Dungeon greyboxing", "Greyboxing der Verliese"), "devlog/dungeon.html", []),
         (("Gameplay greyboxing", "Gameplay-Greyboxing"), "devlog/gameplay.html", []),
         (("Interface", "Benutzeroberfläche"), "devlog/ui.html", []),
     ]),
