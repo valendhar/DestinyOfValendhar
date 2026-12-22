@@ -36,6 +36,12 @@ SHEETS += [{"id": i, "name": n, "number": 0, "folder": f} for i, n, f in [
     ("DK-14", "The chain landing", "wolfwood"), ("DK-15", "The keepers' cells", "wolfwood"),
     ("DK-16", "The lamp hall", "wolfwood"), ("DK-17", "The processional", "wolfwood"),
     ("FS-10", "Wolf den arena, the scorched side", "wolfwood")] if i not in {e["id"] for e in SHEETS}]
+# The barrow's three mini bosses in full, and their helpers: slice prompts S127-S141, filed 22 Dec 2026.
+SHEETS += [{"id": f"{key}-{part}", "name": f"{name}, {suffix}", "number": 0, "folder": "creatures"}
+           for key, name in [("EN-10", "Gerwin the Huntsman"), ("EN-11", "The Bone Colossus"), ("EN-12", "Margarethe Venn, the Last Keeper")]
+           for part, suffix in [("T", "turnaround"), ("P", "move poses"), ("H", "head study"), ("W", "gear")]]
+SHEETS += [{"id": i, "name": f"{n}, design sheet", "number": 0, "folder": "creatures"} for i, n in [
+    ("EN-10A-S", "Gerwin's bone hound"), ("EN-11A-S", "Risen thrall"), ("EN-12A-S", "Vigil keeper")]]
 BY_ID = {e["id"]: e for e in SHEETS}
 EXTRA = re.compile(r"-(E1|E2|D)$")
 SHOW_EN = {"CC5 1: four-view character": "model sheet"}
@@ -159,7 +165,11 @@ def creatures(ctx):
         + block(ctx, ("Beasts of the forest", "Tiere des Waldes"), None, pick("creatures", r"^(EN-03-|CR-)"))
         + block(ctx, ("Road bandits", "Straßenräuber"), None, pick("creatures", r"^EN-05"), tall=True)
         + block(ctx, ("Beneath the hill", "Unter dem Hügel"), ("The barrow's dead, the keepers who stayed, and the Warden who guards them.",
-                                                              "Die Toten im Hügelgrab, die Hüter, die geblieben sind, und der Wächter, der über sie wacht."), pick("creatures", r"^EN-(0[67]|1[0-2])"), tall=True)
+                                                              "Die Toten im Hügelgrab, die Hüter, die geblieben sind, und der Wächter, der über sie wacht."), pick("creatures", r"^EN-0[67]"), tall=True)
+        + block(ctx, ("The mini bosses of the barrow", "Die Zwischenbosse des Hügelgrabs"),
+                ("Gerwin the Huntsman, the Bone Colossus and Margarethe Venn: straight views, moves, heads and gear, each followed by its helper.",
+                 "Gerwin der Jäger, der Knochenkoloss und Margarethe Venn: gerade Ansichten, Bewegungen, Köpfe und Ausrüstung, dahinter jeweils ihr Helfer."),
+                sorted(pick("creatures", r"^EN-1[0-2]"), key=lambda e: (e["id"][:5], e["id"][5] == "A", "STPHW".index(e["id"][-1]))))
         + block(ctx, ("Farm animals", "Hoftiere"), None, pick("creatures", r"^AN-")))
 
 

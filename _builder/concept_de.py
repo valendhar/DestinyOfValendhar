@@ -2,7 +2,7 @@
 
 SUFFIX = {
     "portrait": "Porträt", "full body": "ganzer Körper", "design sheet": "Designblatt", "turnaround": "Ansichten",
-    "head study": "Kopfstudie", "attack poses": "Angriffsposen", "CC5 1: four-view character": "Modellblatt in vier Ansichten",
+    "head study": "Kopfstudie", "move poses": "Bewegungsposen", "gear": "Ausrüstung", "attack poses": "Angriffsposen", "CC5 1: four-view character": "Modellblatt in vier Ansichten",
     "starter outfit, full body": "Startausrüstung, ganzer Körper", "front and rear elevations": "Vorder- und Rückansicht",
     "left and right elevations": "Seitenansichten", "construction details": "Baudetails",
 }
@@ -102,6 +102,7 @@ NAMES.update({"Coat of arms of Hayn": "Wappen von Hayn", "Coat of arms of the ki
               "Vigil acolyte": "Akolyth der Wolfswacht", "Barrow knight": "Ritter des Hügelgrabs", "Lamp-shade": "Lampenschatten",
               "Gerwin the Huntsman": "Gerwin der Jäger", "The Bone Colossus": "Der Knochenkoloss",
               "Margarethe Venn, the Last Keeper": "Margarethe Venn, die letzte Hüterin",
+              "Gerwin's bone hound": "Gerwins Knochenhund", "Risen thrall": "Auferstandener Grabknecht", "Vigil keeper": "Hüter der Wolfswacht",
               "The kennel court": "Der Zwingerhof", "The ledge path along the chasm": "Der Felspfad an der Schlucht",
               "The chain landing": "Die Kettenplattform", "The keepers' cells": "Die Zellen der Hüter",
               "The lamp hall": "Die Lampenhalle", "The processional": "Der Prozessionsgang",

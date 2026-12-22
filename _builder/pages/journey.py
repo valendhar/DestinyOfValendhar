@@ -30,8 +30,8 @@ STOPS = [
                "Dunkle Wölfe in den Fichten, dann der Alpha in seinem Bau: Bodenmarkierungen, herbeigerufene Wölfe und am Ende eine Raserei.")),
     (("RD-01", "VW-08"), ("Escort a merchant's cart out of the North Gate, then hold off two waves of ambushers.",
                "Begleite einen Händlerkarren aus dem Nordtor und wehre dann zwei Wellen von Angreifern ab.")),
-    (("DG-02", "DG-01"), ("A wounded scout warns you about the hill. Three packs, a two-phase boss, and a way back out to the road.",
-               "Ein verwundeter Kundschafter warnt dich vor dem Hügel. Drei Gruppen, ein Boss mit zwei Phasen und ein Weg zurück zur Straße.")),
+    (("DG-02", "DG-01"), ("A wounded scout warns you about the hill. The dead in its halls, three mini bosses, a two-phase boss, and a way back out to the road.",
+               "Ein verwundeter Kundschafter warnt dich vor dem Hügel. Die Toten in seinen Hallen, drei Zwischenbosse, ein Boss mit zwei Phasen und ein Weg zurück zur Straße.")),
     ("ACT-WARTE-ARRIVAL", ("Follow the last stretch of road up to the Sachsenhausen Watchtower, where Frankfurt lies below and the vertical slice ends.",
                  "Folge dem letzten Stück Straße hinauf zur Sachsenhäuser Warte, unter der Frankfurt liegt und wo die Vertical Slice endet.")),
 ]

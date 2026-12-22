@@ -230,13 +230,38 @@ def road(ctx):
 ], "gallery-2 gallery-169")}</div>
 <div style="margin-top:80px">
 {feature(ctx, "DG-01", ("Beneath the hill", "Unter dem Hügel"), ("The dungeon", "Das Verlies"), [
-    ("An entrance hall, three rooms of enemies, a bridge, a round boss chamber thirty metres across, and a tunnel back out to "
+    ("Four stretches of halls, a bridge over a chasm, three mini bosses, a round boss chamber, and a tunnel back out to "
      "the road. Best with other players. It is the grave of an old knight, kept by the forgotten Wolf Vigil. Hayn remembers it as a wolf-cult's barrow, and its dead still stand guard.",
-     "Eine Eingangshalle, drei Räume voller Gegner, eine Brücke, eine runde Bosskammer von dreißig Metern und ein Tunnel zurück "
+     "Vier Abschnitte voller Hallen, eine Brücke über einen Abgrund, drei Zwischenbosse, eine runde Bosskammer und ein Tunnel zurück "
      "zur Straße. Am besten mit anderen Spielern. Es ist das Grab eines alten Ritters, gehütet von der vergessenen Wolfswacht. Hayn erinnert sich daran als Hügelgrab eines Wolfskults, und seine Toten halten noch immer Wache.")],
     flip=True)}
 </div>
+{mini_bosses(ctx)}
 {barrow(ctx)}""")
+
+
+def mini_bosses(ctx):
+    """The three mini bosses on the way to the Warden; story in _Docs/17_Barrow_Mini_Bosses.md (approved 22 Dec 2026)."""
+    t = ctx.t
+    k = ("On the way to the Warden", "Auf dem Weg zum Wächter")
+    more = f'<p><a href="{ctx.url("concept/creatures.html")}">{t("See all their design sheets", "Alle Designblätter ansehen")}</a></p>'
+    return (f'<h2 style="margin-top:72px;margin-bottom:28px">{t("The horn, the hundred and the names", "Das Horn, die Hundert und die Namen")}</h2>'
+            + feature(ctx, "EN-10-P", k, ("Gerwin the Huntsman", "Gerwin der Jäger"), [
+                ("Sir Wolfram's huntsman lies by the door of his knight's grave, with his hounds in the arches around him. When the brood came "
+                 "down the hill road, Gerwin blew his horn until it broke. He still guards the way in. He doesn't know any more what he is "
+                 "guarding it from.",
+                 "Ritter Wolframs Jäger liegt an der Tür zum Grab seines Ritters, seine Hunde in den Bögen um ihn herum. Als die Brut die "
+                 "Hügelstraße herunterkam, blies Gerwin sein Horn, bis es zerbrach. Noch immer bewacht er den Eingang. Wovor, das weiß er nicht mehr.")])
+            + feature(ctx, "EN-11-P", k, ("The Bone Colossus", "Der Knochenkoloss"), [
+                ("A hundred people answered a horn one night, and none of them went home. Their bones were laid in one place, because no one "
+                 "could tell them apart. Something in the dark has picked them all up at once.",
+                 "Hundert Menschen folgten eines Nachts einem Horn, und keiner von ihnen kam nach Hause. Ihre Gebeine wurden an einem Ort "
+                 "bestattet, weil niemand sie mehr auseinanderhalten konnte. Etwas im Dunkeln hat sie alle auf einmal aufgehoben.")], flip=True)
+            + feature(ctx, "EN-12-P", k, ("Margarethe Venn, the Last Keeper", "Margarethe Venn, die letzte Hüterin"), [
+                ("The last name on the altar of the Wolf Vigil. She kept hundreds of lamps burning alone for one winter, and she knew every "
+                 "name on the walls. Now she puts the lights out, one after another.",
+                 "Der letzte Name auf dem Altar der Wolfswacht. Einen Winter lang hielt sie ganz allein Hunderte Lampen am Brennen, und sie "
+                 "kannte jeden Namen an den Wänden. Jetzt löscht sie die Lichter, eins nach dem anderen.")], extra=more))
 
 
 def barrow(ctx):
@@ -251,9 +276,9 @@ def barrow(ctx):
     ] if ctx.has(i)]
     if not shots:
         return ""
-    lede = t("Past the bridge and the cult chamber waits the Barrow Warden, a wolf-skulled guardian in old bronze. "
+    lede = t("Past the bridge and the vigil chamber waits the Barrow Warden, a wolf-skulled guardian in old bronze. "
              "Halfway through the fight its armour cracks and the wolf spirit inside it breaks free.",
-             "Hinter der Brücke und der Kultkammer wartet der Hügelgrabwächter, ein Wächter mit Wolfsschädel in altem Bronze. "
+             "Hinter der Brücke und der Kammer der Wolfswacht wartet der Hügelgrabwächter, ein Wächter mit Wolfsschädel in altem Bronze. "
              "Mitten im Kampf bricht seine Rüstung auf, und der Wolfsgeist in ihr kommt frei.")
     return (f'<h2 style="margin-top:72px">{t("Inside the barrow", "Im Hügelgrab")}</h2>'
             f'<p class="lede" style="margin-bottom:28px">{lede}</p>'
