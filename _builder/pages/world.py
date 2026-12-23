@@ -91,6 +91,15 @@ def valendhar(ctx):
 ])}""")
 
 
+def day_block(ctx):
+    from components import daytime
+    d = daytime(ctx, [("ACT-KA-01", ("Midday", "Mittag")), ("DAY-MORNING", ("Morning", "Morgen")), ("DAY-EVENING", ("Evening", "Abend")), ("DAY-NIGHT", ("Night", "Nacht")),
+                      ("DAY-SPRING", ("Spring", "Frühling")), ("DAY-WINTER", ("Winter", "Winter"))], ("The main street of Hayn", "Die Hauptgasse von Hayn"))
+    return f"""<div class="day-block"><h2>{ctx.t("The same street, all day and all year", "Dieselbe Gasse, den ganzen Tag und das ganze Jahr")}</h2>
+<p class="lede">{ctx.t("The town keeps its own hours. Stalls open, lamps are lit, and snow stays on the roofs until somebody sweeps it off.",
+                       "Die Stadt hat ihren eigenen Takt. Stände öffnen, Lampen werden angezündet, und der Schnee bleibt auf den Dächern, bis ihn jemand fegt.")}</p>{d}</div>""" if d else ""
+
+
 def hayn(ctx):
     t = ctx.t
     return section(f"""
@@ -119,6 +128,7 @@ def hayn(ctx):
      "rather than appearing at the end of a corridor. The forge glows on the left.",
      "Vom Südtor steigt eine gepflasterte Gasse sanft nach Norden an. Unterwegs biegt sie leicht ab, sodass sich der Platz erst "
      "nach und nach zeigt, statt am Ende eines Korridors zu stehen. Links glüht die Schmiede.")])}
+{day_block(ctx)}
 {feature(ctx, "KA-02", ("The heart", "Das Herz"), ("Market square and fountain", "Marktplatz und Brunnen"), [
     ("Red sandstone slabs around a nine-metre fountain, where a bronze Forest Warden, the warden of the king's forest, "
      "stands with his hand on a red stag above four bronze stag-head spouts. Six market stalls, a great old linden with the bounty "
@@ -202,8 +212,13 @@ def wolfwood(ctx):
     ("BE-02", t("From the north-west, over the forest to the town", "Von Nordwesten über den Wald zur Stadt")),
     ("VW-10", t("From the forest ridge", "Vom Waldkamm aus")),
     ("SD-02", t("Hagen's hunting stand in the beech forest", "Hagens Hochsitz im Buchenwald")),
+    ("LIFE-SPIRITS", t("Moss folk at the spring, and Saelin drawing them", "Moosvolk an der Quelle, und Saelin zeichnet es")),
+    ("LIFE-CLAWS", t("Higher than a bear can reach", "Höher, als ein Bär reichen kann")),
+    ("LIFE-POACHER", t("Runa heard you a while ago", "Runa hat dich schon längst gehört")),
+    ("LIFE-CHARCOAL", t("The charcoal burner shares his supper", "Der Köhler teilt sein Abendbrot")),
+    ("LIFE-CAMP", t("Nobody wants to go home yet", "Noch will keiner nach Hause")),
     ("CO-03", t("A campfire at the hunters' camp, at dusk", "Ein Lagerfeuer im Jägerlager, in der Dämmerung")),
-], "gallery-3")}""")
+], "gallery-3 gallery-169")}""")
 
 
 def road(ctx):
@@ -245,19 +260,24 @@ def mini_bosses(ctx):
     t = ctx.t
     k = ("On the way to the Warden", "Auf dem Weg zum Wächter")
     more = f'<p><a href="{ctx.url("concept/creatures.html")}">{t("See all their design sheets", "Alle Designblätter ansehen")}</a></p>'
+    past = [(i, t(*c)) for i, c in [
+        ("STORY-HORN", ("The night of the horn: Gerwin calls the valley to the hill", "Die Nacht des Horns: Gerwin ruft das Tal auf den Hügel")),
+        ("STORY-LAMPS", ("The last winter: Margarethe keeps the lamps burning", "Der letzte Winter: Margarethe hält die Lampen am Brennen")),
+    ] if ctx.has(i)]
     return (f'<h2 style="margin-top:72px;margin-bottom:28px">{t("The horn, the hundred and the names", "Das Horn, die Hundert und die Namen")}</h2>'
-            + feature(ctx, "EN-10-P", k, ("Gerwin the Huntsman", "Gerwin der Jäger"), [
+            + (f'<div style="margin-bottom:64px">{ctx.gallery(past, "gallery-2 gallery-169")}</div>' if len(past) == 2 else "")
+            + feature(ctx, "DG-GERWIN" if ctx.has("DG-GERWIN") else "EN-10-P", k, ("Gerwin the Huntsman", "Gerwin der Jäger"), [
                 ("Sir Wolfram's huntsman lies by the door of his knight's grave, with his hounds in the arches around him. When the brood came "
                  "down the hill road, Gerwin blew his horn until it broke. He still guards the way in. He doesn't know any more what he is "
                  "guarding it from.",
                  "Ritter Wolframs Jäger liegt an der Tür zum Grab seines Ritters, seine Hunde in den Bögen um ihn herum. Als die Brut die "
                  "Hügelstraße herunterkam, blies Gerwin sein Horn, bis es zerbrach. Noch immer bewacht er den Eingang. Wovor, das weiß er nicht mehr.")])
-            + feature(ctx, "EN-11-P", k, ("The Bone Colossus", "Der Knochenkoloss"), [
+            + feature(ctx, "DG-COLOSSUS" if ctx.has("DG-COLOSSUS") else "EN-11-P", k, ("The Bone Colossus", "Der Knochenkoloss"), [
                 ("A hundred people answered a horn one night, and none of them went home. Their bones were laid in one place, because no one "
                  "could tell them apart. Something in the dark has picked them all up at once.",
                  "Hundert Menschen folgten eines Nachts einem Horn, und keiner von ihnen kam nach Hause. Ihre Gebeine wurden an einem Ort "
                  "bestattet, weil niemand sie mehr auseinanderhalten konnte. Etwas im Dunkeln hat sie alle auf einmal aufgehoben.")], flip=True)
-            + feature(ctx, "EN-12-P", k, ("Margarethe Venn, the Last Keeper", "Margarethe Venn, die letzte Hüterin"), [
+            + feature(ctx, "DG-MARGARETHE" if ctx.has("DG-MARGARETHE") else "EN-12-P", k, ("Margarethe Venn, the Last Keeper", "Margarethe Venn, die letzte Hüterin"), [
                 ("The last name on the altar of the Wolf Vigil. She kept hundreds of lamps burning alone for one winter, and she knew every "
                  "name on the walls. Now she puts the lights out, one after another.",
                  "Der letzte Name auf dem Altar der Wolfswacht. Einen Winter lang hielt sie ganz allein Hunderte Lampen am Brennen, und sie "
@@ -444,6 +464,19 @@ def story(ctx):
 ])}""")
 
 
+def plants(ctx):
+    from components import T as _T, catalog as _catalog
+    import nature_data
+
+    def group(key, title, intro, rows, cls):
+        rows = [r for r in rows if ctx.has(r[0])]
+        return f'<div class="sheet-block" id="{key}"><h2>{_T(ctx, title)}</h2><p class="lede">{_T(ctx, intro)}</p>{_catalog(ctx, rows, cls)}</div>' if rows else ""
+    return section(group("trees", ("Trees", "Bäume"), ("The wood changes as you walk: birch at the edge, beech and oak within, spruce where it gets dark.",
+                                                      "Der Wald ändert sich, während du gehst: Birken am Rand, Buchen und Eichen drinnen, Fichten dort, wo es dunkel wird."), nature_data.TREES, "catalog-trees")
+                   + group("plants", ("Flowers, herbs and mushrooms", "Blumen, Kräuter und Pilze"), ("Some to pick, some to eat, and a few to leave exactly where they are.",
+                                                                                                "Manche zum Pflücken, manche zum Essen, und ein paar, die man besser genau dort lässt, wo sie sind."), nature_data.PLANTS, ""), "beasts")
+
+
 PAGES = {
     "world/index.html": dict(
         title=("Valendhar", "Valendhar"), kicker=("World", "Welt"),
@@ -470,4 +503,8 @@ PAGES = {
         lede=("A cart to guard, an ambush, a dungeon under a hill, and a gate at the end.",
               "Ein Karren zum Beschützen, ein Hinterhalt, ein Verlies unter einem Hügel und am Ende ein Tor."),
         banner=["RD-03", "VW-08"], body=road),
+    "world/plants.html": dict(
+        title=("Trees & Plants", "Bäume & Pflanzen"), kicker=("World", "Welt"),
+        lede=("What grows between the town wall and the dark of the spruce.", "Was zwischen der Stadtmauer und dem Dunkel der Fichten wächst."),
+        banner=["WOOD-CLEARING", "KA-06"], body=plants),
 }

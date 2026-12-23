@@ -9,6 +9,9 @@ from pathlib import Path
 
 from components import section
 from concept_de import NAMES, SUFFIX
+import nature_data
+import new_sheets
+from people_data import DE_NAME, GROUPS
 
 SHEETS = json.loads((Path(__file__).resolve().parent.parent / "concept_sheets.json").read_text(encoding="utf-8"))
 # Images filed outside the prompt list that still belong on a page (user, 2026-11-16: show every image we made).
@@ -17,7 +20,8 @@ SHEETS += [{"id": "DK-01b", "name": "Barrow architecture kit, mottled stone vari
 SHEETS += [{"id": "EN-06C-H", "name": "Barrow hound, head study", "number": 0, "folder": "creatures"},
            {"id": "EN-06C-P", "name": "Barrow hound, attack poses", "number": 0, "folder": "creatures"}]
 # Names the story changed after gen_order.py wrote the list (8 Dec 2026: the barrow belongs to the Wolf Vigil, not a wolf-cult).
-RENAMED = {"DK-08": "Wolf Vigil altar and relics"}
+RENAMED = {"DK-08": "Wolf Vigil altar and relics", "BL-07": "The inn, the Wolf's Rest"}
+NAMES["The inn, the Wolf's Rest"] = "Das Gasthaus Zur Wolfsrast"
 for e in SHEETS:
     e["name"] = RENAMED.get(e["id"], e["name"])
 # The story's new people, made from the slice prompts (gen_slice_prompts.py), not from gen_order.py.
@@ -42,6 +46,13 @@ SHEETS += [{"id": f"{key}-{part}", "name": f"{name}, {suffix}", "number": 0, "fo
            for part, suffix in [("T", "turnaround"), ("P", "move poses"), ("H", "head study"), ("W", "gear")]]
 SHEETS += [{"id": i, "name": f"{n}, design sheet", "number": 0, "folder": "creatures"} for i, n in [
     ("EN-10A-S", "Gerwin's bone hound"), ("EN-11A-S", "Risen thrall"), ("EN-12A-S", "Vigil keeper")]]
+# Four more line-ups in the Modern Anime style, December 2026
+for i, n, d in [("NP-06", "The young ones: Nivri, Saelin, Nele, Lutz and Rosalie", "Die Jungen: Nivri, Saelin, Nele, Lutz und Rosalie"),
+                ("NP-07", "The recruit squad", "Der Rekrutentrupp"),
+                ("NP-08", "Seamstress, harp maker, mage and herbalist", "Schneiderin, Harfenbauer, Magier und Kräuterkundige"),
+                ("NP-09", "On the road and in the fields", "Unterwegs und auf den Feldern")]:
+    SHEETS.append({"id": i, "name": n, "number": 0, "folder": "people"})
+    NAMES[n] = d
 BY_ID = {e["id"]: e for e in SHEETS}
 EXTRA = re.compile(r"-(E1|E2|D)$")
 SHOW_EN = {"CC5 1: four-view character": "model sheet"}
@@ -53,6 +64,10 @@ JOBS = [("PALADIN", ("Paladin", "Paladin")), ("RANGER", ("Ranger", "Waldläufer"
 
 def label(ctx, e):
     """A sheet's caption in the page language."""
+    return caption(ctx, e).replace(" — ", ", ")
+
+
+def caption(ctx, e):
     name = e["name"]
     m = EXTRA.search(e["id"])
     if m and e["id"][:m.start()] in BY_ID:
@@ -84,11 +99,15 @@ def sheet_grid(ctx, entries, tall=False, shape="", cut=False):
     return f'<div class="gallery gallery-sheets{" gallery-tall" if tall else ""}{" " + shape if shape else ""}">{figs}</div>'
 
 
+def pictures(ctx, n):
+    return ctx.t("1 picture" if n == 1 else f"{n} pictures", "1 Bild" if n == 1 else f"{n} Bilder")
+
+
 def block(ctx, title, intro, entries, tall=False, first=False, shape="", cut=False):
     if not entries:
         return ""
     made = sum(1 for e in entries if ctx.has(e["id"]))
-    count = ctx.t(f"{made} of {len(entries)} made", f"{made} von {len(entries)} fertig")
+    count = pictures(ctx, made)
     p = f'<p class="sheet-intro">{ctx.t(*intro)}</p>' if intro else ""
     return (f'<div class="sheet-block{" first" if first else ""}" id="{slug(ctx.t(*title))}"><div class="sheet-head"><h2>{ctx.t(*title)}</h2>'
             f'<span class="sheet-count">{count}</span></div>{p}{sheet_grid(ctx, entries, tall, shape, cut)}</div>')
@@ -122,7 +141,7 @@ def pick(folder, pattern=None, exclude=None):
 def fixed(ctx, title, intro, items, tall=False, first=False):
     """A block of images that aren't in the prompt file, such as the hero line-ups: (id, (en, de))."""
     made = sum(1 for i, _ in items if ctx.has(i))
-    count = ctx.t(f"{made} of {len(items)} made", f"{made} von {len(items)} fertig")
+    count = pictures(ctx, made)
     figs = "".join(ctx.figure(i, ctx.t(*c), swap=False, note=ctx.t("Coming soon", "Demnächst")) for i, c in items)
     p = f'<p class="sheet-intro">{ctx.t(*intro)}</p>' if intro else ""
     return (f'<div class="sheet-block{" first" if first else ""}" id="{slug(ctx.t(*title))}"><div class="sheet-head"><h2>{ctx.t(*title)}</h2>'
@@ -131,46 +150,80 @@ def fixed(ctx, title, intro, items, tall=False, first=False):
 
 
 # ---------------------------------------------------------------- pages
+KIND = {"_TURNAROUND": ("all sides", "von allen Seiten"), "_HEAD_VIEWS": ("head", "Kopf"), "_EXPRESSIONS": ("expressions", "Gesichtsausdrücke"),
+        "_POSES": ("in motion", "in Bewegung")}
+
+
+def modern(ctx, title, intro, rows, kinds=tuple(KIND), first=False, note=None):
+    """The Modern Anime sheets of a group: rows of (sheet id, (name en, de)). Only what exists; every sheet has the same wide shape."""
+    figs = [(i + k.upper(), (f"{n[0]}, {KIND[k][0]}", f"{n[1]}, {KIND[k][1]}")) for i, n in rows for k in kinds if ctx.has(i + k)]
+    return fixed(ctx, title, intro, figs, first=first) if figs else ""
+
+
+def fresh(ctx, title, intro, rows):
+    """New sheets, only those already drawn."""
+    rows = [r for r in rows if ctx.has(r[0])]
+    return fixed(ctx, title, intro, rows) if rows else ""
+
+
+HEROES = [(f"{i}-{g}", (f"{n[0]}, {s[0]}", f"{n[1]}, {s[1]}")) for i, n in [("PALADIN", ("Paladin", "Paladin")), ("ARCHER", ("Ranger", "Waldläufer")),
+          ("WHITEMAGE", ("White Mage", "Weißmagier")), ("ELEMENTALIST", ("Elementalist", "Elementalist"))]
+          for g, s in [("F", ("female", "weiblich")), ("M", ("male", "männlich"))]]
+
+
 def heroes(ctx):
-    sex = {"M": ("male", "männlich"), "F": ("female", "weiblich")}
-    portraits = [(f"PORTRAIT-{j}-{g}", (f"{n[0]}, {sex[g][0]}", f"{n[1]}, {sex[g][1]}")) for j, n in JOBS for g in "MF"]
-    full = [(f"FULL_{j}_{g}", (f"{n[0]}, {sex[g][0]}", f"{n[1]}, {sex[g][1]}")) for j, n in JOBS for g in "MF"]
+    full = [(f"FULL_{j}_{g}", (f"{n[0]}, {s[0]}", f"{n[1]}, {s[1]}")) for j, n in JOBS for g, s in [("F", ("female", "weiblich")), ("M", ("male", "männlich"))]]
     return section(
-        fixed(ctx, ("The line-ups", "Die Aufstellungen"), ("Every job can be played as a man or a woman.", "Jeder Job lässt sich als Mann oder Frau spielen."),
+        fixed(ctx, ("Line-ups", "Aufstellungen"), ("The four jobs side by side, to compare height and shape.", "Die vier Jobs nebeneinander, um Größe und Umriss zu vergleichen."),
               [("PC-GROUP-M", ("The four jobs, men", "Die vier Jobs, Männer")), ("PC-GROUP-F", ("The four jobs, women", "Die vier Jobs, Frauen"))], first=True)
-        + fixed(ctx, ("Portraits", "Porträts"), None, portraits, tall=True)
         + fixed(ctx, ("Full body", "Ganzer Körper"), ("The source of truth for each hero's face, build and outfit.",
                                                      "Die verbindliche Vorlage für Gesicht, Statur und Ausrüstung jedes Helden."), full, tall=True)
-        + block(ctx, ("Starter outfits", "Startausrüstung"), None, pick("heroes", r"-K$"), tall=True)
+        + modern(ctx, ("Character sheets", "Charakterblätter"), ("All sides, the head, and nine moods for each hero.", "Alle Seiten, der Kopf und neun Stimmungen für jeden Helden."), HEROES)
         + block(ctx, ("Model sheets", "Modellblätter"), ("Four straight views of each hero, used to build the character in Character Creator 5.",
                                                         "Vier gerade Ansichten jedes Helden, als Vorlage für den Bau der Figur in Character Creator 5."),
                 pick("heroes", r"-C1$")))
 
 
+CAST = [("ROLAND", "Captain Roland", "Hauptmann Roland"), ("JOST", "Jost Hermannsohn", "Jost Hermannsohn"), ("BRON", "Bron", "Bron"), ("HAGEN", "Hagen", "Hagen"),
+        ("MIRA", "Mira", "Mira"), ("ELWYN", "Elwyn", "Elwyn"), ("HERMANN", "Hermann", "Hermann"), ("ELFRIEDE", "Old Elfriede", "Die alte Elfriede"),
+        ("CLOTILDE", "Clotilde", "Clotilde"), ("LYVARA", "Lyvara", "Lyvara")]
+
+
 def people(ctx):
-    return section(
-        block(ctx, ("The named townsfolk", "Die Leute mit Namen"), ("A portrait and a full-body image for everyone the heroes meet by name.",
-                                                                     "Ein Porträt und ein Bild in voller Größe für jeden, den die Helden mit Namen kennenlernen."),
-              pick("people", r"^CH-.*-(PT|FULL)$"), tall=True, first=True, cut=True)
-        + block(ctx, ("Townsfolk", "Stadtbewohner"), ("Line-ups for the people who fill the streets, the market and the inn.",
-                                                     "Gruppenbilder für die Leute auf den Gassen, auf dem Markt und im Gasthaus."), pick("people", r"^NP-"))
-        + block(ctx, ("Model sheets", "Modellblätter"), None, pick("people", r"-C1$")))
+    out = modern(ctx, ("The main cast", "Die Hauptfiguren"), ("The people who send you out of Hayn, and take you back in.", "Die Leute, die dich aus Hayn hinausschicken und wieder aufnehmen."),
+                 [(i, (e, d)) for i, e, d in CAST], ("_TURNAROUND", "_EXPRESSIONS"), first=True)
+    for (key, title), intro, folk in GROUPS:
+        out += modern(ctx, title, intro, [(i, (n, DE_NAME.get(n, n))) for i, n, _ in folk], ("_TURNAROUND", "_EXPRESSIONS"))
+    out += modern(ctx, ("Town guards", "Stadtwachen"), None, [("GUARD-M", ("Guard", "Wächter")), ("GUARD-F", ("Guard", "Wächterin"))], ("_TURNAROUND",))
+    return section(out + block(ctx, ("Townsfolk", "Stadtbewohner"), ("Line-ups for the people who fill the streets, the market and the inn.",
+                                                                    "Gruppenbilder für die Leute auf den Gassen, auf dem Markt und im Gasthaus."), pick("people", r"^NP-")))
+
+
+BEASTS = [
+    (("Wolves and the Alpha", "Wölfe und der Alpha"), ("From the road pack to the wolf that leads it.", "Vom Rudel an der Straße bis zum Wolf, der es anführt."),
+     [("GREY-WOLF", ("Grey wolf", "Grauer Wolf")), ("DARK-WOLF", ("Dark wolf", "Dunkler Wolf")), ("ALPHA", ("The Alpha", "Der Alpha"))]),
+    (("Beasts of the forest", "Tiere des Waldes"), None, [("BOAR", ("Wild boar", "Wildschwein")), ("BEAR", ("Brown bear", "Braunbär"))]),
+    (("Road bandits", "Straßenräuber"), None, [("BANDIT-FOOTPAD", ("Footpad", "Wegelagerer")), ("BANDIT-ARCHER", ("Bandit archer", "Räuberschütze")),
+                                               ("BANDIT-LEADER", ("Bandit leader", "Räuberhauptmann"))]),
+    (("Beneath the hill", "Unter dem Hügel"), ("The barrow's dead, the keepers who stayed, and the Warden who guards them.",
+                                              "Die Toten im Hügelgrab, die Hüter, die geblieben sind, und der Wächter, der über sie wacht."),
+     [("SKELETON-WARRIOR", ("Skeleton warrior", "Skelettkrieger")), ("SKELETON-ARCHER", ("Skeleton archer", "Skelettschütze")), ("BARROW-HOUND", ("Barrow hound", "Grabhund")),
+      ("ACOLYTE", ("Vigil acolyte", "Akolyth der Wache")), ("BARROW-KNIGHT", ("Barrow knight", "Grabritter")), ("LAMP-SHADE", ("Lamp-shade", "Lampenschatten")),
+      ("BARROW-WARDEN", ("The Barrow Warden", "Der Wächter des Hügelgrabs")), ("WARDEN-SPIRIT", ("The Warden's second breath", "Der zweite Atem des Wächters")),
+      ("WOLFRAM", ("Sir Wolfram in life", "Sir Wolfram zu Lebzeiten"))]),
+    (("The mini bosses of the barrow", "Die Zwischenbosse des Hügelgrabs"), ("Each one stands beside its helper.", "Jeder steht neben seinem Helfer."),
+     [("GERWIN", ("Gerwin the Huntsman", "Gerwin der Jäger")), ("GERWINS-HOUND", ("Gerwin's bone hound", "Gerwins Knochenhund")), ("BONE-COLOSSUS", ("The Bone Colossus", "Der Knochenkoloss")),
+      ("THRALL", ("Risen thrall", "Auferstandener Knecht")), ("MARGARETHE", ("Margarethe Venn", "Margarethe Venn")), ("VIGIL-KEEPER", ("Vigil keeper", "Hüter der Wache"))]),
+    (("Dog and cat", "Hund und Katze"), ("Zausel and Minka, who run the town.", "Zausel und Minka, denen die Stadt gehört."), [("DOG", ("Zausel", "Zausel")), ("CAT", ("Minka", "Minka"))]),
+]
 
 
 def creatures(ctx):
-    return section(
-        block(ctx, ("Wolves and the Alpha", "Wölfe und der Alpha"), ("Design sheets, straight views, head studies and attack poses.",
-                                                                       "Designblätter, gerade Ansichten, Kopfstudien und Angriffsposen."),
-              pick("creatures", r"^EN-0[124]-"), first=True)
-        + block(ctx, ("Beasts of the forest", "Tiere des Waldes"), None, pick("creatures", r"^(EN-03-|CR-)"))
-        + block(ctx, ("Road bandits", "Straßenräuber"), None, pick("creatures", r"^EN-05"), tall=True)
-        + block(ctx, ("Beneath the hill", "Unter dem Hügel"), ("The barrow's dead, the keepers who stayed, and the Warden who guards them.",
-                                                              "Die Toten im Hügelgrab, die Hüter, die geblieben sind, und der Wächter, der über sie wacht."), pick("creatures", r"^EN-0[67]"), tall=True)
-        + block(ctx, ("The mini bosses of the barrow", "Die Zwischenbosse des Hügelgrabs"),
-                ("Gerwin the Huntsman, the Bone Colossus and Margarethe Venn: straight views, moves, heads and gear, each followed by its helper.",
-                 "Gerwin der Jäger, der Knochenkoloss und Margarethe Venn: gerade Ansichten, Bewegungen, Köpfe und Ausrüstung, dahinter jeweils ihr Helfer."),
-                sorted(pick("creatures", r"^EN-1[0-2]"), key=lambda e: (e["id"][:5], e["id"][5] == "A", "STPHW".index(e["id"][-1]))))
-        + block(ctx, ("Farm animals", "Hoftiere"), None, pick("creatures", r"^AN-")))
+    return section("".join(modern(ctx, t, i, rows, first=not k) for k, (t, i, rows) in enumerate(BEASTS))
+                   + block(ctx, ("Animals of the wood", "Tiere im Wald"), None, pick("creatures", r"^CR-(0[4-7]|09|10)"))
+                   + block(ctx, ("Farm animals", "Hoftiere"), None, pick("creatures", r"^AN-(?!06)"))
+                   + fresh(ctx, ("More animals", "Weitere Tiere"), ("Everything that hops, swims and flies around Hayn.", "Alles, was rund um Hayn hüpft, schwimmt und fliegt."), new_sheets.rows(new_sheets.ANIMALS))
+                   + fresh(ctx, ("Spirits and small wonders", "Geister und kleine Wunder"), None, [(i, n) for i, n, _ in nature_data.SPIRITS]))
 
 
 def buildings(ctx):
@@ -178,7 +231,9 @@ def buildings(ctx):
         block(ctx, ("Landmarks and houses", "Wahrzeichen und Häuser"), ("Each building of Hayn, with straight elevations and construction details "
                                                                          "for the larger ones.", "Jedes Gebäude von Hayn, für die größeren mit geraden "
                                                                          "Ansichten und Baudetails."), pick("buildings", r"^BL-"), first=True)
-        + block(ctx, ("Bridges and signposts", "Brücken und Wegweiser"), None, pick("buildings", r"^ST-")))
+        + block(ctx, ("Bridges and signposts", "Brücken und Wegweiser"), None, pick("buildings", r"^ST-"))
+        + fresh(ctx, ("New houses", "Neue Häuser"), ("Homes and workshops for everyone who moved in lately.", "Häuser und Werkstätten für alle, die zuletzt eingezogen sind."), new_sheets.houses())
+        + fresh(ctx, ("Wood, stone and cloth", "Holz, Stein und Stoff"), ("Bridges, stairs, arbours and platforms that make a street worth climbing.", "Brücken, Treppen, Lauben und Plattformen, für die sich das Klettern lohnt."), new_sheets.rows(new_sheets.BUILT)))
 
 
 def props(ctx):
@@ -195,7 +250,11 @@ def props(ctx):
                 pick("props", r"^IM-"))
         + block(ctx, ("Coats of arms", "Wappen"), ("The town's oak and the kingdom's crowned eagle, the two symbols on banners, signs and shields.",
                                                    "Die Eiche der Stadt und der gekrönte Adler des Königreichs, die beiden Zeichen auf Bannern, Schildern und Schilden."),
-                pick("props", r"^AR-")))
+                pick("props", r"^AR-"))
+        + fresh(ctx, ("Shop goods", "Waren in den Läden"), ("What stands on the shelves, and what is hidden behind them.", "Was in den Regalen steht, und was dahinter versteckt ist."), new_sheets.rows(new_sheets.SHOPS))
+        + fresh(ctx, ("Room by room", "Raum für Raum"), None, new_sheets.rows(new_sheets.PLACES))
+        + fresh(ctx, ("Streets and festivals", "Gassen und Feste"), None, new_sheets.rows(new_sheets.STREET))
+        + fresh(ctx, ("Things to find", "Dinge zum Entdecken"), None, new_sheets.rows(new_sheets.FINDS)))
 
 
 def wolfwood(ctx):
@@ -205,7 +264,8 @@ def wolfwood(ctx):
         + block(ctx, ("Plants", "Pflanzen"), None, pick("wolfwood", r"^PL-"))
         + block(ctx, ("Rocks and deadwood", "Felsen und Totholz"), None, pick("wolfwood", r"^RK-"))
         + block(ctx, ("The barrow", "Das Hügelgrab"), ("The dungeon beneath the hill: its halls, its bridge and the boss chamber.",
-                                                       "Der Dungeon unter dem Hügel: seine Hallen, seine Brücke und die Kammer des Endgegners."), pick("wolfwood", r"^DK-")))
+                                                       "Der Dungeon unter dem Hügel: seine Hallen, seine Brücke und die Kammer des Endgegners."), pick("wolfwood", r"^DK-"))
+        + fresh(ctx, ("New trees and plants", "Neue Bäume und Pflanzen"), None, new_sheets.rows(new_sheets.PLANTS)))
 
 
 def kit(ctx):
@@ -270,9 +330,9 @@ def gear(ctx):
 
 
 SUB = [
-    ("concept/heroes.html", ("Heroes", "Helden"), "PC-GROUP-M", heroes, "heroes"),
-    ("concept/people.html", ("People of Hayn", "Die Leute von Hayn"), "NP-02", people, "people"),
-    ("concept/creatures.html", ("Creatures & Enemies", "Kreaturen & Gegner"), "EN-04-S", creatures, "creatures"),
+    ("concept/heroes.html", ("Heroes", "Helden"), "FULL_PALADIN_F", heroes, "heroes"),
+    ("concept/people.html", ("People of Hayn", "Die Leute von Hayn"), "LENI_TURNAROUND", people, "people"),
+    ("concept/creatures.html", ("Creatures & Enemies", "Kreaturen & Gegner"), "ALPHA_TURNAROUND", creatures, "creatures"),
     ("concept/buildings.html", ("Buildings & Landmarks", "Gebäude & Wahrzeichen"), "BL-06", buildings, "buildings"),
     ("concept/props.html", ("Props & Interiors", "Requisiten & Innenräume"), None, props, "props"),
     ("concept/wolfwood.html", ("Wolfwood & Barrow", "Wolfwood & Hügelgrab"), "DK-02", wolfwood, "wolfwood"),
@@ -292,41 +352,27 @@ LEDE = {
 }
 
 
-def counts(ctx, folder):
-    entries = [e for e in SHEETS if e["folder"] == folder]
-    extra = []
-    if folder == "heroes":
-        extra = ["PC-GROUP-M", "PC-GROUP-F"] + [f"PORTRAIT-{j}-{g}" for j, _ in JOBS for g in "MF"] + [f"FULL_{j}_{g}" for j, _ in JOBS for g in "MF"]
-    if folder == "historical":
-        shown = [p for c, cv in HIST["categories"].items() for t in cv["types"]
-                 for p in hist_shown(ctx, [q for q in HIST["pieces"] if q["category"] == c and q["type"] == t])]
-        return sum(1 for p in shown if ctx.has(p["id"].upper())), len(shown)
-    made = sum(1 for e in entries if ctx.has(e["id"])) + sum(1 for i in extra if ctx.has(i))
-    return made, len(entries) + len(extra)
-
-
 def overview(ctx):
     t = ctx.t
     cards = []
-    for path, title, cover, _, folder in SUB:
-        made, total = counts(ctx, folder)
+    for path, title, cover, fn, folder in SUB:
+        made = len(set(re.findall(r'assets/img/full/([^"]+)\.webp', fn(ctx))))
         firsts = [e["id"] for e in SHEETS if e["folder"] == folder and ctx.has(e["id"])]
         img = cover if cover and ctx.has(cover) else (firsts[0] if firsts else (cover or "CONCEPT-" + folder.upper()))
         fig = ctx.figure(img, alt=ctx.t(*title), swap=False, link=False, note=t("Coming soon", "Demnächst"))
         cards.append(f'<a class="concept-card" href="{ctx.url(path)}">{fig}<span class="concept-card-text"><span class="concept-card-title">{ctx.t(*title)}</span>'
                      f'<span class="concept-card-lede">{ctx.t(*LEDE[folder])}</span>'
-                     f'<span class="sheet-count">{t(f"{made} of {total} made", f"{made} von {total} fertig")}</span></span></a>')
+                     f'<span class="sheet-count">{t(f"{made} pictures", f"{made} Bilder")}</span></span></a>')
     return section(f"""
 <div class="intro" style="margin-bottom:56px">
   <div class="prose">
     <p class="big">{t("The working drawings behind the game: every hero, townsperson, creature, building and prop, drawn before it is built.",
                       "Die Arbeitszeichnungen hinter dem Spiel: jeder Held, jeder Stadtbewohner, jede Kreatur, jedes Gebäude und jedes "
                       "Requisit, gezeichnet, bevor es gebaut wird.")}</p>
-    <p>{t("People are drawn as polished, semi-realistic 3D game characters. The world, its buildings and its props are painted concept art. "
-          "Many sheets show an object from several sides, because they guide the 3D models. Empty frames are sheets still to come.",
-          "Figuren entstehen als polierte, halbrealistische 3D-Spielfiguren. Die Welt, ihre Gebäude und Requisiten sind gemalte "
-          "Konzeptkunst. Viele Blätter zeigen ein Objekt von mehreren Seiten, weil sie als Vorlage für die 3D-Modelle dienen. Leere "
-          "Rahmen sind Blätter, die noch kommen.")}</p>
+    <p>{t("Everything is drawn in one modern anime style, with clean lines and flat, clear colours. Many sheets show an object from several sides, "
+          "because they guide the 3D models.",
+          "Alles ist in einem modernen Anime-Stil gezeichnet, mit klaren Linien und flachen, sauberen Farben. Viele Blätter zeigen ein Objekt von "
+          "mehreren Seiten, weil sie als Vorlage für die 3D-Modelle dienen.")}</p>
   </div>
 </div>
 <div class="concept-cards">{"".join(cards)}</div>""")

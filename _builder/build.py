@@ -14,18 +14,43 @@ import re
 import shutil
 import sys
 import zlib
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from site_map import NAV, all_paths  # noqa: E402
+from site_map import MENU, NAV, PAGE_PIC, all_paths  # noqa: E402
 
 OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE.parent
 ORIGINALS = HERE / "images" / "originals"
 # Character images and the concept sheets are published too (the Concept Art pages). originals come last, so they win on a shared id.
-SOURCES = [HERE / "images" / "characters", HERE / "images" / "sheets", ORIGINALS]
+# The Modern Anime pictures (December 2026) carry the same ids as the pictures they replace and win over everything else;
+# the old sources stay where they are.
+MODERN = HERE.parent / "_Docs" / "ModernAnime" / "site" / "originals"
+MODERN_SHEETS = [HERE.parent / "_Docs" / "ModernAnime" / "sheets" / d for d in ("animals", "creatures", "people", "players", "plants", "props", "buildings")]
+MAIN_CAST = ("ROLAND", "JOST", "BRON", "HAGEN", "MIRA", "ELWYN", "HERMANN", "ELFRIEDE", "CLOTILDE", "LYVARA", "LENI", "THEODOR", "PHILIPPA", "RUNA", "NIVRI", "SAELIN")
+# not decided yet by the user: does Hayn have a mayor, what do people believe, is there vael amber in town
+# drawn before the grown-up look was settled (2026-12-23): toy-like, waiting for a new version
+HELD_BACK = ("NEW-G20-1", "NEW-G20-2", "NEW-G22-1", "NEW-G22-2", "NEW-G23-2", "NEW-G24-2", "NEW-G39-1")
+# houses still in the bright first anime look (to be redrawn): calmed down on the page so they sit beside the new ones
+TOO_BRIGHT = {f"BL-{n}" for n in list(range(13, 22)) + list(range(23, 29)) + [30, 31, 32]}
+UNDECIDED = ("MAYOR", "CHAPLAIN", "SEXTON", "AMBER-ASSAYER")
+
+
+def modern_sheet_wanted(src):
+    """The front pages show faces; the Concept Art pages show every hero and creature sheet, one view sheet per townsperson, and the
+    expressions of the main cast. The other 200 sheets stay in _Docs, or the repository would double in size."""
+    name = src.parent.name
+    if name in UNDECIDED or src.stem.upper() in HELD_BACK:
+        return False
+    if src.parent.parent.name != "people":
+        return True
+    return src.stem.endswith("_turnaround") or (name in MAIN_CAST and src.stem.endswith("_expressions"))
+
+
+SOURCES = [HERE / "images" / "characters", HERE / "images" / "sheets", ORIGINALS] + MODERN_SHEETS + [MODERN]
 PRIVATE_SHEETS = HERE / "images" / "sheets" / "materials"  # material and texture library: private, never built
 # the modular kit and the historical pieces left the site on 2026-12-09 ("they do not fit it"): no web copies
 OFF_SITE_SHEETS = [HERE / "images" / "sheets" / "kit", HERE / "images" / "sheets" / "historical"]
@@ -100,6 +125,13 @@ UI = {
     "home": ("Home", "Start"),
     "prev": ("Previous", "Zurück"),
     "next": ("Next", "Weiter"),
+    "next_page": ("Next page", "Nächste Seite"),
+    "prev_page": ("Previous page: {}", "Vorherige Seite: {}"),
+    "start_over": ("Back to the front page", "Zurück zur Startseite"),
+    "sound": ("Sound", "Ton"),
+    "sound_on": ("Turn the forest sound on", "Waldgeräusche einschalten"),
+    "sound_off": ("Turn the forest sound off", "Waldgeräusche ausschalten"),
+    "top": ("Back to the top", "Zurück nach oben"),
     "skip": ("Skip to content", "Zum Inhalt springen"),
     "show_pages": ("Show {} pages", "Seiten unter {} anzeigen"),
     "image_coming": ("Artwork in progress", "Bild in Arbeit"),
@@ -196,11 +228,30 @@ def plain_light_border(thumb):
     ring = np.concatenate([a[:b].reshape(-1, 3), a[:int(h * .66), :b].reshape(-1, 3), a[:int(h * .66), -b:].reshape(-1, 3)])
     med = np.median(ring, 0)
     near = (np.abs(ring - med).max(1) < 18).mean()
-    return med.mean() > 165 and (med.max() - med.min()) < 22 and near > .6
+    return med.mean() > 165 and (med.max() - med.min()) < 40 and near > .6
 
 
 # a cut-out older than the cut-out tool itself is remade, so a better method reaches every picture
 CUT_TOOL_TIME = (HERE.parent / "_Docs" / "Tools" / "cutout.py").stat().st_mtime if (HERE.parent / "_Docs" / "Tools" / "cutout.py").exists() else 0
+
+
+def _cut_one(job):
+    """One cut-out, in a worker. The Modern Anime sheets stand on a perfectly even background, so a small tolerance is enough and
+    pale hair and cream cloth stay whole; they get no floor shadow, because the figures stand free in their panels."""
+    src, dst, modern = job
+    base = dst[:-5]
+    with Image.open(src) as im:
+        im = im.convert("RGB")
+        im.thumbnail((THUMB_MAX, THUMB_MAX), Image.LANCZOS)
+        im.save(base + "_in.png")
+    if modern:
+        _cutout(base + "_in.png", base + "_out.png", tol=7, band=9)
+    else:
+        _cutout(base + "_in.png", base + "_out.png", shadow=True)
+    Image.open(base + "_out.png").save(dst, "WEBP", quality=82, method=6)
+    os.remove(base + "_in.png"); os.remove(base + "_out.png")
+    if "FACE-" not in base:
+        stamp(dst)
 
 
 def make_cutouts():
@@ -211,31 +262,27 @@ def make_cutouts():
         return
     out = IMG_OUT / "cut"
     out.mkdir(parents=True, exist_ok=True)
-    made = 0
+    todo = []
     for img_id in sorted(IMAGES):
-        if img_id.startswith(("LOGO", "TITLE")) or img_id.endswith("-CUT"):
-            continue
         thumb, src = IMG_OUT / "thumb" / f"{img_id}.webp", SRC.get(img_id)
+        if img_id.startswith(("LOGO", "TITLE")) or (img_id.endswith("-CUT") and not (src and MODERN in src.parents)):
+            continue                                                        # the old -CUT pictures are transparent already, the new ones are not
         dst = out / f"{img_id}.webp"
-        if not src or not thumb.exists():
-            continue
+        if not src or not thumb.exists() or any(d in src.parents for d in MODERN_SHEETS):
+            continue                                                        # the new sheets keep their warm paper, it suits the bright pages
         if dst.exists() and dst.stat().st_size > 0 and dst.stat().st_mtime >= max(src.stat().st_mtime, CUT_TOOL_TIME):
             CUT.add(img_id)
             continue
-        if not plain_light_border(thumb):
+        figure = MODERN in src.parents and img_id.startswith(("PORTRAIT-", "CH-", "FULL_", "PC-", "NP-"))   # always on plain paper, even when the figure fills the frame
+        if not figure and not plain_light_border(thumb):
             dst.unlink(missing_ok=True)
             continue
-        tmp_in, tmp_out = IMG_OUT / "_cut_in.png", IMG_OUT / "_cut_out.png"
-        with Image.open(src) as im:
-            im = im.convert("RGB")
-            im.thumbnail((THUMB_MAX, THUMB_MAX), Image.LANCZOS)
-            im.save(tmp_in)
-        _cutout(tmp_in, tmp_out, shadow=True)
-        Image.open(tmp_out).save(dst, "WEBP", quality=82, method=6)
-        tmp_in.unlink(); tmp_out.unlink()
-        stamp(dst)
+        todo.append((str(src), str(dst), MODERN in src.parents))
         CUT.add(img_id)
-        made += 1
+    if todo:
+        with ProcessPoolExecutor(4) as pool:                               # about 3 s a picture, four at a time
+            list(pool.map(_cut_one, todo))
+    made = len(todo)
     for old in out.glob("*.webp"):                                         # a picture that was removed or is no longer plain
         if old.stem.upper() not in CUT:
             old.unlink()
@@ -245,24 +292,55 @@ def make_cutouts():
 def watermark_images():
     import json as _json
     done = set(_json.loads(WM_LIST.read_text(encoding="utf-8"))) if WM_LIST.exists() else set()
-    changed = set()
+    changed, todo = set(), []
     for full in sorted((IMG_OUT / "full").glob("*.webp")):
         img_id = full.stem.upper()
         thumb = IMG_OUT / "thumb" / full.name
-        if img_id in done or img_id.startswith("LOGO"):
+        if img_id in done or img_id == "TITLE-LOGO" or img_id.startswith(("LOGO", "FACE-", "OLD-")):   # the logo already is the name (user, 2026-12-23); the small faces are too small for a mark
             continue
         with Image.open(full) as f:
             if max(f.size) < 300:
                 continue
-        stamp(full, cap=FULL_MAX)
-        if thumb.exists():
-            stamp(thumb)
+        todo.append((str(full), str(thumb)))
         done.add(img_id); changed.add(img_id)
-    WM_LIST.write_text(_json.dumps(sorted(done), indent=0) + "\n", encoding="utf-8")
+    _spread(_stamp_job, todo)
+    if changed or not WM_LIST.exists():
+        WM_LIST.write_text(_json.dumps(sorted(done), indent=0) + "\n", encoding="utf-8")
     return changed
 
 
 # ---------------------------------------------------------------- images
+def _spread(work, jobs):
+    """A few jobs run here, many are shared by four processes."""
+    if len(jobs) < 6:
+        return [work(j) for j in jobs]
+    with ProcessPoolExecutor(4) as pool:
+        return list(pool.map(work, jobs, chunksize=2))
+
+
+def _web_copy(job):
+    """One picture without cut-out: the full and the small web copy. Written under a temporary name, so a stopped build leaves no half file."""
+    img_id, src, full, thumb, quality = job
+    size = {}
+    with Image.open(src) as im:
+        im.load()
+        im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+    for dst, cap, q, keys in ((thumb, THUMB_MAX, 80, ("tw", "th")), (full, FULL_MAX, quality, ("w", "h"))):
+        c = im.copy()
+        c.thumbnail((cap, cap), Image.LANCZOS)
+        c.save(dst + ".part", "WEBP", quality=q, method=6)
+        os.replace(dst + ".part", dst)
+        size.update(zip(keys, c.size))
+    return img_id, size
+
+
+def _stamp_job(job):
+    full, thumb = job
+    stamp(full, cap=FULL_MAX)
+    if os.path.exists(thumb):
+        stamp(thumb)
+
+
 def process_images():
     (IMG_OUT / "full").mkdir(parents=True, exist_ok=True)
     (IMG_OUT / "thumb").mkdir(parents=True, exist_ok=True)
@@ -272,12 +350,25 @@ def process_images():
     for src in [f for d in SOURCES for f in sorted(d.rglob("*"))]:
         if PRIVATE_SHEETS in src.parents or (HERE / "images" / "sheets" / "cc5") in src.parents or any(d in src.parents for d in OFF_SITE_SHEETS):
             continue  # the CC5 base-body templates are working references for the prompts, not site pictures  # the material library stays off the site (2026-11-11): no web copy, so nothing is published
+        if any(d in src.parents for d in MODERN_SHEETS) and not modern_sheet_wanted(src):
+            continue
+        if src.stem.startswith("FACE-") and src.stem[5:] in UNDECIDED:
+            continue
         if src.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
             chosen[src.stem.strip().upper()] = src  # a stray space before the extension happens when saving
+    jobs = []
     for img_id, src in chosen.items():
         full = IMG_OUT / "full" / f"{img_id}.webp"
         thumb = IMG_OUT / "thumb" / f"{img_id}.webp"
         is_logo = img_id.startswith("LOGO")
+        if full.exists() and thumb.exists() and full.stat().st_mtime >= src.stat().st_mtime:   # nothing new: only the sizes are needed
+            with Image.open(full) as f, Image.open(thumb) as t:
+                IMAGES[img_id] = dict(w=f.size[0], h=f.size[1], tw=t.size[0], th=t.size[1])
+            continue
+        if not (_cutout and img_id.startswith(CUT_OUT)) and not (full.exists() and full.stat().st_mtime >= src.stat().st_mtime):
+            WM_REBUILT.add(img_id)
+            jobs.append((img_id, str(src), str(full), str(thumb), 88 if is_logo else 82))
+            continue
         with Image.open(src) as im:
             im.load()
             mode = "RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB"
@@ -304,6 +395,8 @@ def process_images():
             with Image.open(thumb) as t:
                 tw, th = t.size
         IMAGES[img_id] = dict(w=w, h=h, tw=tw, th=th)
+    for img_id, sizes in _spread(_web_copy, jobs):
+        IMAGES[img_id] = sizes
     SRC.update(chosen)
     # Fresh web copies lose their mark; stamp everything not yet stamped and refresh the sizes of what changed
     if WM_REBUILT and WM_LIST.exists():
@@ -317,6 +410,8 @@ def process_images():
     # Images already converted in an earlier build (originals not kept in the repo)
     for full in sorted((IMG_OUT / "full").glob("*.webp")):
         img_id = full.stem.upper()
+        if img_id in HELD_BACK:
+            continue
         thumb = IMG_OUT / "thumb" / full.name
         if img_id in IMAGES or not thumb.exists():
             continue
@@ -386,7 +481,7 @@ class Ctx:
             loading = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
             cut = img_id in CUT                     # the cut-out on the page, the full original in the lightbox
             tag = (f'<img src="{self.img_src(img_id, "cut" if cut else "thumb", swap=False)}" alt="{esc(alt)}" width="{m["tw"]}" '
-                   f'height="{m["th"]}" {loading}{' class="cut"' if cut else ""}>')
+                   f'height="{m["th"]}" {loading}{(' class="' + " ".join(["cut"] * cut + ["calm"] * (img_id in TOO_BRIGHT)) + '"') if cut or img_id in TOO_BRIGHT else ""}>')
             if link:
                 tag = (f'<a class="lb" href="{self.img_src(img_id, "full", swap=False)}" '
                        f'data-caption="{esc(caption or "")}">{tag}</a>')
@@ -417,36 +512,40 @@ class Ctx:
 
 
 # ---------------------------------------------------------------- nav
+def page_pic(ctx, path):
+    """The small picture that stands for a page (menu panel, link to the next page)."""
+    pic = first_uploaded(PAGE_PIC.get(path, []))
+    return ctx.img_src(pic, "thumb") if pic else ""
+
+
 def nav_html(ctx):
     current = ctx.path
+    sections = {label[0]: (label, path, kids) for label, path, kids in NAV}
 
-    def contains(node):
-        label, path, kids = node
-        return path == current or any(contains(k) for k in kids)
-
-    def item(node, level, idx):
-        label, path, kids = node
-        label = tr(label, ctx.lang)
-        active = " is-active" if contains(node) else ""
+    def card(label, path):
         cur = ' aria-current="page"' if path == current else ""
-        if not kids:
-            return f'<li class="nav-item{active}"><a href="{ctx.url(path)}"{cur}>{esc(label)}</a></li>'
-        sub_id = f"sub-{level}-{idx}-{zlib.crc32(label.encode()) % 99999}"
-        sub = "".join(item(k, level + 1, i) for i, k in enumerate(kids))
-        return (
-            f'<li class="nav-item has-sub level-{level}{active}">'
-            f'<div class="nav-row"><a href="{ctx.url(path)}"{cur}>{esc(label)}</a>'
-            f'<button class="sub-toggle" aria-expanded="false" aria-controls="{sub_id}" '
-            f'aria-label="{esc(ctx.ui('show_pages', label))}"><span class="chev" aria-hidden="true"></span></button></div>'
-            f'<ul class="sub" id="{sub_id}">{sub}</ul></li>'
-        )
+        pic = page_pic(ctx, path)
+        img = f'<img src="{pic}" alt="" loading="lazy" decoding="async">' if pic else ""
+        return f'<li><a href="{ctx.url(path)}"{cur}><span class="m-pic">{img}</span><span class="m-name">{esc(tr(label, ctx.lang))}</span></a></li>'
 
-    items = "".join(item(n, 0, i) for i, n in enumerate(NAV))
-    logo = (
-        f'<img src="{ctx.img_src("LOGO", "thumb")}" alt="{esc(SITE_TITLE)}" class="brand-logo">'
-        if "LOGO" in IMAGES
-        else f'<span class="brand-text">{esc(SITE_TITLE)}</span>'
-    )
+    items = f'<li class="nav-item nav-home"><a href="{ctx.url("index.html")}"{" aria-current=\"page\"" if current == "index.html" else ""}>{ctx.ui("home")}</a></li>'
+    for i, (label, path, groups) in enumerate(MENU):
+        name, inner, inside = tr(label, ctx.lang), "", False
+        for head, sec in groups:
+            kids = sections[sec][2]
+            pages = [(l, p) for l, p, _ in kids]
+            if sec == "Art":
+                pages.append((sections["Media"][0], sections["Media"][1]))
+            inside = inside or any(p == current for _, p in pages)
+            h = f'<p class="m-head">{esc(tr(head, ctx.lang))}</p>' if head else ""
+            inner += f'<div class="m-group">{h}<ul class="m-list">{"".join(card(l, p) for l, p in pages)}</ul></div>'
+        items += (
+            f'<li class="nav-item has-sub{" is-active" if inside else ""}">'
+            f'<div class="nav-row"><a href="{ctx.url(path)}">{esc(name)}</a>'
+            f'<button class="sub-toggle" aria-expanded="false" aria-controls="sub-{i}" '
+            f'aria-label="{esc(ctx.ui("show_pages", name))}"><span class="chev" aria-hidden="true"></span></button></div>'
+            f'<div class="sub" id="sub-{i}"><div class="sub-in">{inner}</div></div></li>'
+        )
     langs = "".join(
         f'<a href="{ctx.lang_url(l)}" hreflang="{l}" lang="{l}" class="lang-link{" is-current" if l == ctx.lang else ""}"'
         f'{" aria-current=\"true\"" if l == ctx.lang else ""} title="{name}">{flag}<span class="sr">{name}</span></a>'
@@ -454,27 +553,41 @@ def nav_html(ctx):
     return f"""
 <header class="site-header">
   <div class="bar">
-    <a class="brand" href="{ctx.url('index.html')}">{logo}</a>
+    <a class="brand" href="{ctx.url('index.html')}">{esc(SITE_TITLE)}</a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">
       <span class="burger" aria-hidden="true"></span><span class="menu-label">{ctx.ui("menu")}</span></button>
     <nav id="main-nav" class="main-nav" aria-label="Main"><ul class="nav-list">{items}</ul></nav>
+    <button class="sound-toggle" type="button" aria-pressed="false" aria-label="{ctx.ui("sound_on")}" data-on="{ctx.ui("sound_on")}" data-off="{ctx.ui("sound_off")}" data-src="{ctx.asset('assets/js/sound.js')}" title="{ctx.ui("sound_on")}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="s-body" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="s-wave" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="s-mute" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
     <div class="lang-switch" role="group" aria-label="{ctx.ui("lang_label")}">{langs}</div>
   </div>
 </header>"""
 
 
+def wood_edge():
+    """The dark line of spruces that closes a picture; fireflies are drawn over it by site.js."""
+    return '<div class="wood" aria-hidden="true"></div>'
+
+
 def pager(ctx):
+    """The way on: the next page as a large picture. Following it from page to page leads through the whole site."""
     paths = all_paths()
-    idx = [p for p, _ in paths].index(ctx.path) if ctx.path in [p for p, _ in paths] else -1
-    if idx < 0:
+    names = [p for p, _ in paths]
+    if ctx.path not in names:
         return ""
+    idx = names.index(ctx.path)
     prev_ = paths[idx - 1] if idx > 0 else None
-    next_ = paths[idx + 1] if idx + 1 < len(paths) else None
-    a = (f'<a class="prev" href="{ctx.url(prev_[0])}"><small>{ctx.ui("prev")}</small>{esc(tr(prev_[1][-1], ctx.lang))}</a>'
-         if prev_ else "<span></span>")
-    b = (f'<a class="next" href="{ctx.url(next_[0])}"><small>{ctx.ui("next")}</small>{esc(tr(next_[1][-1], ctx.lang))}</a>'
-         if next_ else "<span></span>")
-    return f'<nav class="pager" aria-label="Page">{a}{b}</nav>'
+    last = idx + 1 >= len(paths)
+    n_path, n_trail = paths[0] if last else paths[idx + 1]
+    n_name = esc(ctx.ui("start_over") if last else tr(n_trail[-1], ctx.lang))
+    # a name that only makes sense inside its section ("Overview", "Latest") is given its section's name
+    if not last and len(n_trail) > 1 and n_path.endswith("index.html"):
+        n_name = esc(tr(n_trail[0], ctx.lang))
+    pic = page_pic(ctx, n_path)
+    back = (f'<p class="pager-prev wrap"><a href="{ctx.url(prev_[0])}">{esc(ctx.ui("prev_page", tr(prev_[1][-1], ctx.lang)))}</a></p>' if prev_ else "")
+    img = f'<img src="{pic.replace("/thumb/", "/full/")}" alt="" loading="lazy" decoding="async">' if pic else ""
+    return (f'{back}<nav class="onward" aria-label="{ctx.ui("next_page")}"><a href="{ctx.url(n_path)}">{img}'
+            f'<span class="onward-text wrap"><span class="onward-label">{ctx.ui("next_page")}</span><span class="onward-name">{n_name}</span></span></a>{wood_edge()}</nav>')
 
 
 def footer(ctx):
@@ -541,11 +654,6 @@ def crumbs(ctx, trail):
 BANNER_FOCUS = {"GAME-BANNER": "center 22%", "JOBS-BANNER": "center 30%", "TOWNLIFE-BANNER": "center 22%", "PEOPLE-BANNER": "center 18%", "CREATURES-BANNER": "center 35%", "JOURNEY-BANNER": "center 45%", "WORLD-BANNER": "center 30%", "HAYN-BANNER": "center 35%", "ALPHA-2": "center 0%", "CO-02": "center 55%", "SD-01": "center 30%", "SD-03": "center 25%"}
 
 
-def banner_focus(ctx, img_id):
-    pos = BANNER_FOCUS.get(ctx.swap(img_id.upper()))
-    return f";background-position:{pos}" if pos else ""
-
-
 def first_uploaded(ids):
     """A page's banner/og may be one image id or a list of candidates; use the first one uploaded.
     A single id is returned as-is even when missing, so existing pages behave exactly as before."""
@@ -563,6 +671,7 @@ def page_shell(ctx, page, trail):
     og_tag = (f'<meta property="og:image" content="{ctx.img_src(og.upper(), "full")}">'
               if og.upper() in IMAGES else "")
     body = page["body"](ctx)
+    night = bool(page.get("night"))   # the barrow, the den and the dead: the same page after dark
     header_block = ""
     if not page.get("custom_header"):
         kicker = f'<p class="kicker">{esc(tr(page["kicker"], L))}</p>' if page.get("kicker") else ""
@@ -575,21 +684,22 @@ def page_shell(ctx, page, trail):
                 kicker = ""
         lede = f'<p class="lede">{tr(page["lede"], L)}</p>' if page.get("lede") else ""
         bgimg = first_uploaded(page.get("banner"))
-        if page.get("banner_full") and bgimg and ctx.has(bgimg):
-            # whole picture, never cropped; the heading sits over its lower fade
-            m = IMAGES[ctx.swap(bgimg.upper())]
+        text = f'<div class="wrap page-head-text">{crumbs(ctx, trail)}{kicker}<h1>{esc(title)}</h1>{lede}</div>'
+        if bgimg and ctx.has(bgimg):
+            # the picture is shown as it was painted; the title stands below it, at the edge of the wood
+            swapped = ctx.swap(bgimg.upper())
+            m = IMAGES[swapped]
+            pos = BANNER_FOCUS.get(swapped)
+            style = f' style="object-position:{pos}"' if pos else ""
+            full_cls = " is-full" if page.get("banner_full") else ""
             header_block = f"""
-<section class="page-head page-head-art">
-  <div class="page-head-frame"><img src="{ctx.img_src(bgimg.upper(), 'full')}" alt="" width="{m['w']}" height="{m['h']}" fetchpriority="high"></div>
-  <div class="wrap page-head-text">{crumbs(ctx, trail)}{kicker}<h1>{esc(title)}</h1>{lede}</div>
+<section class="page-head has-bg">
+  <div class="page-banner{full_cls}"><img src="{ctx.img_src(bgimg.upper(), 'full')}" alt="" width="{m['w']}" height="{m['h']}" fetchpriority="high"{style}>{wood_edge()}</div>
+  {text}
 </section>"""
         else:
-            style = f' style="{ctx.bg(bgimg)}{banner_focus(ctx, bgimg)}"' if bgimg and ctx.has(bgimg) else ""
-            cls = " has-bg" if style else ""
             header_block = f"""
-<section class="page-head{cls}"{style}><div class="wrap">
-  {crumbs(ctx, trail)}{kicker}<h1>{esc(title)}</h1>{lede}
-</div></section>"""
+<section class="page-head">{text}</section>"""
     return f"""<!doctype html>
 <html lang="{L}">
 <head>
@@ -605,23 +715,24 @@ def page_shell(ctx, page, trail):
 <link rel="alternate" hreflang="de" href="{ctx.lang_url('de')}">
 {og_tag}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#12131E">
-<link rel="icon" href="{ctx.asset('favicon.svg')}" type="image/svg+xml">
+<meta name="theme-color" content="{'#12152A' if night else '#171C2F'}">
+<link rel="icon" href="{ctx.asset('assets/img/site/mark-v.png')}" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Marcellus&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{ctx.asset('assets/css/site.css')}">
 </head>
-<body class="page-{ctx.path.replace('/', '-').replace('.html', '')}">
+<body class="page-{ctx.path.replace('/', '-').replace('.html', '')}{' is-night' if night else ''}">
 <a class="skip" href="#main">{ctx.ui("skip")}</a>
 {nav_html(ctx)}
 <main id="main">
 {header_block}
 {section_tabs(ctx) if not page.get("custom_header") else ""}
 {body}
-<div class="wrap">{pager(ctx) if not page.get("no_pager") else ""}</div>
+{pager(ctx)}
 </main>
 {footer(ctx)}
+<a class="to-top" href="#main" aria-label="{ctx.ui('top')}" title="{ctx.ui('top')}"><span class="chev" aria-hidden="true"></span></a>
 <div class="lightbox" hidden><button class="lb-close" aria-label="{ctx.ui('close')}">×</button>
 <button class="lb-prev" aria-label="{ctx.ui('prev_img')}">‹</button><button class="lb-next" aria-label="{ctx.ui('next_img')}">›</button>
 <figure><img alt=""><figcaption></figcaption></figure></div>
@@ -648,16 +759,6 @@ def stub(title):
     return dict(title=title, body=body, kicker=UI["stub_kicker"])
 
 
-def favicon_svg():
-    """A timber watchtower under a blue glyph star, on forest-dark."""
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-            '<rect width="64" height="64" rx="12" fill="#0F1714"/>'
-            '<path d="M32 9 L45 22 H19 Z" fill="#E2A63E"/>'
-            '<path d="M22 22h20v8H22z M24 30h4v24h-4z M36 30h4v24h-4z M24 38l16 8v3L24 41z M40 38L24 46v3l16-8z" fill="#F1E9D8"/>'
-            '<path d="M14 54h36" stroke="#F1E9D8" stroke-width="3" stroke-linecap="round"/>'
-            '<circle cx="32" cy="16.5" r="2.2" fill="#8FD3EA"/></svg>')
-
-
 MOVED = {"world/timberwatch.html": "world/hayn.html", "world/three-oaks.html": "world/hayn.html", "game/village-life.html": "game/town-life.html",
          "devlog/bootcamp.html": "devlog/gameplay.html"}
 
@@ -671,7 +772,9 @@ def main():
         dst.mkdir(parents=True, exist_ok=True)
         for f in (HERE / "static" / d).glob("*"):
             shutil.copy2(f, dst / f.name)
-    (OUT / "favicon.svg").write_text(favicon_svg())
+    (IMG_OUT / "site").mkdir(parents=True, exist_ok=True)
+    for f in (HERE / "static" / "img").glob("*"):                          # the V from the logo for the browser tab, the light in its crack
+        shutil.copy2(f, IMG_OUT / "site" / f.name)
     (OUT / ".nojekyll").write_text("")
     built = 0
     for lang in LANGS:

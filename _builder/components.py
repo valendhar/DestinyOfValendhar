@@ -78,3 +78,27 @@ def back(ctx, path, label):
 
 def section(inner, cls=""):
     return f'<section class="wrap section {cls}">{inner}</section>'
+
+
+def compare(ctx, old, new, title):
+    """Two pictures of the same place, one on top of the other; a slider moves the seam."""
+    if not (ctx.has(old) and ctx.has(new)):
+        return ""
+    t = ctx.t
+    return f"""<figure class="compare">
+  <div class="compare-frame"><img src="{ctx.img_src(new, "full", swap=False)}" alt="{T(ctx, title)}, {t("new look", "neuer Stil")}" loading="lazy" decoding="async">
+  <img src="{ctx.img_src(old, "full", swap=False)}" alt="{T(ctx, title)}, {t("first look", "erster Stil")}" loading="lazy" decoding="async"></div>
+  <div class="compare-labels"><span>{t("New look", "Neuer Stil")}</span><span>{t("First look", "Erster Stil")}</span></div>
+  <input type="range" min="0" max="100" value="55" aria-label="{t("Show more of the new or the first look", "Mehr vom neuen oder vom ersten Stil zeigen")}: {T(ctx, title)}">
+</figure>"""
+
+
+def daytime(ctx, views, alt):
+    """One place in different light: views of (picture id, (button en, de)). Needs at least two pictures."""
+    views = [v for v in views if ctx.has(v[0])]
+    if len(views) < 2:
+        return ""
+    pics = "".join(f'<img src="{ctx.img_src(i, "full", swap=False)}" alt="{T(ctx, alt)}, {T(ctx, n)}" loading="lazy" decoding="async"{" class=on" if not k else ""}>'
+                   for k, (i, n) in enumerate(views))
+    tabs = "".join(f'<button type="button" aria-pressed="{"false" if k else "true"}">{T(ctx, n)}</button>' for k, (i, n) in enumerate(views))
+    return f'<div class="daytime"><div class="daytime-frame">{pics}</div><div class="daytime-tabs">{tabs}</div></div>'

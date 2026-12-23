@@ -1,6 +1,8 @@
 """Home page (English and German)."""
 from illustration import hero_svg
 
+WOOD = '<div class="wood" aria-hidden="true"></div>'   # the line of spruces every picture ends in
+
 # The journey, Rune Portal to watchtower. Shared with pages/journey.py so the two never drift apart.
 ACTS = [
     (("Act 0", "Akt 0"), ("The Rune Portal", "Das Runenportal"),
@@ -28,13 +30,13 @@ ACTS = [
 ]
 
 JOBS = [
-    ("paladin", "Paladin", ("Tank", "Tank"), "PORTRAIT-PALADIN-M", ("Bron, at the training yard", "Bron, auf dem Übungsplatz"),
+    ("paladin", "Paladin", ("Tank", "Tank"), ("FULL_PALADIN_M", "PORTRAIT-PALADIN-M"), ("Bron, at the training yard", "Bron, auf dem Übungsplatz"),
      ("Shield up. Again.", "Schild hoch. Nochmal.")),
-    ("ranger", "Ranger", ("Ranged damage", "Fernkampf-Schaden"), "PORTRAIT-RANGER-F", ("Hagen, at the Hunters' Lodge", "Hagen, an der Jägerhütte"),
+    ("ranger", "Ranger", ("Ranged damage", "Fernkampf-Schaden"), ("FULL_RANGER_F", "PORTRAIT-RANGER-F"), ("Hagen, at the Hunters' Lodge", "Hagen, an der Jägerhütte"),
      ("Breathe out, then loose.", "Ausatmen, dann loslassen.")),
-    ("whitemage", ("White Mage", "Weißmagier"), ("Healer", "Heiler"), "PORTRAIT-WHITEMAGE-F", ("Mira, at the Spring Shrine", "Mira, am Quellschrein"),
+    ("whitemage", ("White Mage", "Weißmagier"), ("Healer", "Heiler"), ("FULL_WHITEMAGE_F", "PORTRAIT-WHITEMAGE-F"), ("Mira, at the Spring Shrine", "Mira, am Quellschrein"),
      ("Keep them standing. That is the whole job.", "Halt sie auf den Beinen. Das ist die ganze Arbeit.")),
-    ("elementalist", ("Elementalist", "Elementarist"), ("Magic damage", "Magie-Schaden"), "PORTRAIT-ELEMENTALIST-M", ("Elwyn, in the tower courtyard", "Elwyn, im Turmhof"),
+    ("elementalist", ("Elementalist", "Elementarist"), ("Magic damage", "Magie-Schaden"), ("FULL_ELEMENTALIST_M", "PORTRAIT-ELEMENTALIST-M"), ("Elwyn, in the tower courtyard", "Elwyn, im Turmhof"),
      ("Fire is easy. Stopping is the hard part.", "Feuer ist leicht. Aufhören ist das Schwere.")),
 ]
 
@@ -76,6 +78,10 @@ def body(ctx):
         ("CH-HALDOR", "Hermann", t("The smith", "Der Schmied")),
         ("CH-MIRA", "Mira", t("The herbalist", "Die Kräuterkundige")),
         ("CH-ELWYN", "Elwyn", t("The mage in the tower", "Der Magier im Turm")),
+        ("CH-JOST", "Jost", t("First face at the South Gate", "Das erste Gesicht am Südtor")),
+        ("CH-LYVARA", "Lyvara", t("The Mender from the road", "Die Heilerin von der Straße")),
+        ("CH-CLOTILDE", "Clotilde", t("The innkeeper", "Die Wirtin")),
+        ("CH-HAGEN", "Hagen", t("The Ranger master", "Der Rangermeister")),
     ]
     cast_html = "".join(
         f'<a class="portrait" href="{u("characters/index.html")}">{ctx.figure(i, alt=n, link=False)}'
@@ -97,7 +103,7 @@ def body(ctx):
         (t("Your character", "Deine Figur"), t("One of eight heroes, four women and four men, chosen in the character creator; different races to choose from later", "Einer von acht Helden, vier Frauen und vier Männer, gewählt im Charakter-Editor; später auch verschiedene Völker zur Auswahl")),
         (t("Players", "Spieler"), t("Many players at the same time, online in one world", "Viele Spieler gleichzeitig, online in einer Welt")),
         (t("Vertical slice", "Vertical Slice"), t("A small finished part of the MMO, not the full game", "Ein kleiner fertiger Teil des MMOs, nicht das ganze Spiel")),
-        (t("Look", "Look"), t("Grounded, semi-realistic fantasy", "Bodenständige, halbrealistische Fantasy")),
+        (t("Look", "Look"), t("Modern anime, painted by hand", "Moderner Anime, von Hand gemalt")),
         (t("Engine", "Engine"), "Unreal Engine 5"),
     ]
     fact_html = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)
@@ -111,16 +117,21 @@ def body(ctx):
                 "Weißmagierin, ein Elementarist und eine Rangerin das Wolfsrudel aus dem Wolfwood zurückhalten.")
         # The logo is its own transparent layer over the painting's calm sky, so it stays sharp at every size.
         hero_cls = "hero hero-has-art"
-        hero_art = (f'<div class="hero-stage"><div class="hero-backdrop" style="{ctx.bg(key)}"></div><div class="hero-art"><img class="hero-painting" src="{ctx.img_src(key, "full")}" alt="{alt}" fetchpriority="high">'
-                    + (f'<h1 class="hero-logo"><img src="{ctx.img_src("TITLE-LOGO", "full")}" alt="Destiny of Valendhar" fetchpriority="high"></h1>'
+        hero_art = (f'<div class="hero-stage"><div class="hero-art"><img class="hero-painting" src="{ctx.img_src(key, "full")}" alt="{alt}" fetchpriority="high">'
+                    + (f'<h1 class="hero-logo"><img src="{ctx.img_src("TITLE-LOGO", "full")}" alt="Destiny of Valendhar" fetchpriority="high">'
+                       f'<img class="logo-light" src="{ctx.asset("assets/img/site/logo-light.webp")}" alt=""></h1>'
                        if ctx.has("TITLE-LOGO") else
                        '<h1 class="hero-wordmark"><span class="wm-small">Destiny of</span><span class="wm-big">Valendhar</span></h1>')
-                    + '</div></div>')
+                    + "</div>" + WOOD + "</div>")
     else:
         alt = t("A traveller at the Rune Portal looks up the road to the gate of Hayn.",
                 "Ein Reisender am Runenportal blickt die Straße hinauf zum Tor von Hayn.")
         hero_art = (f'<div class="hero-art">{hero_svg(alt)}'
                     '<h1 class="hero-wordmark"><span class="wm-small">Destiny of</span><span class="wm-big">Valendhar</span></h1></div>')
+
+    pic = ctx.pick("DAY-EVENING", "VL-02", "KA-03")
+    scene = (f'<img src="{ctx.img_src(pic, "full")}" alt="{t("The main street of Hayn in the evening light", "Die Hauptgasse von Hayn im Abendlicht")}" loading="lazy" decoding="async">'
+             if ctx.has(pic) else "")
 
     return f"""
 <section class="{hero_cls}">
@@ -175,11 +186,11 @@ def body(ctx):
   </div>
 </section>
 
-<section class="wrap section split">
-  <div class="split-media">{ctx.figure(("VL-02", "KA-03"), alt=t("Arrival at the Rune Portal", "Ankunft am Runenportal"))}</div>
-  <div class="split-text">
-    <p class="kicker">{t("The world", "Die Welt")}</p>
-    <h2>{t("Hayn guards the road", "Hayn bewacht die Straße")}</h2>
+<section class="scene">
+  <div class="scene-pic">{scene}{WOOD}</div>
+  <div class="wrap scene-text">
+      <h2>{t("Hayn guards the road", "Hayn bewacht die Straße")}</h2>
+    <div class="scene-body">
     <p>{t("Behind an oval stone wall stand steep-roofed half-timbered houses, a market square with a sandstone fountain, "
           "a forge, an inn called the Wolf's Rest and a town hall with a slate bell turret. The town lives on timber, and it "
           "keeps watch over the road north to Frankfurt, the capital.",
@@ -191,6 +202,7 @@ def body(ctx):
           "Im Norden und Westen beginnt der Wolfwood: Birken und Haselsträucher am Rand, hohe Buchen und alte Eichen weiter drinnen "
           "und dunkle Fichten dort, wo der Wolfsbau liegt.")}</p>
     <a class="text-link" href="{u('world/hayn.html')}">{t("Walk through Hayn", "Durch Hayn gehen")}</a>
+    </div>
   </div>
 </section>
 
@@ -208,14 +220,14 @@ def body(ctx):
   <div class="wrap section">
     <div class="trail-head">
       <div>
-        <p class="kicker">{t("The vertical slice", "Die Vertical Slice")}</p>
+        
         <h2>{t("From the Rune Portal to the Sachsenhausen Watchtower", "Vom Runenportal bis zur Sachsenhäuser Warte")}</h2>
         <p>{t("Eleven stops on one road. Each one teaches something new, from the first step to a boss fight and a dungeon.",
               "Elf Stationen auf einer Straße. Jede bringt dir etwas Neues bei, vom ersten Schritt bis zum Bosskampf und zum Verlies.")}</p>
       </div>
       {ctx.figure("TD-04", alt=t("Painted map of the Wolfwood", "Gemalte Karte des Wolfwoods"))}
     </div>
-    <ol class="trail">{trail_html}</ol>
+    <div class="trail-way"><span class="trail-lit" aria-hidden="true"></span><ol class="trail">{trail_html}</ol></div>
   </div>
 </section>
 
@@ -243,7 +255,6 @@ PAGES = {
                      "durch den Wolfwood bis zur Sachsenhäuser Warte über Frankfurt führt."),
         body=body,
         custom_header=True,
-        no_pager=True,
         og=["KEYART-SHARE", "KEYART", "KA-03"],
     )
 }

@@ -1,5 +1,7 @@
 """Characters: the people of Hayn, and the creatures of the Wolfwood."""
-from components import T, catalog, feature, quote, section, tags
+from components import T, catalog, quote, section, tags
+import nature_data
+from people_data import DE_NAME, GROUPS
 
 PEOPLE = [
     ("CH-ROLAND", ("Captain Roland", "Hauptmann Roland"), ("Captain of the watch", "Hauptmann der Wache"),
@@ -66,48 +68,74 @@ PEOPLE = [
       "Keine Bewegung. Ich habe heute schon bessere Schädel als deinen eingeschlagen.")),
 ]
 
-OTHERS = [
-    (("The woodcutter", "Der Holzfäller"), ("At the forest edge, with something to say about the wolves.", "Am Waldrand, mit etwas zu den Wölfen zu sagen.")),
-    (("The merchant", "Der Händler"), ("Waiting at the North Gate for someone to see his cart to Frankfurt.", "Wartet am Nordtor auf jemanden, der seinen Karren nach Frankfurt bringt.")),
-    (("The wounded scout", "Der verwundete Kundschafter"), ("Found on the road, past the ambush.", "Auf der Straße zu finden, hinter dem Hinterhalt.")),
-    (("Townsfolk", "Stadtbewohner"), ("Guards, vendors, a baker, a miller, children, a bard in the inn, and a dog that chases the cat.", "Wachen, Händler, ein Bäcker, ein Müller, Kinder, ein Barde im Gasthaus und ein Hund, der die Katze jagt.")),
-]
+# each person's own colour, taken from their clothes
+COLOUR = {"CH-ROLAND": "#9C3038", "CH-JOST": "#8E3A2E", "CH-BRON": "#7D5A3A", "CH-HAGEN": "#2F6B46", "CH-MIRA": "#5B8A4A", "CH-ELWYN": "#8C2F45",
+          "CH-HALDOR": "#6B4A33", "CH-ELFRIEDE": "#5F6B38", "CH-CLOTILDE": "#A2572F", "CH-LYVARA": "#5C6C86"}
+FACE = {"CH-HALDOR": "HERMANN"}
+
+
+def whole(ctx, i, name, role):
+    """A small face with name and trade; a click opens the whole person."""
+    face = f'{ctx.figure("FACE-" + i, alt=name, link=False)}<b>{name}</b><span>{role}</span>'
+    full = next((x for x in (f"CH-{i}-FULL", f"{i}_TURNAROUND") if ctx.has(x)), None)
+    return f'<a class="lb" href="{ctx.img_src(full, "full", swap=False)}" data-caption="{name}: {role}">{face}</a>' if full else face
 
 
 def people(ctx):
     t = ctx.t
     rows = []
-    for k, (img, name, role, where, text, line) in enumerate(PEOPLE):
-        body = f'<p class="job-role" style="font-size:1rem;color:var(--glyph)">{T(ctx, role)}</p><p>{T(ctx, text)}</p>{tags(ctx, [where])}'
-        rows.append(feature(ctx, img, None, name, body, flip=k % 2 == 1, extra=quote(ctx, line, name)))
-    others = "".join(f'<div class="mode"><h3>{T(ctx, a)}</h3><p>{T(ctx, b)}</p></div>' for a, b in OTHERS)
+    for img, name, role, where, text, line in PEOPLE:
+        full = ctx.pick(img + "-FULL-CUT", img + "-FULL", img)
+        rows.append(f"""<article class="person" id="{img[3:].lower()}" style="--job:{COLOUR[img]}">
+  <div class="person-stage">{ctx.figure(full, alt=T(ctx, name), swap=False, caption=T(ctx, name), show_caption=False)}</div>
+  <div class="person-text"><h2>{T(ctx, name)}</h2><p class="person-role">{T(ctx, role)}</p>
+  {quote(ctx, line, name)}<p class="big">{T(ctx, text)}</p>{tags(ctx, [where])}
+  <div class="person-extra">{ctx.figure("ACT-" + img, caption=T(ctx, name), alt=T(ctx, name), show_caption=False) if ctx.has("ACT-" + img) else ""}</div></div></article>""")
+    names = "".join(f'<li><a href="#{i[3:].lower()}">{ctx.figure("FACE-" + FACE.get(i, i[3:]), alt="", link=False)}<b>{T(ctx, n)}</b></a></li>'
+                    for i, n, *_ in PEOPLE if ctx.has("FACE-" + FACE.get(i, i[3:])))
+    town = ""
+    for (key, title), intro, folk in GROUPS:
+        cells = "".join(f'<li>{whole(ctx, i, DE_NAME.get(n, n) if ctx.lang == "de" else n, T(ctx, r))}</li>'
+                        for i, n, r in folk if ctx.has("FACE-" + i))
+        town += f'<div class="sheet-block" id="{key}"><h2>{T(ctx, title)}</h2><p class="lede">{T(ctx, intro)}</p><ul class="faces">{cells}</ul></div>'
     return section(f"""
-<p class="lede" style="margin-bottom:64px">{t("Short, grounded and a little dry: the people who run Hayn and send you out of it.",
-                     "Kurz, bodenständig und ein wenig trocken: die Leute, die Hayn am Laufen halten und dich hinausschicken.")}</p>
-{"".join(rows)}
-<h2 style="margin-top:80px">{t("Also in town", "Außerdem in der Stadt")}</h2>
-<div class="modes">{others}</div>""")
+<p class="lede">{t("Short, grounded and a little dry: the people who run Hayn and send you out of it.",
+                   "Kurz, bodenständig und ein wenig trocken: die Leute, die Hayn am Laufen halten und dich hinausschicken.")}</p>
+<ul class="faces faces-nav">{names}</ul>
+{"".join(rows)}""") + f"""<section class="folk"><div class="wrap section">
+<h2 class="folk-title">{t("And everyone else you pass in the street", "Und alle anderen, an denen du auf der Straße vorbeigehst")}</h2>
+<p class="lede">{t("Click a face to see the whole person.", "Klick auf ein Gesicht, um die ganze Person zu sehen.")}</p>
+{town}</div></section>"""
+
+
+def shown(ctx, rows):
+    """Only what already has a picture."""
+    out = []
+    for ids, name, line in rows:
+        i = next((x for x in ([ids] if isinstance(ids, str) else ids) if ctx.has(x)), None)
+        if i:
+            out.append((i, name, line))
+    return out
 
 
 def creatures(ctx):
     t = ctx.t
-    return section(f"""
-{catalog(ctx, [
-    (ctx.pick("ACT-CR-01", "CR-01", "KA-05"), ("Grey wolf", "Grauer Wolf"), ("Packs of two or three that flank you, and give up the chase if you run far enough. Level 2–3.",
-                                           "Rudel zu zweit oder dritt, die dich flankieren und aufgeben, wenn du weit genug läufst. Stufe 2–3.")),
-    (ctx.pick("ACT-CR-01D", "CR-01"), ("Dark wolf", "Dunkler Wolf"), ("The deep-wood variant: packs of three, a harder bite and a howl that strengthens the pack. Level 4.",
-                                             "Die Variante aus dem tiefen Wald: Rudel zu dritt, ein härterer Biss und ein Heulen, das das Rudel stärkt. Stufe 4.")),
-    (ctx.pick("ACT-CR-02", "CR-02", "KA-07"), ("The Alpha", "Der Alpha"), ("Charcoal fur, a heavy mane, old scars. The first boss of the vertical slice. Level 5, elite.",
-                                         "Kohlschwarzes Fell, eine schwere Mähne, alte Narben. Der erste Boss der Vertical Slice. Stufe 5, Elite.")),
-    ("CR-03", ("Wild boar", "Wildschwein"), ("Alone, and charges in a straight line you can see coming. Level 3.",
-                                           "Allein unterwegs, und greift in einer geraden Linie an, die du kommen siehst. Stufe 3.")),
-    ("CR-04", ("Red deer", "Rothirsch"), ("A stag and a hind. Harmless, and part of what makes the forest feel alive.",
-                                         "Ein Hirsch und eine Hirschkuh. Harmlos, und Teil dessen, was den Wald lebendig wirken lässt.")),
-    ("CR-08", ("Brown bear", "Braunbär"), ("Not in the vertical slice for certain. If it comes, it lives deep in the spruce.",
-                                          "In der Vertical Slice noch nicht sicher. Wenn er kommt, lebt er tief im Fichtenwald.")),
-])}
-<p class="lede" style="margin-top:56px">{t("Past the wolves, bandits wait on the road east, and the restless dead of an old knight's barrow guard the hill.",
-                                         "Hinter den Wölfen lauern Banditen auf der Straße nach Osten, und die ruhelosen Toten im Hügelgrab eines alten Ritters bewachen den Hügel.")}</p>""")
+
+    def group(key, title, intro, rows):
+        rows = shown(ctx, rows)
+        return (f'<div class="sheet-block" id="{key}"><h2>{T(ctx, title)}</h2><p class="lede">{T(ctx, intro)}</p>{catalog(ctx, rows, "catalog-beasts")}</div>'
+                if rows else "")
+    day = (group("dangers", ("What you fight in the wood", "Womit du im Wald kämpfst"),
+                 ("You can read every one of them: watch the ground, the ears and the teeth.", "Man kann sie alle lesen: Achte auf den Boden, die Ohren und die Zähne."), nature_data.DANGER)
+           + group("spirits", ("Small wonders", "Kleine Wunder"),
+                   ("Older than the town, and mostly friendly. Keep some bread in your bag.", "Älter als die Stadt und meistens freundlich. Hab immer etwas Brot in der Tasche."), nature_data.SPIRITS)
+           + group("wild", ("Wild animals", "Wilde Tiere"),
+                   ("Harmless, busy, and the reason the forest never sounds empty.", "Harmlos, beschäftigt und der Grund, warum der Wald nie leer klingt."), nature_data.WILD)
+           + group("farm", ("Farm and town", "Hof und Stadt"),
+                   ("They live here too.", "Sie wohnen auch hier."), nature_data.FARM))
+    night = group("barrow", ("Beneath the hill", "Unter dem Hügel"),
+                  ("An old knight's barrow, and the dead who still keep watch in it.", "Das Hügelgrab eines alten Ritters und die Toten, die darin noch immer Wache halten."), nature_data.BARROW)
+    return section(day, "beasts") + (f'<section class="night-band is-night"><div class="wrap section">{night}</div></section>' if night else "")
 
 
 PAGES = {
@@ -118,7 +146,7 @@ PAGES = {
         banner=["PEOPLE-BANNER", "KA-02"], body=people),
     "characters/creatures.html": dict(
         title=("Creatures", "Kreaturen"), kicker=("Characters", "Figuren"),
-        lede=("Realistic animals first. The Wolfwood is dangerous because it is real.",
-              "Zuerst realistische Tiere. Der Wolfwood ist gefährlich, weil er echt ist."),
+        lede=("What sings, grazes, glows and bites between Hayn and the hill.",
+              "Was zwischen Hayn und dem Hügel singt, grast, leuchtet und beißt."),
         banner=["CREATURES-BANNER", "KA-05"], body=creatures),
 }

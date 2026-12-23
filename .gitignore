@@ -14,3 +14,17 @@ Textures/
 
 # Meshy meshes from the split prop sheets (they belong to the Unreal project, not the site)
 Meshes/
+
+# Built but not shown on the site: held back or not decided yet
+assets/img/*/NEW-G20-1.webp
+assets/img/*/NEW-G20-2.webp
+assets/img/*/NEW-G22-1.webp
+assets/img/*/NEW-G22-2.webp
+assets/img/*/NEW-G23-2.webp
+assets/img/*/NEW-G24-2.webp
+assets/img/*/NEW-G39-1.webp
+assets/img/*/NP-10.webp
+assets/img/*/FACE-MAYOR.webp
+assets/img/*/FACE-CHAPLAIN.webp
+assets/img/*/FACE-SEXTON.webp
+assets/img/*/FACE-AMBER-ASSAYER.webp

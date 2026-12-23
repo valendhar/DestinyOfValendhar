@@ -1,32 +1,32 @@
 """Art: key art, views and maps, interiors, and a media page that is still to come."""
-from components import section
+from components import compare, section
 
 
 def key_art(ctx):
     t = ctx.t
     swatches = [
-        ("#F1E9D8", t("Lime plaster", "Kalkputz")), ("#1F1A15", t("Black beams", "Schwarze Balken")),
-        ("#7A2E22", t("Oxblood beams", "Ochsenblutbalken")), ("#7A3A26", t("Clay tile", "Tonziegel")),
-        ("#E2A63E", t("Autumn sun", "Herbstsonne")), ("#8FD3EA", t("Portal rune", "Portalrune")),
+        ("#62B5EE", t("Clear sky", "Klarer Himmel")), ("#FFF6E4", t("Lime plaster", "Kalkputz")),
+        ("#D8584A", t("Clay tile", "Tonziegel")), ("#A9D84E", t("Sunlit leaves", "Laub in der Sonne")),
+        ("#6B6FB8", t("Shade", "Schatten")), ("#FFC45C", t("Lantern light", "Laternenlicht")),
     ]
     sw = "".join(f'<li><span class="swatch" style="background:{c}"></span><span class="sw-name">{n}</span>'
                  f'<span class="sw-hex">{c}</span></li>' for c, n in swatches)
     return section(f"""
 <div class="intro" style="margin-bottom:64px">
   <div class="prose">
-    <p class="big">{t("Semi-realistic painted concept art, in the quality of a modern fantasy RPG: real proportions and materials, "
-                      "a painterly finish, never cartoony and never a photograph.",
-                      "Halbrealistische, gemalte Konzeptkunst in der Qualität eines modernen Fantasy-Rollenspiels: echte Proportionen "
-                      "und Materialien, ein malerischer Abschluss, nie comichaft und nie ein Foto.")}</p>
-    <p>{t("The default light is late afternoon in early autumn: a warm low sun, long shadows, cool blue shade, chimney smoke and "
-          "the first golden leaves in the beeches. Dawn mist and lantern-lit nights are the alternates.",
-          "Das Standardlicht ist später Nachmittag im Frühherbst: eine warme, tiefe Sonne, lange Schatten, kühle blaue Schatten, "
-          "Kaminrauch und die ersten goldenen Blätter in den Buchen. Morgennebel und laternenbeleuchtete Nächte sind die Alternativen.")}</p>
+    <p class="big">{t("Modern anime, painted by hand: clean lines and lively faces for the people, soft light and open skies for the world "
+                      "they walk through.",
+                      "Moderner Anime, von Hand gemalt: klare Linien und lebendige Gesichter für die Figuren, weiches Licht und weite "
+                      "Himmel für die Welt, durch die sie gehen.")}</p>
+    <p>{t("The default light is a clear day after rain: a warm sun, blue-violet shade that never turns black, and tall cream-white clouds. "
+          "Below the hill the page turns to night, and every lamp counts.",
+          "Das Standardlicht ist ein klarer Tag nach dem Regen: eine warme Sonne, blauviolette Schatten, die nie schwarz werden, und hohe, "
+          "cremeweiße Wolken. Unter dem Hügel wird es Nacht, und jede Lampe zählt.")}</p>
   </div>
   <div><ul class="swatches swatches-3">{sw}</ul></div>
 </div>
 {ctx.gallery([
-    ("KA-01", t("The main street at golden hour", "Die Hauptgasse zur goldenen Stunde")),
+    ("KA-01", t("The main street at noon", "Die Hauptgasse am Mittag")),
     ("KA-02", t("Market day around the fountain", "Markttag am Brunnen")),
     ("KA-03", t("Arrival at the Rune Portal", "Ankunft am Runenportal")),
     ("KA-04", t("The forge", "Die Schmiede")),
@@ -34,8 +34,14 @@ def key_art(ctx):
     ("KA-06", t("Inside the Wolfwood", "Im Wolfwood")),
     ("KA-07", t("The wolf den", "Der Wolfsbau")),
     ("KA-08", t("Hayn at night", "Hayn bei Nacht")),
+    ("VL-02", t("The alarm bell at dusk", "Die Alarmglocke in der Dämmerung")),
     ("KA-09", t("Misty dawn at the mill pond", "Nebliger Morgen am Mühlteich")),
-], "gallery-2")}""")
+], "gallery-2")}
+<h2 id="looks" style="margin-top:96px">{t("How the look changed", "Wie sich der Stil verändert hat")}</h2>
+<p class="lede">{t("Valendhar began as a painted, half-realistic world. Pull the slider to see the same places in their first look and in the new one.",
+                   "Valendhar begann als gemalte, halbrealistische Welt. Zieh am Regler und sieh dieselben Orte im ersten und im neuen Stil.")}</p>
+<div class="compares">{compare(ctx, "OLD-ACT-BE-01", "ACT-BE-01", ("Hayn from the air", "Hayn aus der Luft"))}
+{compare(ctx, "OLD-ACT-KA-01", "ACT-KA-01", ("The main street", "Die Hauptgasse"))}</div>""")
 
 
 def views(ctx):

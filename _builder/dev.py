@@ -56,7 +56,7 @@ RELOAD_SNIPPET = b"""
 def snapshot():
     files = {}
     for p in HERE.rglob("*"):
-        if p.is_file() and p.suffix in WATCH_SUFFIXES and "__pycache__" not in p.parts and p.name != "dev.py":
+        if p.is_file() and p.suffix in WATCH_SUFFIXES and "__pycache__" not in p.parts and p.name not in ("dev.py", "watermarked.json"):
             try:
                 files[p] = p.stat().st_mtime_ns
             except OSError:

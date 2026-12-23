@@ -37,12 +37,13 @@ def overview(ctx):
 
     pillars = section(f"""
 <h2>{t("What the game stands on", "Worauf das Spiel steht")}</h2>
-{feature(ctx, ("GAME-WORLD", "KA-01"), ("Pillar 1", "Säule 1"), ("A grounded world", "Eine bodenständige Welt"), [
-    ("Valendhar looks semi-realistic: real proportions, honest materials, painterly light. The towns read like a late-medieval "
-     "Germany that never was. Magic is rare in town and grows stronger out in the forest and at the old monuments.",
-     "Valendhar sieht halbrealistisch aus: echte Proportionen, ehrliche Materialien, malerisches Licht. Die Städte wirken wie ein "
-     "spätmittelalterliches Deutschland, das es nie gab. Magie ist in der Stadt selten und wird draußen im Wald und an den alten Monumenten stärker.")])}
-{feature(ctx, ("JOB-RAN-3", "VW-04"), ("Pillar 2", "Säule 2"), ("Jobs, not classes on a menu", "Jobs statt Klassen aus einem Menü"), [
+{feature(ctx, ("GAME-WORLD", "KA-01"), None, ("A grounded world", "Eine bodenständige Welt"), [
+    ("Valendhar is a bright anime world with its feet on the ground. The houses have real joints, the smith has real tongs, and "
+     "the towns read like a late-medieval Germany that never was. Magic is rare in town and grows stronger out in the forest and at the old monuments.",
+     "Valendhar ist eine helle Anime-Welt, die mit beiden Füßen auf dem Boden steht. Die Häuser haben echte Holzverbindungen, der Schmied hat "
+     "echte Zangen, und die Städte wirken wie ein spätmittelalterliches Deutschland, das es nie gab. Magie ist in der Stadt selten und wird "
+     "draußen im Wald und an den alten Monumenten stärker.")])}
+{feature(ctx, ("JOB-RAN-3", "VW-04"), None, ("Jobs, not classes on a menu", "Jobs statt Klassen aus einem Menü"), [
     ("You learn a job in the world, by walking into a guild and talking to its trainer. Each guild is a real building with "
      "its own banner, people and training ground. Your character isn't tied to one job: unlock the others at their guilds, switch "
      "between them as you like, and level each job on its own, so a seasoned Paladin still starts out as a new Ranger.",
@@ -50,17 +51,17 @@ def overview(ctx):
      "Gebäude mit eigenem Banner, eigenen Leuten und eigenem Übungsplatz. Deine Figur ist nicht an einen Job gebunden: Schalte die "
      "anderen in ihren Gilden frei, wechsle nach Belieben zwischen ihnen und level jeden Job für sich, sodass ein erfahrener Paladin "
      "als Ranger trotzdem neu anfängt.")], flip=True)}
-{feature(ctx, ("GAME-READ", "KA-05"), ("Pillar 3", "Säule 3"), ("Combat you can read", "Kampf, den man lesen kann"), [
+{feature(ctx, ("GAME-READ", "KA-05"), None, ("Combat you can read", "Kampf, den man lesen kann"), [
     ("A target frame, cast bars, damage numbers and ground markings for every special attack. You should always know what is "
      "about to hit you, and have a moment to move.",
      "Ein Zielfenster, Zauberleisten, Schadenszahlen und Bodenmarkierungen für jeden Spezialangriff. Du sollst immer wissen, was "
      "gleich auf dich zukommt, und einen Moment haben, um auszuweichen.")])}
-{feature(ctx, ("GAME-DANGER", "KA-06"), ("Pillar 4", "Säule 4"), ("A gradient of danger", "Gefahr in Stufen"), [
+{feature(ctx, ("GAME-DANGER", "KA-06"), None, ("A gradient of danger", "Gefahr in Stufen"), [
     ("Outward from the town, the land gets older, darker and more dangerous: meadow, woodcutters' clearings, beech forest, "
      "deep spruce, the wolf den. You always know roughly how far you have come.",
      "Von der Stadt aus wird das Land älter, dunkler und gefährlicher: Wiese, Holzfällerlichtungen, Buchenwald, tiefer Fichtenwald, "
      "der Wolfsbau. Du weißt immer ungefähr, wie weit du gekommen bist.")], flip=True)}
-{feature(ctx, ("CO-01", "VW-08"), ("Pillar 5", "Säule 5"), ("Better together", "Gemeinsam besser"), [
+{feature(ctx, ("CO-01", "VW-08"), None, ("Better together", "Gemeinsam besser"), [
     ("Every fight can be won alone, and every fight gets easier with other players. A tank who holds attention and a healer who keeps "
      "people standing change how the Alpha plays.",
      "Jeder Kampf lässt sich allein gewinnen, und jeder Kampf wird mit anderen Spielern leichter. Ein Tank, der die Aufmerksamkeit "
@@ -220,6 +221,32 @@ def jobs(ctx):
 {line_ups}{portraits}{"".join(out)}""")
 
 
+LIFE = [
+    ("LIFE-BOARD", ("The last good task on the board", "Die letzte gute Aufgabe am Aushang")), ("LIFE-ROOFS", ("Ru-Tamo has never needed a ladder", "Ru-Tamo hat noch nie eine Leiter gebraucht")),
+    ("LIFE-MARKET", ("Wilma checks the scales. Minka is on them", "Wilma prüft die Waage. Minka liegt darauf")), ("LIFE-THIEF", ("Third fish this week", "Der dritte Fisch in dieser Woche")),
+    ("LIFE-SCHOOL", ("Natural history, unplanned", "Naturkunde, ungeplant")), ("LIFE-DYER", ("Dorothea feels the red", "Dorothea fühlt das Rot")),
+    ("LIFE-BARBER", ("Reinhold has reached the second charge", "Reinhold ist beim zweiten Sturmangriff")), ("LIFE-CELLAR", ("Eberhard has seen him", "Eberhard hat ihn gesehen")),
+    ("LIFE-GLASS", ("Kilian blows, Nele takes notes", "Kilian bläst, Nele macht Notizen")), ("LIFE-SHOES", ("Lutz needs new ones again", "Lutz braucht schon wieder neue")),
+    ("LIFE-CANDLES", ("An afternoon at the candle shop", "Ein Nachmittag im Kerzenladen")), ("LIFE-VAULT", ("Your belongings are safe. Please sign", "Deine Sachen sind sicher. Bitte unterschreiben")),
+    ("LIFE-WALL", ("The wall is never finished", "Die Mauer wird nie fertig")), ("LIFE-GATE", ("First watch, first rain", "Erste Wache, erster Regen")),
+    ("LIFE-DUEL", ("Theodor would like a rematch", "Theodor möchte eine Revanche")), ("LIFE-LESSON", ("Elwyn's tea stays warm", "Elwyns Tee bleibt warm")),
+    ("LIFE-STABLE", ("Rike waits", "Rike wartet")), ("LIFE-GEESE", ("The geese do not listen", "Die Gänse hören nicht")),
+    ("LIFE-ORCHARD", ("Apple harvest at the East Gate", "Apfelernte am Osttor")), ("LIFE-STORY", ("Grandmother Adelheid does all the voices", "Großmutter Adelheid macht alle Stimmen")),
+    ("LIFE-SUNSET", ("Four friends, five pretzels", "Vier Freunde, fünf Brezeln")), ("LIFE-LANTERNS", ("The night of the lanterns", "Die Nacht der Laternen")),
+    ("LIFE-SNOW", ("Nele brought a catapult", "Nele hat ein Katapult dabei")),
+]
+
+
+def life(ctx):
+    pics = [(i, ctx.t(*c)) for i, c in LIFE if ctx.has(i)]
+    if len(pics) < 2:
+        return ""
+    return f"""<h2 style="margin-top:96px">{ctx.t("A day in Hayn", "Ein Tag in Hayn")}</h2>
+<p class="lede" style="margin-bottom:30px">{ctx.t("Nobody here is waiting for you. They have work to do, and it is worth stopping to watch.",
+                  "Niemand hier wartet auf dich. Alle haben zu tun, und es lohnt sich, stehen zu bleiben und zuzusehen.")}</p>
+{ctx.gallery(pics, "gallery-2 gallery-169")}"""
+
+
 def town_life(ctx):
     t = ctx.t
     return section(f"""
@@ -244,7 +271,8 @@ def town_life(ctx):
     [("Moonberry", "Mondbeere"), ("The old glade", "Die alte Lichtung"), ("Bounties at the linden", "Kopfgelder an der Linde")],
     [("Wolf pelt", "Wolfsfell"), ("Grey and dark wolves", "Graue und dunkle Wölfe"), ("Wolfhide Bracers, coin", "Wolfsleder-Armschienen, Münzen")],
     [("Alpha fang", "Alphazahn"), ("The Alpha", "Der Alpha"), ("A trophy, and an upgrade", "Eine Trophäe und eine Verbesserung")],
-])}""")
+])}
+{life(ctx)}""")
 
 
 PAGES = {

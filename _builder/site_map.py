@@ -24,6 +24,7 @@ NAV = [
         (("The Story", "Die Geschichte"), "world/story.html", []),
         (("Hayn", "Hayn"), "world/hayn.html", []),
         (("The Wolfwood", "Der Wolfwood"), "world/wolfwood.html", []),
+        (("Trees & Plants", "Bäume & Pflanzen"), "world/plants.html", []),
         (("Road to Frankfurt", "Straße nach Frankfurt"), "world/road.html", []),
     ]),
     (("Characters", "Figuren"), "characters/index.html", [
@@ -54,6 +55,35 @@ NAV = [
     ]),
     (("Media", "Medien"), "media/index.html", []),
 ]
+
+
+# The header: six entries. Each opens a panel with a small picture per page; Art, Concept Art and Media share one.
+# (label, landing page, [(heading or None, section label in NAV)])
+MENU = [
+    (("The Game", "Das Spiel"), "game/index.html", [(None, "The Game")]),
+    (("The Journey", "Die Reise"), "journey/index.html", [(None, "The Journey")]),
+    (("World", "Welt"), "world/index.html", [(None, "World")]),
+    (("Characters", "Figuren"), "characters/index.html", [(None, "Characters")]),
+    (("Art", "Kunst"), "art/index.html", [(("Pictures", "Bilder"), "Art"), (("Concept Art", "Konzeptkunst"), "Concept Art")]),
+    (("DevLog", "DevLog"), "devlog/index.html", [(None, "DevLog")]),
+]
+
+# One picture per page, for the menu panels and the large link to the next page: first one that exists.
+PAGE_PIC = {
+    "index.html": ["KEYART"],
+    "game/index.html": ["GAME-WORLD", "KA-01"], "game/combat.html": ["CO-02", "KA-07"], "game/jobs.html": ["HOME-GUILDS", "VW-04"],
+    "game/town-life.html": ["TOWNLIFE-BANNER", "KA-02"],
+    "journey/index.html": ["JOURNEY-BANNER", "KA-03"], "journey/quests.html": ["SD-01", "VW-02"], "journey/the-alpha.html": ["ACT-CR-02", "KA-07"],
+    "world/index.html": ["STORY-HORN", "WORLD-BANNER"], "world/story.html": ["STORY-03"], "world/hayn.html": ["DAY-NIGHT", "KA-08"],
+    "world/wolfwood.html": ["SD-03", "KA-06"], "world/plants.html": ["WOOD-CLEARING", "KA-06"], "world/road.html": ["RD-03", "VW-08"],
+    "characters/index.html": ["PEOPLE-BANNER", "KA-02"], "characters/creatures.html": ["CREATURES-BANNER", "KA-05"],
+    "art/index.html": ["KA-08"], "art/views.html": ["VW-02"], "art/interiors.html": ["IT-01"], "media/index.html": ["KA-03"],
+    "concept/index.html": ["BE-01"], "concept/heroes.html": ["CO-03", "HOME-GUILDS"], "concept/people.html": ["ACT-CH-HALDOR", "KA-04"],
+    "concept/creatures.html": ["ACT-CR-01D", "KA-05"], "concept/buildings.html": ["DAY-EVENING", "KA-01"], "concept/props.html": ["IT-13"],
+    "concept/wolfwood.html": ["DK-04"], "concept/gear.html": ["QS-08", "IT-02"],
+    "devlog/index.html": ["DL-69C90E95"], "devlog/greyboxing.html": ["DL-35B0E525"], "devlog/dungeon.html": ["DL-8E675D17"],
+    "devlog/gameplay.html": ["DL-6844CB63"], "devlog/ui.html": ["DL-4F529178"],
+}
 
 
 def all_paths(nodes=NAV):

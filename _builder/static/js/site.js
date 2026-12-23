@@ -1,6 +1,6 @@
 /* Navigation (disclosure pattern), mobile menu, lightbox */
 (function () {
-  const desktop = window.matchMedia("(min-width: 1081px)");
+  const desktop = window.matchMedia("(min-width: 941px)");
   const nav = document.getElementById("main-nav");
   const menuBtn = document.querySelector(".menu-toggle");
 
@@ -38,6 +38,26 @@
     document.querySelectorAll(".nav-item.has-sub.is-active > .nav-row > .sub-toggle").forEach(b => setOpen(b, true));
   }
 
+  // With a mouse the panel opens by itself after a short rest on the entry, and closes when the mouse leaves; the arrow button
+  // stays for keyboard and touch.
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let timer = 0;
+    document.querySelectorAll(".nav-item.has-sub").forEach(li => {
+      const btn = li.querySelector(".sub-toggle");
+      li.addEventListener("pointerenter", () => {
+        if (!desktop.matches) return;
+        clearTimeout(timer);
+        const any = document.querySelector('.sub-toggle[aria-expanded="true"]');
+        timer = setTimeout(() => { closeSiblings(btn); setOpen(btn, true); }, any ? 60 : 160);
+      });
+      li.addEventListener("pointerleave", () => {
+        if (!desktop.matches) return;
+        clearTimeout(timer);
+        timer = setTimeout(closeAll, 260);
+      });
+    });
+  }
+
   document.addEventListener("click", e => {
     if (desktop.matches && !e.target.closest(".main-nav")) closeAll();
   });
@@ -62,15 +82,98 @@
   menuBtn && menuBtn.addEventListener("click", () => toggleMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
   desktop.addEventListener("change", () => { closeAll(); if (menuBtn) toggleMenu(false); });
 
-  // ---------------- home: the climb lights up from Floor 0 to the summit, once
-  const ascent = document.querySelector(".trail");
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (ascent && "IntersectionObserver" in window && !calm) {
-    ascent.classList.add("will-rise");
-    const io = new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) { ascent.classList.add("is-lit"); io.disconnect(); }
-    }, { threshold: 0.25 });
-    io.observe(ascent);
+
+  // ---------------- home: the road lights up as far as you have walked it
+  const way = document.querySelector(".trail-way");
+  if (way && !calm) {
+    const stops = [...way.querySelectorAll(".waypoint")];
+    let due = false;
+    const light = () => {
+      due = false;
+      const r = way.getBoundingClientRect(), y = innerHeight * 0.62 - r.top;
+      way.style.setProperty("--lit", Math.min(1, Math.max(0, y / r.height)).toFixed(3));
+      stops.forEach(li => li.classList.toggle("lit", li.offsetTop + 10 < y));
+    };
+    const ask = () => { if (!due) { due = true; requestAnimationFrame(light); } };
+    addEventListener("scroll", ask, { passive: true });
+    addEventListener("resize", ask);
+    light();
+  } else if (way) way.querySelectorAll(".waypoint").forEach(li => li.classList.add("lit"));
+
+  // ---------------- fireflies at the edge of the wood: a few warm lights per picture, drawn only while it is on screen
+  if (!calm && "IntersectionObserver" in window) {
+    const night = document.body.classList.contains("is-night");
+    document.querySelectorAll(".hero-stage .wood, .page-banner .wood, .scene-pic .wood").forEach(wood => {
+      const c = document.createElement("canvas"), g = c.getContext("2d");
+      wood.appendChild(c);
+      const glow = document.createElement("canvas"); glow.width = glow.height = 48;
+      const gg = glow.getContext("2d"), grad = gg.createRadialGradient(24, 24, 0, 24, 24, 24);
+      const rgb = night ? "150,225,235" : "255,214,120";
+      grad.addColorStop(0, "rgba(255,255,240,1)"); grad.addColorStop(.12, `rgba(${rgb},.95)`);
+      grad.addColorStop(.4, `rgba(${rgb},.28)`); grad.addColorStop(1, `rgba(${rgb},0)`);
+      gg.fillStyle = grad; gg.fillRect(0, 0, 48, 48);
+      let w = 0, h = 0, run = 0, seen = false, flies = [];
+      const size = () => {
+        const d = Math.min(2, devicePixelRatio || 1);
+        w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; g.setTransform(d, 0, 0, d, 0, 0);
+        const n = Math.round(Math.min(26, 8 + w / 70));
+        flies = Array.from({ length: n }, () => ({ x: Math.random() * w, y: h * (.35 + Math.random() * .6), r: 5 + Math.random() * 8,
+          a: Math.random() * 6.3, b: Math.random() * 6.3, s: .12 + Math.random() * .3, k: .5 + Math.random() * .9 }));
+      };
+      const frame = t => {
+        g.clearRect(0, 0, w, h);
+        for (const f of flies) {
+          const T = t / 1000 * f.s;
+          const x = f.x + Math.sin(T + f.a) * 46 + Math.sin(T * 2.3 + f.b) * 14, y = f.y + Math.cos(T * 1.3 + f.b) * 22;
+          const on = Math.max(0, Math.sin(t / 1000 * f.k + f.a));
+          if (on < .02) continue;
+          g.globalAlpha = on * on * .95;
+          g.drawImage(glow, x - f.r, y - f.r, f.r * 2, f.r * 2);
+        }
+        run = seen && !document.hidden ? requestAnimationFrame(frame) : 0;
+      };
+      const go = () => { if (seen && !run && !document.hidden) run = requestAnimationFrame(frame); };
+      size(); addEventListener("resize", size);
+      document.addEventListener("visibilitychange", go);
+      new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; go(); }).observe(wood);
+    });
+  }
+
+  // ---------------- back to the top, once there is something to go back over
+  const up = document.querySelector(".to-top");
+  if (up) {
+    const show = () => up.classList.toggle("show", scrollY > innerHeight * 2);
+    addEventListener("scroll", show, { passive: true }); show();
+    up.addEventListener("click", e => { e.preventDefault(); scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); });
+  }
+
+  // ---------------- sound: silent until the visitor turns it on; the choice is remembered in this browser. The player loads only then.
+  const snd = document.querySelector(".sound-toggle");
+  if (snd) {
+    const keep = v => { try { localStorage.setItem("forest-sound", v); } catch (e) { /* not kept */ } };
+    const wanted = () => { try { return localStorage.getItem("forest-sound") === "on"; } catch (e) { return false; } };
+    const label = on => {
+      snd.setAttribute("aria-pressed", on ? "true" : "false");
+      snd.title = on ? snd.dataset.off : snd.dataset.on;
+      snd.setAttribute("aria-label", snd.title);
+    };
+    const start = () => (window.forestSound ? Promise.resolve() : new Promise((ok, no) => {
+      const el = document.createElement("script"); el.src = snd.dataset.src; el.onload = ok; el.onerror = no; document.head.appendChild(el);
+    })).then(() => window.forestSound.play(document.body.classList.contains("is-night")));
+    snd.addEventListener("click", () => {
+      const on = snd.getAttribute("aria-pressed") !== "true";
+      label(on); keep(on ? "on" : "off");
+      if (on) start(); else if (window.forestSound) window.forestSound.stop();
+    });
+    if (wanted()) {               // browsers allow sound on a new page only after a click or key: start with the first one
+      label(true);
+      const first = e => {
+        removeEventListener("pointerdown", first); removeEventListener("keydown", first);
+        if (!(e.target.closest && e.target.closest(".sound-toggle")) && snd.getAttribute("aria-pressed") === "true") start();
+      };
+      addEventListener("pointerdown", first); addEventListener("keydown", first);
+    }
   }
 
   // ---------------- story reader: progress bar, text size, paper/night (remembered in this browser)
@@ -186,6 +289,20 @@
     if (fromHash) openCard(fromHash);
   }
 
+  // ---------------- two pictures on top of each other: the slider moves the seam
+  document.querySelectorAll(".compare input").forEach(r => {
+    const set = () => r.closest(".compare").style.setProperty("--at", r.value + "%");
+    r.addEventListener("input", set); set();
+  });
+  // ---------------- one place at four times of day
+  document.querySelectorAll(".daytime").forEach(d => {
+    const pics = d.querySelectorAll(".daytime-frame img"), tabs = d.querySelectorAll("button");
+    tabs.forEach((b, i) => b.addEventListener("click", () => {
+      pics.forEach((p, k) => p.classList.toggle("on", k === i));
+      tabs.forEach((x, k) => x.setAttribute("aria-pressed", k === i ? "true" : "false"));
+    }));
+  });
+
   // ---------------- lightbox
   const lb = document.querySelector(".lightbox");
   if (!lb) return;
@@ -232,6 +349,14 @@
   lb.querySelector(".lb-prev").addEventListener("click", () => show(idx - 1));
   lb.querySelector(".lb-next").addEventListener("click", () => show(idx + 1));
   lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  let downX = null;                                      // swipe left and right on a touch screen
+  lb.addEventListener("touchstart", e => { downX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  lb.addEventListener("touchend", e => {
+    if (downX === null || links.length < 2) return;
+    const dx = e.changedTouches[0].clientX - downX;
+    if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+    downX = null;
+  });
   document.addEventListener("keydown", e => {
     if (lb.hidden) return;
     if (e.key === "Escape") close();
