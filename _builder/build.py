@@ -662,14 +662,34 @@ def first_uploaded(ids):
     return ids
 
 
+SITE_URL = "https://valendhar.github.io/DestinyOfValendhar/"
+
+
+def share_picture(img_id):
+    """The picture chats and social sites show for a shared link. They need a full web address, and not all of them read WebP."""
+    src, dst = IMG_OUT / "full" / f"{img_id}.webp", IMG_OUT / "share" / f"{img_id}.jpg"
+    if not src.exists():
+        return ""
+    if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        with Image.open(src) as im:
+            im = im.convert("RGB")
+            im.thumbnail((1200, 1200), Image.LANCZOS)
+            im.save(dst, "JPEG", quality=85, optimize=True, progressive=True)
+    with Image.open(dst) as im:
+        w, h = im.size
+    return (f'<meta property="og:image" content="{SITE_URL}assets/img/share/{img_id}.jpg">\n<meta property="og:image:type" content="image/jpeg">\n'
+            f'<meta property="og:image:width" content="{w}">\n<meta property="og:image:height" content="{h}">')
+
+
 def page_shell(ctx, page, trail):
     L = ctx.lang
     title = tr(page["title"], L)
     full_title = SITE_TITLE if ctx.path == "index.html" else f"{title} · {SITE_TITLE}"
     desc = tr(page.get("description", UI["tagline"]), L)
-    og = first_uploaded(page.get("og", "KA-01")) or ""
-    og_tag = (f'<meta property="og:image" content="{ctx.img_src(og.upper(), "full")}">'
-              if og.upper() in IMAGES else "")
+    og = first_uploaded(page.get("og") or PAGE_PIC.get(ctx.path)) or first_uploaded(["KA-01"]) or ""
+    og_tag = share_picture(ctx.swap(og.upper())) if og.upper() in IMAGES else ""
+    page_url = SITE_URL + ("de/" if L == "de" else "") + ctx.path
     body = page["body"](ctx)
     night = bool(page.get("night"))   # the barrow, the den and the dead: the same page after dark
     header_block = ""
@@ -710,6 +730,8 @@ def page_shell(ctx, page, trail):
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="{SITE_TITLE}">
+<meta property="og:url" content="{page_url}">
 <meta property="og:locale" content="{'de_DE' if L == 'de' else 'en_US'}">
 <link rel="alternate" hreflang="en" href="{ctx.lang_url('en')}">
 <link rel="alternate" hreflang="de" href="{ctx.lang_url('de')}">
