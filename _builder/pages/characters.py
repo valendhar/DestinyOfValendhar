@@ -1,6 +1,7 @@
 """Characters: the people of Elmara, and the creatures of the Wolfwood."""
-from components import T, catalog, party, quote, section, tags
+from components import T, catalog, feature, party, quote, section, tags
 import nature_data
+from held_for_release import held
 from people_data import DE_NAME, GROUPS
 
 PEOPLE = [
@@ -20,6 +21,20 @@ PEOPLE = [
       "bist mit ihm und seiner Schwester Liora aufgewachsen, bis euer Dorf brannte. Als du nach Hause kommst, sind die beiden gerade für "
       "zwölf Tage fort."),
      ("I got handsome. It was a long four years, I had time.", "Ich bin hübsch geworden. Vier Jahre sind lang, ich hatte Zeit.")),
+    ("CH-LIORA", ("Liora", "Liora"), ("Joren's sister, and Elwyn's pupil", "Jorens Schwester und Elwyns Schülerin"),
+     ("Out with the lamp cart", "Mit dem Lampenkarren unterwegs"),
+     ("Sixteen, half-Shumadii, with ink and lamp soot on her fingers. Liora repairs the lamps on the town wall. She draws each one with all "
+      "its faults and gives it a name. The drawings are not good. The names are.",
+      "Sechzehn, halb Shumadii, mit Tinte und Lampenruß an den Fingern. Liora repariert die Lampen auf der Stadtmauer. Sie zeichnet jede "
+      "mit all ihren Fehlern und gibt ihr einen Namen. Die Zeichnungen sind nicht gut. Die Namen schon."),
+     ("That was already broken.", "Das war vorher schon kaputt.")),
+    ("CH-OSRIC", ("Osric", "Osric"), ("Your grandfather", "Dein Großvater"),
+     ("At home in Elmara", "Zu Hause in Elmara"),
+     ("Seventy and upright, with a walking stick he does not need yet. He peels an apple in a single strip and is cross all day if it "
+      "breaks. Ask him a question, and he gives you something to do.",
+      "Siebzig und aufrecht, mit einem Gehstock, den er noch nicht braucht. Er schält einen Apfel in einem einzigen Streifen und ärgert "
+      "sich den ganzen Tag, wenn der Streifen reißt. Stell ihm eine Frage, und er gibt dir etwas zu tun."),
+     ("Fetch the water. Then we'll talk.", "Hol das Wasser. Dann reden wir.")),
     ("CH-BRON", ("Bron", "Bron"), ("Drill master · Paladin guild", "Drillmeister · Paladin-Gilde"),
      ("Barracks & Training Yard", "Kaserne & Übungsplatz"),
      ("Gruff, loud, and right more often than anyone likes. Bron has trained every guard in Elmara.",
@@ -70,7 +85,7 @@ PEOPLE = [
 ]
 
 # each person's own colour, taken from their clothes
-COLOUR = {"CH-ROLAND": "#9C3038", "CH-JOST": "#8E3A2E", "CH-BRON": "#7D5A3A", "CH-HAGEN": "#2F6B46", "CH-MIRA": "#5B8A4A", "CH-ELWYN": "#8C2F45",
+COLOUR = {"CH-ROLAND": "#9C3038", "CH-JOST": "#8E3A2E", "CH-LIORA": "#4F6488", "CH-OSRIC": "#3F5B45", "CH-BRON": "#7D5A3A", "CH-HAGEN": "#2F6B46", "CH-MIRA": "#5B8A4A", "CH-ELWYN": "#8C2F45",
           "CH-HALDOR": "#6B4A33", "CH-ELFRIEDE": "#5F6B38", "CH-CLOTILDE": "#A2572F", "CH-LYVARA": "#5C6C86"}
 FACE = {"CH-HALDOR": "HERMANN"}
 
@@ -87,6 +102,8 @@ def people(ctx):
     rows = []
     for img, name, role, where, text, line in PEOPLE:
         full = ctx.pick(img + "-FULL-CUT", img + "-FULL", img)
+        if not ctx.has(full):
+            continue
         rows.append(f"""<article class="person" id="{img[3:].lower()}" style="--job:{COLOUR[img]}">
   <div class="person-stage">{ctx.figure(full, alt=T(ctx, name), swap=False, caption=T(ctx, name), show_caption=False)}</div>
   <div class="person-text"><h2>{T(ctx, name)}</h2><p class="person-role">{T(ctx, role)}</p>
@@ -101,6 +118,13 @@ def people(ctx):
         cells = "".join(f'<li>{whole(ctx, i, DE_NAME.get(n, n) if ctx.lang == "de" else n, T(ctx, r))}</li>'
                         for i, n, r in folk if ctx.has("FACE-" + i))
         town += f'<div class="sheet-block" id="{key}"><h2>{T(ctx, title)}</h2><p class="lede">{T(ctx, intro)}</p><ul class="faces">{cells}</ul></div>'
+    column = feature(ctx, "NP-11", ("From the border villages", "Aus den Grenzdörfern"), ("Two hundred people at the gate", "Zweihundert Menschen am Tor"), [
+        ("Hanna drove the last cart alone and speaks for everyone behind her. Old Wick has lost everything except his opinion. Goodman Farrow is "
+         "a miller without a mill.",
+         "Hanna hat den letzten Karren allein gelenkt und spricht für alle, die hinter ihr kommen. Der alte Wick hat alles verloren außer seiner "
+         "Meinung. Gevatter Farrow ist ein Müller ohne Mühle."),
+        ("Pell and Posy are twins, eight years old. They were on the cart that came without a driver.",
+         "Pell und Posy sind Zwillinge, acht Jahre alt. Sie saßen auf dem Karren, der ohne Kutscher ankam.")]) if ctx.has("NP-11") else ""
     return section(f"""
 <p class="lede">{t("Short, grounded and a little dry: the people who run Elmara and send you out of it.",
                    "Kurz, bodenständig und ein wenig trocken: die Leute, die Elmara am Laufen halten und dich hinausschicken.")}</p>
@@ -108,7 +132,7 @@ def people(ctx):
 {"".join(rows)}""") + f"""<section class="folk"><div class="wrap section">
 <h2 class="folk-title">{t("And everyone else you pass in the street", "Und alle anderen, an denen du auf der Straße vorbeigehst")}</h2>
 <p class="lede">{t("Click a face to see the whole person.", "Klick auf ein Gesicht, um die ganze Person zu sehen.")}</p>
-{town}</div></section>"""
+{town}{column and f'<div style="margin-top:88px">{column}</div>'}</div></section>"""
 
 
 def shown(ctx, rows):
@@ -144,7 +168,11 @@ def creatures(ctx):
 PAGES = {
     "characters/index.html": dict(
         title=("People of Elmara", "Die Leute von Elmara"), kicker=("Characters", "Figuren"),
-        lede=("A captain, an old friend, four guild masters, a smith, a storekeeper, an innkeeper, a healer from Illyron, and the town around them.",
+        lede=("A captain, two old friends, a grandfather who keeps something back, four guild masters, a smith, a storekeeper, an innkeeper, "
+              "a healer from Illyron, and the town around them.",
+              "Ein Hauptmann, zwei alte Freunde, ein Großvater, der etwas verschweigt, vier Gildenmeister, ein Schmied, eine Krämerin, eine "
+              "Wirtin, eine Heilerin aus Illyron und die Stadt um sie herum.") if not held("CH-LIORA-FULL") else
+             ("A captain, an old friend, four guild masters, a smith, a storekeeper, an innkeeper, a healer from Illyron, and the town around them.",
               "Ein Hauptmann, ein alter Freund, vier Gildenmeister, ein Schmied, eine Krämerin, eine Wirtin, eine Heilerin aus Illyron und die Stadt um sie herum."),
         banner=["PEOPLE-BANNER", "KA-02"], body=people),
     "characters/creatures.html": dict(

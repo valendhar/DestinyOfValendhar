@@ -32,7 +32,7 @@ STOPS = [
                "Begleite einen Händlerkarren aus dem Nordtor und wehre dann zwei Wellen von Angreifern ab.")),
     (("DG-02", "DG-01"), ("A wounded scout warns you about the hill. The dead in its halls, three mini bosses, a two-phase boss, and a way back out to the road.",
                "Ein verwundeter Kundschafter warnt dich vor dem Hügel. Die Toten in seinen Hallen, drei Zwischenbosse, ein Boss mit zwei Phasen und ein Weg zurück zur Straße.")),
-    ("ACT-WARTE-ARRIVAL", ("Follow the last stretch of road up to the Southbank Watchtower, where Illyron lies below and the vertical slice ends.",
+    (("STORY-S16", "ACT-WARTE-ARRIVAL"), ("Follow the last stretch of road up to the Southbank Watchtower, where Illyron lies below and the vertical slice ends.",
                  "Folge dem letzten Stück Straße hinauf zum Wachturm am Südufer, wo Illyron unter dir liegt und die Vertical Slice endet.")),
 ]
 

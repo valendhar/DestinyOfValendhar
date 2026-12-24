@@ -11,6 +11,7 @@ from components import section
 from concept_de import NAMES, SUFFIX
 import nature_data
 import new_sheets
+from held_for_release import held
 from off_site import OFF_SITE
 from people_data import DE_NAME, GROUPS
 
@@ -22,10 +23,11 @@ SHEETS += [{"id": "EN-06C-H", "name": "Barrow hound, head study", "number": 0, "
            {"id": "EN-06C-P", "name": "Barrow hound, attack poses", "number": 0, "folder": "creatures"}]
 # Names the story changed after gen_order.py wrote the list (8 Dec 2026: the barrow belongs to the Wolf Vigil, not a wolf-cult).
 # 24 Dec 2026: the new names of the story, and no real places in the names of trees.
-RENAMED = {"DK-08": "Wolf Vigil altar and relics", "BL-07": "The inn, the Wolf's Rest", "BL-31": "Southbank Watchtower (slice end)", "AR-01": "Coat of arms of Elmara",
+RENAMED = {"BL-24": "Chapel of the Sun", "DK-08": "Wolf Vigil altar and relics", "BL-07": "The inn, the Wolf's Rest", "BL-31": "Southbank Watchtower (slice end)", "AR-01": "Coat of arms of Elmara",
            "FO-01": "Beech", "FO-02": "Oak", "FO-03": "Spruce"}
 PEOPLE_RENAMED = {"Hagen": "Calder", "Hermann": "Harlan"}
 NAMES["The inn, the Wolf's Rest"] = "Das Gasthaus Zur Wolfsrast"
+NAMES["Chapel of the Sun"] = "Kapelle der Sonne"
 for e in SHEETS:
     base, comma, rest = RENAMED.get(e["id"], e["name"]).partition(", ")
     e["name"] = PEOPLE_RENAMED.get(base, base) + comma + rest
@@ -99,7 +101,7 @@ def sheet_grid(ctx, entries, tall=False, shape="", cut=False):
     """Made sheets first, then a box for each sheet still to come. cut: show an image's transparent copy <ID>-CUT where there is one
     (made by _Docs/Tools/cutout.py; the original stays as it is)."""
     made = [e for e in entries if ctx.has(e["id"])]
-    todo = [e for e in entries if not ctx.has(e["id"])]
+    todo = [e for e in entries if not ctx.has(e["id"]) and not held(e["id"])]   # a picture waiting for its release leaves no empty box
     shown = lambda i: i + "-CUT" if cut and ctx.has(i + "-CUT") else i
     figs = "".join(ctx.figure(shown(e["id"]), label(ctx, e), swap=False, note=ctx.t("Coming soon", "Demnächst")) for e in made + todo)
     return f'<div class="gallery gallery-sheets{" gallery-tall" if tall else ""}{" " + shape if shape else ""}">{figs}</div>'
@@ -190,7 +192,7 @@ def heroes(ctx):
                 pick("heroes", r"-C1$")))
 
 
-CAST = [("ROLAND", "Captain Roland", "Hauptmann Roland"), ("JOST", "Joren", "Joren"), ("BRON", "Bron", "Bron"), ("HAGEN", "Calder", "Calder"),
+CAST = [("ROLAND", "Captain Roland", "Hauptmann Roland"), ("JOST", "Joren", "Joren"), ("LIORA", "Liora", "Liora"), ("OSRIC", "Osric", "Osric"), ("BRON", "Bron", "Bron"), ("HAGEN", "Calder", "Calder"),
         ("MIRA", "Mira", "Mira"), ("ELWYN", "Elwyn", "Elwyn"), ("HERMANN", "Harlan", "Harlan"), ("ELFRIEDE", "Old Elfrida", "Die alte Elfrida"),
         ("CLOTILDE", "Clotilde", "Clotilde"), ("LYVARA", "Lyvara", "Lyvara")]
 
@@ -202,7 +204,10 @@ def people(ctx):
         out += modern(ctx, title, intro, [(i, (n, DE_NAME.get(n, n))) for i, n, _ in folk], ("_TURNAROUND", "_EXPRESSIONS"))
     out += modern(ctx, ("Town guards", "Stadtwachen"), None, [("GUARD-M", ("Guard", "Wächter")), ("GUARD-F", ("Guard", "Wächterin"))], ("_TURNAROUND",))
     return section(out + block(ctx, ("Townsfolk", "Stadtbewohner"), ("Line-ups for the people who fill the streets, the market and the inn.",
-                                                                    "Gruppenbilder für die Leute auf den Gassen, auf dem Markt und im Gasthaus."), pick("people", r"^NP-")))
+                                                                    "Gruppenbilder für die Leute auf den Gassen, auf dem Markt und im Gasthaus."), pick("people", r"^NP-"))
+                   + fresh(ctx, ("From farther away", "Von weiter her"), None, [
+                       ("NP-11", ("The people from the border villages", "Die Leute aus den Grenzdörfern")),
+                       ("NP-12", ("The five peoples of Valendhar", "Die fünf Völker Valendhars"))]))
 
 
 BEASTS = [
@@ -211,9 +216,11 @@ BEASTS = [
     (("Beasts of the forest", "Tiere des Waldes"), None, [("BOAR", ("Wild boar", "Wildschwein")), ("BEAR", ("Brown bear", "Braunbär"))]),
     (("Road bandits", "Straßenräuber"), None, [("BANDIT-FOOTPAD", ("Footpad", "Wegelagerer")), ("BANDIT-ARCHER", ("Bandit archer", "Räuberschütze")),
                                                ("BANDIT-LEADER", ("Bandit leader", "Räuberhauptmann"))]),
+    (("The night on the wall", "Die Nacht auf der Mauer"), ("Captain Rusk is paid by the lamp.", "Hauptmann Rusk wird pro Lampe bezahlt."),
+     [("RUSK", ("Captain Rusk", "Hauptmann Rusk"))]),
     (("Beneath the hill", "Unter dem Hügel"), ("The barrow's dead, the keepers who stayed, and a Warden who is not who he looks like.",
                                               "Die Toten im Hügelgrab, die Hüter, die geblieben sind, und ein Wächter, der nicht der ist, nach dem er aussieht."),
-     [("SKELETON-WARRIOR", ("Skeleton warrior", "Skelettkrieger")), ("SKELETON-ARCHER", ("Skeleton archer", "Skelettschütze")), ("BARROW-HOUND", ("Barrow hound", "Grabhund")),
+     [("ULFAR", ("Ulfar in life", "Ulfar zu Lebzeiten")), ("SKELETON-WARRIOR", ("Skeleton warrior", "Skelettkrieger")), ("SKELETON-ARCHER", ("Skeleton archer", "Skelettschütze")), ("BARROW-HOUND", ("Barrow hound", "Grabhund")),
       ("ACOLYTE", ("Vigil acolyte", "Akolyth der Wache")), ("BARROW-KNIGHT", ("Barrow knight", "Grabritter")), ("LAMP-SHADE", ("Lamp-shade", "Lampenschatten")),
       ("BARROW-WARDEN", ("The Barrow Warden", "Der Hügelgrabwächter")), ("WARDEN-SPIRIT", ("The Warden's second breath", "Der zweite Atem des Wächters"))]),
     (("The mini bosses of the barrow", "Die Zwischenbosse des Hügelgrabs"), ("Each one stands beside its helper.", "Jeder steht neben seinem Helfer."),
@@ -244,6 +251,12 @@ def buildings(ctx):
 def props(ctx):
     return section(
         block(ctx, ("Street and yard", "Gasse und Hof"), None, pick("props", r"^EX-"), first=True)
+        + fresh(ctx, ("Amber and lamps", "Bernstein und Lampen"), ("What the whole story hangs on, in the plainest iron there is.", "Woran die ganze Geschichte hängt, im schlichtesten Eisen, das es gibt."), [
+            ("OBJ-O01", ("The amber from the brook", "Der Bernstein aus dem Bach")), ("OBJ-O02", ("Ward lamps: burning, dying, spent", "Schutzlampen: brennend, erlöschend, verbraucht")),
+            ("OBJ-O03", ("The lamp cart", "Der Lampenkarren"))])
+        + fresh(ctx, ("Signs", "Zeichen"), None, [
+            ("SIGN-Z01", ("Church of the Sun", "Kirche der Sonne")), ("SIGN-Z02", ("Temple of Arcadhos", "Tempel des Arcadhos")),
+            ("SIGN-Z03", ("The marks of the four guilds", "Die Zeichen der vier Gilden"))])
         + block(ctx, ("The market", "Der Markt"), None, pick("props", r"^MK-"))
         + block(ctx, ("Workshops", "Werkstätten"), None, pick("props", r"^WS-"))
         + block(ctx, ("Lights", "Licht"), None, pick("props", r"^LT-"))

@@ -32,13 +32,14 @@ ORIGINALS = HERE / "images" / "originals"
 # the old sources stay where they are.
 MODERN = HERE.parent / "_Docs" / "ModernAnime" / "site" / "originals"
 MODERN_SHEETS = [HERE.parent / "_Docs" / "ModernAnime" / "sheets" / d for d in ("animals", "creatures", "people", "players", "plants", "props", "buildings")]
-MAIN_CAST = ("ROLAND", "JOST", "BRON", "HAGEN", "MIRA", "ELWYN", "HERMANN", "ELFRIEDE", "CLOTILDE", "LYVARA", "LENI", "THEODOR", "PHILIPPA", "RUNA", "NIVRI", "SAELIN")
+MAIN_CAST = ("ROLAND", "JOST", "BRON", "HAGEN", "MIRA", "ELWYN", "HERMANN", "ELFRIEDE", "CLOTILDE", "LYVARA", "LENI", "THEODOR", "PHILIPPA", "RUNA", "NIVRI", "SAELIN",
+             "LIORA", "OSRIC", "RUSK")
 # drawn before the grown-up look was settled (2026-12-23): toy-like, waiting for a new version
 HELD_BACK = ("NEW-G20-1", "NEW-G20-2", "NEW-G22-1", "NEW-G22-2", "NEW-G23-2", "NEW-G24-2", "NEW-G39-1")
 # houses still in the bright first anime look (to be redrawn): calmed down on the page so they sit beside the new ones
 TOO_BRIGHT = {f"BL-{n}" for n in list(range(13, 22)) + list(range(23, 29)) + [30, 31, 32]}
-# Keeper Ambrose waits for a new picture: his old one wears a cross
-UNDECIDED = ("CHAPLAIN",)
+# people whose sheets wait for a decision; empty since Keeper Ambrose got his new picture (24 Dec 2026)
+UNDECIDED = ()
 
 
 def modern_sheet_wanted(src):
@@ -241,6 +242,23 @@ def plain_light_border(thumb):
 CUT_TOOL_TIME = (HERE.parent / "_Docs" / "Tools" / "cutout.py").stat().st_mtime if (HERE.parent / "_Docs" / "Tools" / "cutout.py").exists() else 0
 
 
+# pictures whose pale parts are the colour of the paper: these stay on their paper, a cut-out would eat into the wings
+ON_PAPER = {"NP-12", "SIGN-Z01", "SIGN-Z02"}
+# small enclosed spots here are teeth and flour, not gaps: they are put back after the cut
+KEEP_SPOTS = {"CH-JOST-FULL", "NP-11"}
+
+
+def _fill_spots(src_png, cut_png, biggest=260):
+    """Put back every enclosed hole of up to `biggest` pixels, with the picture's own colour."""
+    import numpy as np
+    from cutout import components
+    a, c = np.asarray(Image.open(src_png).convert("RGB")), np.asarray(Image.open(cut_png).convert("RGBA")).copy()
+    clear = c[..., 3] < 250
+    spots = clear & ~components(clear, biggest + 1)
+    c[spots] = np.dstack([a, np.full(a.shape[:2], 255, "uint8")])[spots]
+    Image.fromarray(c).save(cut_png)
+
+
 def _cut_one(job):
     """One cut-out, in a worker. The Modern Anime sheets stand on a perfectly even background, so a small tolerance is enough and
     pale hair and cream cloth stay whole; they get no floor shadow, because the figures stand free in their panels."""
@@ -252,6 +270,8 @@ def _cut_one(job):
         im.save(base + "_in.png")
     if modern:
         _cutout(base + "_in.png", base + "_out.png", tol=7, band=9)
+        if Path(base).name.upper() in KEEP_SPOTS:
+            _fill_spots(base + "_in.png", base + "_out.png")
     else:
         _cutout(base + "_in.png", base + "_out.png", shadow=True)
     Image.open(base + "_out.png").save(dst, "WEBP", quality=82, method=6)
@@ -274,6 +294,11 @@ def make_cutouts():
         if img_id.startswith(("LOGO", "TITLE")) or (img_id.endswith("-CUT") and not (src and MODERN in src.parents)):
             continue                                                        # the old -CUT pictures are transparent already, the new ones are not
         dst = out / f"{img_id}.webp"
+        if img_id in ON_PAPER:
+            continue
+        if held(img_id) and img_id in PUBLISHED and dst.exists():           # the live cut-out stays while its new picture waits
+            CUT.add(img_id)
+            continue
         if not src or not thumb.exists() or any(d in src.parents for d in MODERN_SHEETS):
             continue                                                        # the new sheets keep their warm paper, it suits the bright pages
         if dst.exists() and dst.stat().st_size > 0 and dst.stat().st_mtime >= max(src.stat().st_mtime, CUT_TOOL_TIME):

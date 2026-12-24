@@ -2,6 +2,28 @@
 from components import facts, feature, modes, quote, section, table
 
 
+def if_pic(ctx, img, *args, **kw):
+    """A feature that only appears once its picture is there; before that the page is complete without it."""
+    return feature(ctx, img, *args, **kw) if ctx.has(img) else ""
+
+
+def shots(ctx, items, cls="gallery-2 gallery-169", style="margin:-32px 0 88px"):
+    """A gallery of the pictures that exist; nothing at all when there is none."""
+    made = [(i, ctx.t(*c)) for i, c in items if ctx.has(i)]
+    return f'<div style="{style}">{ctx.gallery(made, cls)}</div>' if made else ""
+
+
+def world_map(ctx):
+    """The map with its names in the page language, as wide as the page."""
+    t, img = ctx.t, f"MAP-VALENDHAR-{ctx.lang.upper()}"
+    if not ctx.has(img):
+        return ""
+    title = t("The map of Valendhar", "Die Karte von Valendhar")
+    lede = t("Arcadhia lies in the west, the Shardlands lie in the east, and Elmara is the last town before the land in between. Click the map to look closer.",
+             "Arcadhia liegt im Westen, die Scherbenlande liegen im Osten, und Elmara ist die letzte Stadt vor dem Land dazwischen. Klick auf die Karte, um sie größer zu sehen.")
+    return (f'<h2>{title}</h2><p class="lede" style="margin-bottom:28px">{lede}</p>'
+            f'<div style="margin-bottom:88px">{ctx.figure(img, title, show_caption=False)}</div>')
+
 def valendhar(ctx):
     t = ctx.t
     return section(f"""
@@ -27,7 +49,15 @@ def valendhar(ctx):
       (("You begin in", "Du beginnst in"), ("Elmara, a border town at the edge of the Wolfwood", "Elmara, einer Grenzstadt am Rand des Wolfwoods")),
   ])}
 </div>
-{feature(ctx, "LIFE-ROOFS", ("The peoples", "Die Völker"), ("Everybody came from somewhere else", "Alle kamen von woanders her"), [
+{if_pic(ctx, "PLACE-L02", ("The sky", "Der Himmel"), ("Two moons over Elmara", "Zwei Monde über Elmara"), [
+    ("On a clear night you can see them both from the hill above the town. Selvar is bright enough to walk home by. Helgard you have to look "
+     "for: a small dark disc with a line of silver around it.",
+     "In einer klaren Nacht siehst du vom Hügel über der Stadt alle beide. Selvar ist hell genug für den Heimweg. Helgard musst du suchen: "
+     "eine kleine dunkle Scheibe mit einem Strich Silber darum."),
+    ("Watch that line for long enough, and for a moment it is gone. The old people say it never used to do that.",
+     "Schau lange genug auf diesen Strich, und für einen Moment ist er weg. Die Alten sagen, das habe er früher nie getan.")])}
+{world_map(ctx)}
+{feature(ctx, ("NP-12", "LIFE-ROOFS"), ("The peoples", "Die Völker"), ("Everybody came from somewhere else", "Alle kamen von woanders her"), [
     ("Very long ago this land belonged to the Aldhar, who had wings. They fetched other peoples from other worlds to work for them. "
      "Then they fell out over whether to let them go, and went to war with each other. When it was over, the slaves were free and the "
      "winged people were gone.",
@@ -69,6 +99,10 @@ def valendhar(ctx):
      "Der wichtigste Bernstein hängt in schlichten Eisenlaternen. Eine Schutzlampe hält alles fern, was nicht sterblich ist: Schatten, "
      "wandelnde Tote und Schlimmeres. Wölfe und Banditen gehen einfach daran vorbei.")],
     flip=True)}
+{shots(ctx, [
+    ("OBJ-O01", ("Raw amber as it comes out of a brook, and a piece worn on a cord", "Roher Bernstein, wie er aus einem Bach kommt, und ein Stück an einer Schnur")),
+    ("OBJ-O02", ("Ward lamps: one burns, one is dying, one is spent. The big one hangs on the wall", "Schutzlampen: Eine brennt, eine erlischt, eine ist verbraucht. Die große hängt an der Mauer")),
+])}
 {feature(ctx, "RD-01", ("The kingdom", "Das Königreich"), ("Arcadhia", "Arcadhia"), [
     ("Arcadhia is a kingdom of proud regions that were united about three hundred years ago and still mention it. King Aldren is about "
      "twenty. The border war he inherited is thirty.",
@@ -78,7 +112,7 @@ def valendhar(ctx):
      "then you have to take our word for it.",
      "Der König lebt in Askadhar, einer weißen Hafenstadt an der Westküste mit Licht in jedem Fenster. Du siehst sie im ganzen Spiel. "
      "Bis dahin musst du es uns einfach glauben.")])}
-{feature(ctx, "OH-GATE", ("The city", "Die Stadt"), ("Illyron on the Verrin", "Illyron am Verrin"), [
+{feature(ctx, ("PLACE-L05", "OH-GATE"), ("The city", "Die Stadt"), ("Illyron on the Verrin", "Illyron am Verrin"), [
     ("Illyron is the big trading city between the border and the coast. A long stone bridge crosses the river Verrin to the Southbank "
      "quarter. Highest of all stands the Temple of Arcadhos, a round hall of pale stone with a roof like two folded wings. It honours a "
      "hero, and nobody prays there.",
@@ -129,6 +163,10 @@ def valendhar(ctx):
         "Avelle die Säerin. Die drei vom dunklen Hof sind klein ganz unten an die Kapellenwand gemalt, und ihretwegen sollen Kinder brav "
         "sein. Ob irgendetwas davon stimmt, weiß niemand.")}</p>
 </div>
+{shots(ctx, [
+    ("SIGN-Z01", ("The sign of the Church of the Sun, with the two moons below it", "Das Zeichen der Kirche der Sonne, darunter die zwei Monde")),
+    ("SIGN-Z02", ("The sign of the Temple of Arcadhos: a single silver wing", "Das Zeichen des Tempels des Arcadhos: ein einzelner silberner Flügel")),
+], style="margin-top:40px")}
 <h2 style="margin-top:88px">{t("Explore", "Erkunden")}</h2>
 {modes(ctx, [
     (("The town", "Die Stadt"), (f'<a href="{ctx.url("world/elmara.html")}">Elmara</a>',) * 2,
@@ -198,7 +236,8 @@ def elmara(ctx):
     ("Every guild has its own mark, scratched into wood. Four marks side by side on a gatepost mean peace between all four. Hardly anyone in "
      "town has ever seen that.",
      "Jede Gilde hat ihr eigenes Zeichen, das man in Holz ritzt. Vier Zeichen nebeneinander auf einem Torpfosten bedeuten Frieden zwischen "
-     "allen vieren. Das hat in der Stadt kaum jemand je gesehen.")])}
+     "allen vieren. Das hat in der Stadt kaum jemand je gesehen.")],
+    extra=ctx.figure("SIGN-Z03", t("Paladins, Rangers, White Mages, Elementalists", "Paladine, Ranger, Weißmagier, Elementaristen")) if ctx.has("SIGN-Z03") else "")}
 {feature(ctx, "KA-02", ("The heart", "Das Herz"), ("Market square and fountain", "Marktplatz und Brunnen"), [
     ("Red sandstone slabs around a nine-metre fountain, where a bronze Forest Warden "
      "stands with his hand on a red stag above four bronze stag-head spouts. Six market stalls, a great old linden with the bounty "
@@ -218,6 +257,15 @@ def elmara(ctx):
      "Laternen auf nassem Pflaster, Kerzenlicht in kleinen Butzenscheiben, das Gasthaus, das Licht auf den Platz wirft, und die "
      "Spitze von Elwyns Turm, die schwach rot über den Dächern glüht. Zu jeder Stunde singt der Nachtwächter. Es ist das älteste Lied der "
      "Stadt, jedes Kind schläft damit ein, und niemand weiß, von wem es ist.")], flip=True)}
+{if_pic(ctx, "IT-12", ("A quiet minute", "Eine ruhige Minute"), ("The chapel of the Sun", "Die Kapelle der Sonne"), [
+    ("A golden sun hangs over the altar, and the windows put coloured light on the floor. In a niche at the side stands Ismere the "
+     "Lampbearer, carved in wood, with her lantern raised.",
+     "Über dem Altar hängt eine goldene Sonne, und die Fenster werfen buntes Licht auf den Boden. In einer Nische an der Seite steht Ismere "
+     "die Lampenträgerin, aus Holz geschnitzt, mit erhobener Laterne."),
+    ("When somebody in town has died, Keeper Ambrose lights a lamp and has a word with her. “Ismere, here is Dorothea's husband. He is slow on "
+     "stairs. Wait for him.”",
+     "Wenn in der Stadt jemand gestorben ist, zündet Lampenhüter Ambrose eine Lampe an und redet kurz mit ihr. „Ismere, hier kommt Dorotheas "
+     "Mann. Er ist langsam auf Treppen. Warte auf ihn.“")])}
 <h2 style="margin-top:72px">{t("Places in town", "Orte in der Stadt")}</h2>
 {table(ctx, [("Place", "Ort"), ("Who", "Wer"), ("Why you go there", "Warum du hingehst")], [
     [("Rune Portal", "Runenportal"), ("Travellers from other cities", "Reisende aus anderen Städten"), ("Return point, when it is not dark", "Rückkehrpunkt, wenn es nicht gerade dunkel ist")],
@@ -229,7 +277,7 @@ def elmara(ctx):
     [("Elwyn's Tower", "Elwyns Turm"), "Elwyn", ("Elementalist guild and rune circle", "Elementaristen-Gilde und Runenkreis")],
     [("Inn: the Wolf's Rest", "Gasthaus: Zur Wolfsrast"), ("The innkeeper", "Der Wirt"), ("Return point, food", "Rückkehrpunkt, Essen")],
     [("General store", "Krämerladen"), ("The storekeeper", "Der Krämer"), ("Potions, supplies, bags", "Tränke, Vorräte, Taschen")],
-    [("Chapel of the Sun", "Kapelle der Sonne"), ("Whoever needs a quiet minute", "Wer eine ruhige Minute braucht"), ("The shelves of lamps and names", "Die Regale mit Lampen und Namen")],
+    [("Chapel of the Sun", "Kapelle der Sonne"), ("Keeper Ambrose", "Lampenhüter Ambrose"), ("The shelves of lamps and names", "Die Regale mit Lampen und Namen")],
     [("North Gate & Watchtower", "Nordtor & Wachturm"), ("The guards", "Die Wachen"), ("The road to Illyron and the way into the Wolfwood", "Die Straße nach Illyron und der Weg in den Wolfwood")],
 ])}
 <h2 style="margin-top:72px">{t("Around the wall", "Rund um die Mauer")}</h2>
@@ -237,7 +285,8 @@ def elmara(ctx):
     ("KA-09", t("Misty dawn at the mill pond", "Nebliger Morgen am Mühlteich")),
     ("VW-09", t("The farmstead and fields", "Der Bauernhof und die Felder")),
     ("VW-03", t("Through the west postern", "Durch die Westpforte")),
-], "gallery-3")}""")
+    *([("PLACE-L04", t("The camp of the border villages, below the closed gate", "Das Lager der Grenzdörfer vor dem geschlossenen Tor"))] if ctx.has("PLACE-L04") else []),
+], "gallery-2" if ctx.has("PLACE-L04") else "gallery-3")}""")
 
 
 ZONES = [
@@ -335,7 +384,16 @@ def road(ctx):
     flip=True)}
 </div>
 {mini_bosses(ctx)}
-{barrow(ctx)}""")
+{barrow(ctx)}
+{road_end(ctx)}""")
+
+
+def road_end(ctx):
+    pics = shots(ctx, [
+        ("STORY-S16", ("From the Southbank Watchtower you see the bridge, the river and the whole city", "Vom Wachturm am Südufer siehst du die Brücke, den Fluss und die ganze Stadt")),
+        ("PLACE-L05", ("The Temple of Arcadhos, the highest roof in Illyron", "Der Tempel des Arcadhos, das höchste Dach von Illyron")),
+    ], style="margin-top:28px")
+    return f'<h2 style="margin-top:72px">{ctx.t("Where the road ends", "Wo die Straße endet")}</h2>{pics}' if pics else ""
 
 
 def mini_bosses(ctx):
@@ -343,16 +401,23 @@ def mini_bosses(ctx):
     t = ctx.t
     k = ("On the way to the Warden", "Auf dem Weg zum Wächter")
     more = f'<p><a href="{ctx.url("concept/creatures.html")}">{t("See all their design sheets", "Alle Designblätter ansehen")}</a></p>'
-    past = feature(ctx, "STORY-LAMPS", ("About 270 years ago", "Vor etwa 270 Jahren"), ("The night and the winter", "Die Nacht und der Winter"), [
+    when = ("About 270 years ago", "Vor etwa 270 Jahren")
+    night = [
         ("One night a hired company came up the hill road. They wanted the amber in hundreds of lamps. The huntsman of the Wolf Vigil blew his "
          "horn, and a hundred people from Elmara and the farms came running. The company did not get in. None of the hundred went home.",
          "Eines Nachts kam eine angeheuerte Kompanie die Hügelstraße herauf. Sie wollte den Bernstein aus Hunderten von Lampen. Der Jäger der "
          "Wolfswacht blies sein Horn, und hundert Menschen aus Elmara und von den Höfen kamen gerannt. Die Kompanie kam nicht hinein. Von den "
-         "hundert ging keiner nach Hause."),
+         "hundert ging keiner nach Hause.")]
+    winter = [
         ("One keeper was left. She carved every name into the wall and kept the lamps burning alone for one winter. Then the oil ran out, and "
          "that was the end of the Vigil. All of them still do their duty, and all of them do it wrong.",
          "Eine Hüterin blieb übrig. Sie ritzte jeden Namen in die Wand und hielt die Lampen einen Winter lang allein am Brennen. Dann ging das "
-         "Öl aus, und das war das Ende der Wolfswacht. Sie alle tun noch immer ihre Pflicht, und sie alle tun sie falsch.")], flip=True)
+         "Öl aus, und das war das Ende der Wolfswacht. Sie alle tun noch immer ihre Pflicht, und sie alle tun sie falsch.")]
+    if ctx.has("STORY-HORN"):
+        past = (feature(ctx, "STORY-HORN", when, ("The night of the horn", "Die Nacht des Horns"), night)
+                + feature(ctx, "STORY-LAMPS", ("The winter after it", "Der Winter danach"), ("One keeper left", "Eine Hüterin bleibt"), winter, flip=True))
+    else:
+        past = feature(ctx, "STORY-LAMPS", when, ("The night and the winter", "Die Nacht und der Winter"), night + winter, flip=True)
     return (f'<h2 style="margin-top:72px;margin-bottom:28px">{t("The horn, the hundred and the names", "Das Horn, die Hundert und die Namen")}</h2>'
             + past
             + feature(ctx, "DG-GERWIN" if ctx.has("DG-GERWIN") else "EN-10-P", k, ("Garrick the Huntsman", "Garrick der Jäger"), [
@@ -374,7 +439,7 @@ def mini_bosses(ctx):
 
 def barrow(ctx):
     t = ctx.t
-    shots = [(i, t(*c)) for i, c in [
+    rooms = [(i, t(*c)) for i, c in [
         ("DG-02", ("The first pack, in the entrance hall", "Das erste Rudel in der Eingangshalle")),
         ("DG-03", ("The bridge: skeleton archers and a bone wolf over the chasm", "Die Brücke: Skelettbogenschützen und ein Knochenwolf über dem Abgrund")),
         ("DG-07", ("The Wolf Vigil's altar, and a sealed door that starts to open", "Der Altar der Wolfswacht und eine versiegelte Tür, die sich öffnet")),
@@ -382,7 +447,7 @@ def barrow(ctx):
         ("DG-05", ("Phase two: the wolf spirit breaks free", "Phase zwei: Der Wolfsgeist bricht hervor")),
         ("DG-06", ("Back into the light, out through the tunnel to the road", "Zurück ins Licht, durch den Tunnel hinaus zur Straße")),
     ] if ctx.has(i)]
-    if not shots:
+    if not rooms:
         return ""
     lede = t("Past the bridge and the vigil chamber waits the Barrow Warden: an old guardian's body, and something else that wears it. "
              "Halfway through the fight the armour cracks and what is inside breaks free.",
@@ -390,7 +455,26 @@ def barrow(ctx):
              "anderes, das ihn trägt. Mitten im Kampf bricht die Rüstung auf, und was in ihr steckt, kommt frei.")
     return (f'<h2 style="margin-top:72px">{t("Inside the barrow", "Im Hügelgrab")}</h2>'
             f'<p class="lede" style="margin-bottom:28px">{lede}</p>'
-            + ctx.gallery(shots, "gallery-3 gallery-169"))
+            + ctx.gallery(rooms, "gallery-3 gallery-169"))
+
+
+def two_winters(ctx):
+    amber = [
+    ("Cracks run through the gold, and somebody catches you. “Good. You're breathing. That's the hard part, the rest is walking.” Lyvara is "
+     "a priestess and healer of the Temple of Arcadhos. She talks a lot, and she needs some time before she tells you: two winters have "
+     "passed, and you have not aged a day.",
+     "Risse laufen durch das Gold, und jemand fängt dich auf. „Gut. Du atmest. Das war der schwere Teil, der Rest ist Laufen.“ Lyvara ist "
+     "Priesterin und Heilerin des Tempels des Arcadhos. Sie redet viel, und sie braucht eine Weile, bis sie es dir sagt: Zwei Winter sind "
+     "vergangen, und du bist keinen Tag älter geworden.")]
+    city = [
+    ("Joren and Liora are gone. Nobody knows where. At the Southbank Watchtower the guard has never heard your name. Below lies Illyron, "
+     "full of refugees, and above it flickers the ring of the small moon.",
+     "Joren und Liora sind fort. Niemand weiß, wohin. Am Wachturm am Südufer hat der Wachposten deinen Namen noch nie gehört. Unten liegt "
+     "Illyron voller Flüchtlinge, und darüber flackert der Ring des kleinen Mondes.")]
+    if ctx.has("STORY-S15"):
+        return (feature(ctx, "STORY-S15", ("1771", "1771"), ("Two winters", "Zwei Winter"), amber)
+                + feature(ctx, ("STORY-S16", "OH-GATE"), ("The last hill", "Der letzte Hügel"), ("Illyron below, the ring above", "Unten Illyron, oben der Ring"), city, flip=True))
+    return feature(ctx, "OH-GATE", ("1771", "1771"), ("Two winters", "Zwei Winter"), amber + city)
 
 
 def story(ctx):
@@ -401,7 +485,6 @@ def story(ctx):
         ("DG-07", ("The altar of the Wolf Vigil, who once kept the lamps", "Der Altar der Wolfswacht, die einst die Lampen hütete")),
         ("DG-05", ("The Barrow Warden, who is not who he looks like", "Der Hügelgrabwächter, der nicht der ist, nach dem er aussieht")),
     ]
-    shots = [(i, t(*c)) for i, c in slice_shots if ctx.has(i)]
     return section(f"""
 <div class="intro" style="margin-bottom:80px">
   <div class="prose">
@@ -425,6 +508,14 @@ def story(ctx):
   ])}
 </div>
 
+{if_pic(ctx, "PLACE-L03", ("1765", "1765"), ("Oldmere", "Oldmere"), [
+    ("Fifteen low timber houses, a wooden bridge and a mill wheel, eight days east of Elmara. A village too small for any tax list. "
+     "Everybody knew everybody, and there was nothing to steal.",
+     "Fünfzehn niedrige Holzhäuser, eine Holzbrücke und ein Mühlrad, acht Tage östlich von Elmara. Ein Dorf, zu klein für jede Steuerliste. "
+     "Jeder kannte jeden, und zu stehlen gab es nichts."),
+    ("The three of you still see it the way it was on that last warm day.",
+     "Ihr drei seht es noch immer so vor euch, wie es an diesem letzten warmen Tag war.")], flip=True)}
+
 {feature(ctx, "LIFE-STORY", ("Long ago", "Vor langer Zeit"), ("The way they tell it in Elmara", "Wie man es in Elmara erzählt"), [
     ("Once the whole land belonged to the Aldhar, who had wings. They built towers without stairs, and they fetched slaves from other "
      "worlds to carry the stones. Then the Silver Clans wanted to let the slaves go, and the Black Clans did not. They fought about it for "
@@ -439,7 +530,7 @@ def story(ctx):
      "Den Befreiten blieben das Land, die Ruinen und die Lieder, und hier und da ein Hügel mit einem Helden darunter und dem Versprechen, "
      "seine Lampen am Brennen zu halten. Das ist etwa 1.700 Jahre her. Die meisten glauben die Hälfte davon.")])}
 
-{feature(ctx, "VL-02", ("Elmara, 1769", "Elmara, 1769"), ("One gate, one night", "Ein Tor, eine Nacht"), [
+{feature(ctx, ("STORY-S02", "VL-02"), ("Elmara, 1769", "Elmara, 1769"), ("One gate, one night", "Ein Tor, eine Nacht"), [
     ("You walk into Elmara with everything you own on your back, and your friends left yesterday. They are out with the lamp cart, twelve "
      "days on the road. “You've waited four years,” says the smith, their father. “You'll live.” So you join one of the four guilds, take "
      "small jobs and learn the names of a whole town.",
@@ -453,8 +544,14 @@ def story(ctx):
      "Das Tor bleibt zu, während vier Gildenmeister streiten. Du bist zu neu, um dich schon mit jemandem zerstritten zu haben, also trägst "
      "du die Nachrichten. Jede Gilde weiß eine Sache, die allein keinen Sinn ergibt. Zusammen, auf einem Tisch, ergibt sie einen. Das Tor "
      "geht auf, und in dieser Nacht stehen vier Gilden auf einer Mauer.")], flip=True)}
+{shots(ctx, [
+    ("STORY-S03", ("Five children, one horse, and nobody holding the reins", "Fünf Kinder, ein Pferd, und niemand hält die Zügel")),
+    ("PLACE-L04", ("The camp on the meadow, below the closed gate", "Das Lager auf der Wiese, vor dem geschlossenen Tor")),
+    ("STORY-S06", ("The gate opens", "Das Tor geht auf")),
+    ("STORY-S07", ("Four guilds on one wall", "Vier Gilden auf einer Mauer")),
+])}
 
-{feature(ctx, "IT-05", ("Three again", "Wieder zu dritt"), ("The lamp cart and the supper", "Der Lampenkarren und das Abendessen"), [
+{feature(ctx, ("STORY-S09", "IT-05"), ("Three again", "Wieder zu dritt"), ("The lamp cart and the supper", "Der Lampenkarren und das Abendessen"), [
     ("The cart comes home full of dead lamps. Joren stops in the middle of a joke. Liora drops the lamp in her hands. For a few days "
      "everything is as it was at the brook. When somebody steals the light from the town wall, the three of you chase the thief over the "
      "roofs, and it turns out to be somebody the whole town loves.",
@@ -465,8 +562,12 @@ def story(ctx):
      "Liora gives you a present on a cord. It is the amber from the brook.",
      "Achtzehn wirst du am Tisch deines Großvaters. Er sieht euch drei zusammen an und lässt eine Tasse fallen. Warum, sagt er nicht. Um "
      "Mitternacht gibt dir Liora ein Geschenk an einer Schnur. Es ist der Bernstein aus dem Bach.")])}
+{shots(ctx, [
+    ("STORY-S10", ("Keep the lamp: everybody in town gives the amber they can spare", "Hüte die Lampe: Alle in der Stadt geben, was sie an Bernstein entbehren können")),
+    ("STORY-S11", ("The supper, and the cup your grandfather drops", "Das Abendessen, und die Tasse, die dein Großvater fallen lässt")),
+])}
 
-{feature(ctx, "DG-01", ("Under the hill", "Unter dem Hügel"), ("Blood knows blood", "Blut erkennt Blut"), [
+{feature(ctx, ("STORY-S13", "DG-01"), ("Under the hill", "Unter dem Hügel"), ("Blood knows blood", "Blut erkennt Blut"), [
     ("Wolves come out of the Wolfwood. They are singed, and they are not hunting, they are running. Deep in the forest the trees are burned "
      "in a way Joren knows, and under them lies a black scale as big as your palm. The three of you promise each other to find out who "
      "burned your home.",
@@ -485,20 +586,10 @@ def story(ctx):
      "blaues und rotes Licht füllt das Grab. Du kannst nur eine Hand festhalten. Im Dunkeln pfeifst du die drei Töne von zu Hause. Zwei "
      "Töne antworten, dann einer, dann keiner. Dann schließt sich der Bernstein um dich.")], flip=True)}
 
-{feature(ctx, "OH-GATE", ("1771", "1771"), ("Two winters", "Zwei Winter"), [
-    ("Cracks run through the gold, and somebody catches you. “Good. You're breathing. That's the hard part, the rest is walking.” Lyvara is "
-     "a priestess and healer of the Temple of Arcadhos. She talks a lot, and she needs some time before she tells you: two winters have "
-     "passed, and you have not aged a day.",
-     "Risse laufen durch das Gold, und jemand fängt dich auf. „Gut. Du atmest. Das war der schwere Teil, der Rest ist Laufen.“ Lyvara ist "
-     "Priesterin und Heilerin des Tempels des Arcadhos. Sie redet viel, und sie braucht eine Weile, bis sie es dir sagt: Zwei Winter sind "
-     "vergangen, und du bist keinen Tag älter geworden."),
-    ("Joren and Liora are gone. Nobody knows where. At the Southbank Watchtower the guard has never heard your name. Below lies Illyron, "
-     "full of refugees, and above it flickers the ring of the small moon.",
-     "Joren und Liora sind fort. Niemand weiß, wohin. Am Wachturm am Südufer hat der Wachposten deinen Namen noch nie gehört. Unten liegt "
-     "Illyron voller Flüchtlinge, und darüber flackert der Ring des kleinen Mondes.")])}
+{two_winters(ctx)}
 
 <h2 style="margin-top:72px;margin-bottom:28px">{t("Pictures from the road", "Bilder von unterwegs")}</h2>
-{ctx.gallery(shots, "gallery-2 gallery-169")}
+{shots(ctx, slice_shots, style="")}
 
 <h2 style="margin-top:72px">{t("What awaits in the full game", "Was dich im ganzen Spiel erwartet")}</h2>
 <div class="prose" style="margin-bottom:28px">
@@ -549,7 +640,7 @@ PAGES = {
         title=("The Story", "Die Geschichte"), kicker=("World", "Welt"),
         lede=("Three friends, a burned village, and a hill where somebody has waited for 1,700 years.",
               "Drei Freunde, ein verbranntes Dorf und ein Hügel, unter dem jemand seit 1.700 Jahren wartet."),
-        banner=["STORY-BANNER", "STORY-LAMPS"], body=story),
+        banner=["STORY-S01", "STORY-LAMPS"], body=story),
     "world/elmara.html": dict(
         title=("Elmara", "Elmara"), kicker=("World", "Welt"),
         lede=("A half-timbered border town at the edge of the Wolfwood, with twelve lamps on its wall.",

@@ -1,6 +1,5 @@
 """The town in small portraits: (sheet id, name, (role en, role de)). The faces are cut out of the head sheets by _Docs/Tools/anime_faces.py.
-Left out until his new picture is made: Keeper Ambrose, who looks after the chapel lamps (CHAPLAIN). Clement (PILGRIM) is in the list and comes
-back by himself once his picture leaves off_site.py."""
+A person shows once the face exists."""
 GROUPS = [
     (("friends", ("Friends, helpers and one rival", "Freunde, Helfer und ein Rivale")),
      ("People your own age, and a few who are younger and into everything.", "Leute in deinem Alter, und ein paar jüngere, die überall dabei sind."), [
@@ -67,6 +66,7 @@ GROUPS = [
         ("MIDWIFE", "Meredith", ("Midwife, known in every house", "Hebamme, in jedem Haus bekannt")),
         ("YOUNG-MOTHER", "Catrin", ("Candle maker", "Kerzenmacherin")),
         ("TEACHER", "Sybil", ("Runs the small school", "Leitet die kleine Schule")),
+        ("CHAPLAIN", "Keeper Ambrose", ("Looks after the chapel of the Sun and its shelves of lamps", "Kümmert sich um die Kapelle der Sonne und ihre Lampenregale")),
         ("SEXTON", "Odo", ("Gravekeeper. Rings the evening bell", "Totengräber. Läutet die Abendglocke")),
         ("CLERK", "Quillan", ("Town clerk", "Stadtschreiber")),
         ("VAULT-KEEPER", "Angus", ("Keeps your belongings safe under the Town Hall", "Verwahrt deine Sachen unter dem Rathaus")),
@@ -112,5 +112,5 @@ GROUPS = [
         ("GOOSE-BOY", "Tad", ("Six. Chases the geese the wrong way", "Sechs. Jagt die Gänse in die falsche Richtung")),
      ]),
 ]
-DE_NAME = {"Old Ruben": "Der alte Ruben", "Sergeant Varrick": "Feldwebel Varrick", "Sergeant Morrow": "Feldwebel Morrow", "Grandmother Adelaide": "Großmutter Adelaide",
+DE_NAME = {"Keeper Ambrose": "Lampenhüter Ambrose", "Old Ruben": "Der alte Ruben", "Sergeant Varrick": "Feldwebel Varrick", "Sergeant Morrow": "Feldwebel Morrow", "Grandmother Adelaide": "Großmutter Adelaide",
            "Grandfather Amery": "Großvater Amery", "Mayor Linden": "Bürgermeister Linden", "Old Pike": "Der alte Pike", "Theron of Ravenhall": "Theron von Ravenhall"}

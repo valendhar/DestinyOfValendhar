@@ -74,7 +74,7 @@ PAGE_PIC = {
     "game/index.html": ["GAME-WORLD", "KA-01"], "game/combat.html": ["CO-02", "KA-07"], "game/jobs.html": ["HOME-GUILDS", "VW-04"],
     "game/town-life.html": ["TOWNLIFE-BANNER", "KA-02"],
     "journey/index.html": ["JOURNEY-BANNER", "KA-03"], "journey/quests.html": ["SD-01", "VW-02"], "journey/the-alpha.html": ["ACT-CR-02", "KA-07"],
-    "world/index.html": ["WORLD-BANNER"], "world/story.html": ["STORY-LAMPS"], "world/elmara.html": ["DAY-NIGHT", "KA-08"],
+    "world/index.html": ["WORLD-BANNER"], "world/story.html": ["STORY-S13", "STORY-LAMPS"], "world/elmara.html": ["DAY-NIGHT", "KA-08"],
     "world/wolfwood.html": ["SD-03", "KA-06"], "world/plants.html": ["WOOD-CLEARING", "KA-06"], "world/road.html": ["RD-03", "VW-08"],
     "characters/index.html": ["PEOPLE-BANNER", "KA-02"], "characters/creatures.html": ["CREATURES-BANNER", "KA-05"],
     "art/index.html": ["KA-08"], "art/views.html": ["VW-02"], "art/interiors.html": ["IT-01"], "media/index.html": ["KA-03"],
