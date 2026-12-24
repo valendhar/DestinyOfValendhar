@@ -106,8 +106,12 @@ def body(ctx):
         ("CH-CLOTILDE", "Clotilde", t("The innkeeper", "Die Wirtin")),
         ("CH-HAGEN", "Calder", t("The Ranger master", "Der Rangermeister")),
     ]
+    # The cards show the wide action shots cut to a tall card; this is where in each shot the person stands
+    # (0% = the left edge of the picture, 100% = the right). Measured on the ACT-CH- pictures, 24 Dec 2026.
+    focus = {"CH-ROLAND": "44%", "CH-HALDOR": "34%", "CH-MIRA": "30%", "CH-ELWYN": "52%", "CH-JOST": "4%",
+             "CH-LYVARA": "6%", "CH-CLOTILDE": "50%", "CH-HAGEN": "20%"}
     cast_html = "".join(
-        f'<a class="portrait" href="{u("characters/index.html")}">{ctx.figure(i, alt=n, link=False)}'
+        f'<a class="portrait" style="--fx:{focus.get(i, "50%")}" href="{u("characters/index.html")}">{ctx.figure(i, alt=n, link=False)}'
         f'<span class="portrait-text"><span class="portrait-name">{n}</span><span class="portrait-role">{r}</span></span></a>'
         for i, n, r in cast)
 

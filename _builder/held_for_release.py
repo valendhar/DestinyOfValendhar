@@ -9,7 +9,8 @@ import fnmatch
 import os
 
 PENDING = ["LIORA_*", "OSRIC_*", "ULFAR_*", "SIGN-Z*", "STORY-S*", "PLACE-L*", "MAP-VALENDHAR",
-           "JOST_*", "BARROW-WARDEN_*", "WARDEN-SPIRIT_*"]
+           "JOST_*", "BARROW-WARDEN_*", "WARDEN-SPIRIT_*",
+           "CHAPLAIN_*", "RUSK_*", "NP-11", "NP-12", "OBJ-O*"]
 
 ACTIVE = os.environ.get("VD_PUBLISH_HOLD") == "1"
 

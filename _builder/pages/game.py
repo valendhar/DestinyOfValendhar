@@ -216,14 +216,12 @@ def jobs(ctx):
             ("PC-GROUP-F", t("The four jobs as female characters", "Die vier Jobs mit weiblichen Figuren")),
         ], "gallery-2") + "</div>"
     # Portraits appear one by one as their images are added, so there are never placeholders.
-    portraits = ""
-    for sex, label in (("F", ("female", "weiblich")), ("M", ("male", "männlich"))):
-        row = [(f"PORTRAIT-{key}-{sex}", f"{t(*name)} ({t(*label)})")
-               for key, name in PORTRAIT_JOBS if ctx.has(f"PORTRAIT-{key}-{sex}")]
-        if row:
-            portraits += '<div style="margin-bottom:22px">' + ctx.gallery(row, "gallery-4") + "</div>"
-    if portraits:
-        portraits = f'<div style="margin-bottom:72px">{portraits}</div>'
+    # The women's portraits stand in the party menu above, so the eight together are one small row here
+    row = [(f"PORTRAIT-{key}-{sex}", f"{t(*name)} ({t(*label)})")
+           for sex, label in (("F", ("female", "weiblich")), ("M", ("male", "männlich")))
+           for key, name in PORTRAIT_JOBS if ctx.has(f"PORTRAIT-{key}-{sex}")]
+    portraits = (f'<div style="margin-bottom:72px"><p class="kicker">{t("All eight heroes", "Alle acht Helden")}</p>'
+                 + ctx.gallery(row, "gallery-8") + "</div>") if row else ""
     return section(f"""
 <p class="lede" style="margin-bottom:56px">{t("The eight heroes on this page, four women and four men, are the characters you choose from in the character creator. Your character can learn all four jobs, switch between them and level each one separately. Different races to choose from will come later. Ability names are working names and will change as the jobs are tuned.",
                        "Die acht Helden auf dieser Seite, vier Frauen und vier Männer, sind die Figuren, aus denen du im Charakter-Editor wählst. Deine Figur kann alle vier Jobs lernen, zwischen ihnen wechseln und jeden für sich leveln. Später kommen verschiedene Völker zur Auswahl dazu. Die Namen der Fähigkeiten sind Arbeitstitel und ändern sich, während die Jobs abgestimmt werden.")}</p>
