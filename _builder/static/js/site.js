@@ -101,6 +101,133 @@
     light();
   } else if (way) way.querySelectorAll(".waypoint").forEach(li => li.classList.add("lit"));
 
+  // ---------------- discovered places: kept only in this browser, never sent anywhere
+  const found = document.querySelector(".found");
+  if (found) {
+    let seen = [];
+    try { seen = JSON.parse(localStorage.getItem("vd-found") || "[]"); } catch (e) {}
+    const here = found.dataset.place;
+    if (!seen.includes(here)) { seen.push(here); try { localStorage.setItem("vd-found", JSON.stringify(seen)); } catch (e) {} }
+    const places = JSON.parse(found.dataset.places), have = new Set(seen);
+    const n = places.filter(([p]) => have.has(p)).length;
+    const row = found.querySelector(".found-row"), text = found.querySelector(".found-text");
+    places.forEach(([p, url, name]) => {
+      const li = document.createElement("li");
+      li.title = name;
+      if (have.has(p)) li.className = p === here ? "is-here" : "is-found";
+      row.appendChild(li);
+    });
+    text.textContent = found.dataset.text.replace("{n}", n).replace("{total}", places.length);
+    const next = places.find(([p]) => !have.has(p));
+    const small = document.createElement("small");
+    if (next) {
+      small.append(found.dataset.next + " ");
+      const a = document.createElement("a"); a.href = next[1]; a.textContent = next[2]; small.appendChild(a);
+    } else small.textContent = found.dataset.all;
+    text.appendChild(small);
+    found.hidden = false;
+    document.querySelectorAll(".m-list a[data-place]").forEach(a => { if (have.has(a.dataset.place)) a.classList.add("is-found"); });
+  }
+
+  // ---------------- party menus: the amber cursor goes to the face pointed at, the card below shows who it is
+  document.querySelectorAll(".party").forEach(menu => {
+    const links = [...menu.querySelectorAll(".party-row a")], cursor = menu.querySelector(".party-cursor"), card = menu.querySelector(".party-card");
+    if (!links.length) return;
+    let current = links[0];
+    const place = () => {
+      const m = menu.getBoundingClientRect(), r = current.querySelector(".fig").getBoundingClientRect();
+      cursor.style.transform = `translate(${r.left - m.left + r.width / 2 - 9}px, ${r.top - m.top - 16}px)`;
+    };
+    const pick = a => {
+      if (a === current && card.childElementCount) return;
+      current.removeAttribute("aria-current"); current = a; a.setAttribute("aria-current", "true");
+      const li = a.parentElement;
+      card.style.setProperty("--tint", li.style.getPropertyValue("--tint"));
+      card.innerHTML = li.querySelector(".party-info").innerHTML;
+      place();
+    };
+    links.forEach(a => { a.addEventListener("pointerenter", () => pick(a)); a.addEventListener("focus", () => pick(a)); });
+    menu.classList.add("is-live");
+    card.innerHTML = ""; pick(current); card.style.setProperty("--tint", current.parentElement.style.getPropertyValue("--tint"));
+    card.innerHTML = current.parentElement.querySelector(".party-info").innerHTML; place();
+    new ResizeObserver(place).observe(menu);
+  });
+
+  // ---------------- dialogue windows: the line writes itself once when it comes into view; a click shows it all at once
+  const dialogs = document.querySelectorAll(".dialog");
+  if (dialogs.length && !calm && "IntersectionObserver" in window) {
+    const split = el => {   // every letter its own span, so the text keeps its place and screen readers read it whole
+      const out = [];
+      el.childNodes.forEach(n => {
+        if (n.nodeType === 3) {
+          const f = document.createDocumentFragment();
+          for (const c of n.textContent) { const s = document.createElement("span"); s.className = "ch"; s.textContent = c; f.appendChild(s); out.push(s); }
+          n.replaceWith(f);
+        } else if (n.nodeType === 1) out.push(...split(n));
+      });
+      return out;
+    };
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const d = e.target, chars = d._chars;
+      const step = Math.max(8, Math.min(26, 2200 / chars.length));   // never longer than about two seconds
+      let i = 0, timer;
+      const finish = () => { clearInterval(timer); chars.forEach(c => c.classList.add("on")); d.classList.remove("is-typing"); };
+      d.addEventListener("click", finish, { once: true });
+      timer = setInterval(() => { if (i >= chars.length) return finish(); chars[i++].classList.add("on"); }, step);
+    }), { threshold: .6 });
+    dialogs.forEach(d => {
+      const r = d.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) return;   // already on screen when the page opens: leave it standing
+      d._chars = split(d.querySelector(".dialog-line p")); d.classList.add("is-typing"); io.observe(d);
+    });
+  }
+
+  // ---------------- Christmas 2026: snow over the hero picture, three depths; off for reduced motion. Remove after 6 Jan 2027.
+  const xmasArt = document.documentElement.classList.contains("is-xmas") && document.querySelector(".hero-art");
+  if (xmasArt && !calm) {
+    const c = document.createElement("canvas"), g = c.getContext("2d");
+    c.className = "xmas-snow"; c.setAttribute("aria-hidden", "true"); xmasArt.appendChild(c);
+    const sprite = soft => {   // one round flake, soft for the near ones
+      const s = document.createElement("canvas"); s.width = s.height = 64;
+      const x = s.getContext("2d"), r = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+      r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(soft ? .25 : .5, "rgba(240,246,255,.85)"); r.addColorStop(1, "rgba(230,238,255,0)");
+      x.fillStyle = r; x.fillRect(0, 0, 64, 64); return s;
+    };
+    const crisp = sprite(false), blur = sprite(true);
+    const LAYERS = [   // share of flakes, radius, fall speed (px/s), opacity, sway
+      { p: .6, r: [1.2, 2.2], v: [16, 30], a: [.45, .7], w: 10 },
+      { p: .31, r: [2.4, 3.8], v: [34, 58], a: [.7, .9], w: 18 },
+      { p: .09, r: [5.5, 9], v: [72, 110], a: [.55, .8], w: 30, soft: true },
+    ];
+    const rnd = ([lo, hi]) => lo + Math.random() * (hi - lo);
+    let W = 0, H = 0, flakes = [], run = false, seen = true, last = 0;
+    const make = (L, top) => ({ L, x: Math.random() * W, y: top ? -10 : Math.random() * H, r: rnd(L.r), v: rnd(L.v), a: rnd(L.a), ph: Math.random() * 6.28, f: .4 + Math.random() * .8 });
+    const size = () => {
+      const d = Math.min(2, devicePixelRatio || 1), b = xmasArt.getBoundingClientRect();
+      W = b.width; H = b.height; c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+      const n = Math.round(Math.min(150, Math.max(45, W * H / 9000)));
+      flakes = []; LAYERS.forEach(L => { for (let i = 0; i < n * L.p; i++) flakes.push(make(L, false)); });
+    };
+    const frame = now => {
+      if (!run) return;
+      const dt = Math.min(.05, (now - (last || now)) / 1000), t = now / 1000; last = now;
+      g.clearRect(0, 0, W, H);
+      for (const k of flakes) {
+        k.y += k.v * dt; k.x += (Math.sin(t * k.f + k.ph) * k.L.w + 6) * dt;
+        if (k.y > H + 10) Object.assign(k, make(k.L, true));
+        if (k.x > W + 10) k.x = -10;
+        g.globalAlpha = k.a; const s = k.r * 2; g.drawImage(k.L.soft ? blur : crisp, k.x - k.r, k.y - k.r, s, s);
+      }
+      requestAnimationFrame(frame);
+    };
+    const go = () => { const want = seen && !document.hidden; if (want && !run) { run = true; last = 0; requestAnimationFrame(frame); } else if (!want) run = false; };
+    size(); addEventListener("resize", size);
+    document.addEventListener("visibilitychange", go);
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; go(); }).observe(xmasArt); else go();
+  }
+
   // ---------------- fireflies at the edge of the wood: a few warm lights per picture, drawn only while it is on screen
   if (!calm && "IntersectionObserver" in window) {
     const night = document.body.classList.contains("is-night");

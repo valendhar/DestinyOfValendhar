@@ -43,7 +43,7 @@ def path_page(ctx):
     rows = []
     for k, ((act, name, line, kind), (img, what)) in enumerate(zip(ACTS, STOPS)):
         extra = f'<p class="wp-line" style="margin-top:6px">{oq}{T(ctx, line)}{cq}</p>'
-        rows.append(f'<div id="act-{k}" style="scroll-margin-top:90px">'
+        rows.append(f'<div id="act-{k}" class="quest-stop" style="scroll-margin-top:90px">'
                     + feature(ctx, img, act, name, [what], flip=k % 2 == 1, extra=extra) + '</div>')
     return section(f"""
 <div class="intro" style="margin-bottom:80px">
@@ -98,13 +98,39 @@ def quest_moments(ctx):
             + ctx.gallery(shots, "gallery-3 gallery-169"))
 
 
+# where each part of the quest chain is played: (first step, place)
+QUEST_PLACES = [(1, ("Elmara", "Elmara")), (5, ("The Wolfwood", "Der Wolfwood")), (13, ("Back in Elmara", "Zurück in Elmara")),
+                (14, ("The road to Illyron", "Die Straße nach Illyron")), (17, ("Beneath the hill", "Unter dem Hügel")),
+                (18, ("Above Illyron", "Über Illyron"))]
+
+
+def quest_log(ctx):
+    """The quest chain drawn as the game's quest log: a window, the quests by place, a diamond per quest
+    (hollow for the optional one) and a box for its objective."""
+    t = ctx.t
+    starts = dict(QUEST_PLACES)
+    groups, cur = [], None
+    for k, (en, de, den, dde) in enumerate(QUESTS, 1):
+        if k in starts:
+            cur = [starts[k], []]; groups.append(cur)
+        optional = den.startswith("Optional")
+        goal = tuple((g := x.removeprefix("Optional: "))[:1].upper() + g[1:] for x in (den, dde))
+        kind = t("Optional quest", "Optionale Quest") if optional else t("Main quest", "Hauptquest")
+        cur[1].append(f'<li class="ql-quest{" is-optional" * optional}"><span class="ql-step">{k}</span>'
+                      f'<p class="ql-name"><span class="ql-kind">{kind}</span>{T(ctx, (en, de))}</p>'
+                      f'<p class="ql-goal">{T(ctx, goal)}</p></li>')
+    body = "".join(f'<section class="ql-place"><h3>{T(ctx, place)}</h3><ol>{"".join(items)}</ol></section>' for place, items in groups)
+    head = (f'<p class="ql-head"><span>{t("Quest log", "Questlog")}</span>'
+            f'<span>{t("17 main quests, 1 optional", "17 Hauptquests, 1 optionale")}</span></p>')
+    return f'<div class="quest-log">{head}<div class="ql-body">{body}</div></div>'
+
+
 def quests_page(ctx):
     t = ctx.t
-    rows = [[str(k + 1), (en, de), (den, dde)] for k, (en, de, den, dde) in enumerate(QUESTS)]
     return section(f"""
 <p class="lede" style="margin-bottom:28px">{t("Eighteen steps from the first signpost to the watchtower above Illyron. Names are working names. The quest chain is being rewritten for the new story.",
                      "Achtzehn Schritte vom ersten Wegweiser bis zum Wachturm über Illyron. Die Namen sind Arbeitstitel. Die Questreihe wird gerade für die neue Geschichte umgeschrieben.")}</p>
-{table(ctx, [("Step", "Schritt"), ("Quest", "Quest"), ("What you do", "Was du tust")], rows, "quest-table")}
+{quest_log(ctx)}
 {quest_moments(ctx)}
 <h2 style="margin-top:80px">{t("On the side", "Nebenbei")}</h2>
 {modes(ctx, [

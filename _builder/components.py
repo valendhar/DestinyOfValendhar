@@ -31,8 +31,25 @@ def tags(ctx, pairs):
 
 
 def quote(ctx, line, who):
-    oq, cq = ctx.t("“", "„"), ctx.t("”", "“")
-    return f'<blockquote class="quote"><p>{oq}{T(ctx, line)}{cq}</p><cite>{T(ctx, who)}</cite></blockquote>'
+    """A spoken line, drawn as the game's dialogue window: the speaker on a name plate, the line, the amber "next" marker.
+    site.js writes the line out once when it comes into view; without JavaScript it simply stands there."""
+    return (f'<figure class="dialog"><figcaption class="dialog-name">{T(ctx, who)}</figcaption>'
+            f'<blockquote class="dialog-line"><p>{T(ctx, line)}</p></blockquote>'
+            '<span class="dialog-next" aria-hidden="true"></span></figure>')
+
+
+def party(ctx, label, slots, cls=""):
+    """The game's party menu: a row of faces in a silver-framed window, an amber cursor on the one pointed at,
+    and below it that one's status card. slots: dicts with href, img, name, colour and rows [(label, value)].
+    Each face still links to its section; without JavaScript the row works as plain links and the card stays hidden."""
+    cells = []
+    for k, sl in enumerate(slots):
+        info = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in sl["rows"])
+        cells.append(f'<li style="--tint:{sl["colour"]}"><a href="{sl["href"]}"{' aria-current="true"' if k == 0 else ""}>'
+                     f'{ctx.figure(sl["img"], alt="", link=False)}<b>{sl["name"]}</b></a>'
+                     f'<div class="party-info" hidden><p class="party-card-name">{sl["name"]}</p><dl>{info}</dl></div></li>')
+    return (f'<nav class="party {cls}" aria-label="{label}"><ul class="party-row">{"".join(cells)}</ul>'
+            '<span class="party-cursor" aria-hidden="true"></span><div class="party-card" aria-hidden="true"></div></nav>')
 
 
 def loops(ctx, rows, cls=""):

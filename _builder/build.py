@@ -22,6 +22,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from off_site import OFF_SITE  # noqa: E402
+from held_for_release import held  # noqa: E402
 from site_map import MENU, NAV, PAGE_PIC, all_paths  # noqa: E402
 
 OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE.parent
@@ -127,6 +128,10 @@ UI = {
     "prev": ("Previous", "Zurück"),
     "next": ("Next", "Weiter"),
     "next_page": ("Next page", "Nächste Seite"),
+    "found": ("You have found {n} of {total} places in Valendhar.", "Du hast {n} von {total} Orten in Valendhar gefunden."),
+    "found_next": ("Not yet visited:", "Noch nicht besucht:"),
+    "found_all": ("You have seen every page. Thank you for travelling with us.", "Du hast jede Seite gesehen. Danke, dass du mit uns gereist bist."),
+    "found_label": ("Places found", "Gefundene Orte"),
     "prev_page": ("Previous page: {}", "Vorherige Seite: {}"),
     "start_over": ("Back to the front page", "Zurück zur Startseite"),
     "sound": ("Sound", "Ton"),
@@ -342,7 +347,22 @@ def _stamp_job(job):
         stamp(thumb)
 
 
+def _published():
+    """The web copies already on the live site (in the last commit), for held(): those stay, new ones do not appear."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "ls-files", "assets/img/full"], cwd=HERE.parent, capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return set()
+    return {Path(x).stem.upper() for x in out.split()}
+
+
+PUBLISHED = set()
+
+
 def process_images():
+    if held("X") or os.environ.get("VD_PUBLISH_HOLD") == "1":
+        PUBLISHED.update(_published())
     (IMG_OUT / "full").mkdir(parents=True, exist_ok=True)
     (IMG_OUT / "thumb").mkdir(parents=True, exist_ok=True)
     # One source per image id: a later folder in SOURCES wins, so the transparent web copies in originals (made by
@@ -353,8 +373,8 @@ def process_images():
             continue  # the CC5 base-body templates are working references for the prompts, not site pictures  # the material library stays off the site (2026-11-11): no web copy, so nothing is published
         if any(d in src.parents for d in MODERN_SHEETS) and not modern_sheet_wanted(src):
             continue
-        if (src.stem.startswith("FACE-") and src.stem[5:] in UNDECIDED) or src.stem.strip().upper() in OFF_SITE:
-            continue
+        if (src.stem.startswith("FACE-") and src.stem[5:] in UNDECIDED) or src.stem.strip().upper() in OFF_SITE or held(src.stem.strip()):
+            continue   # held(): only while publishing, a picture not yet released keeps its live web copy or none
         if src.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
             chosen[src.stem.strip().upper()] = src  # a stray space before the extension happens when saving
     jobs = []
@@ -411,7 +431,7 @@ def process_images():
     # Images already converted in an earlier build (originals not kept in the repo)
     for full in sorted((IMG_OUT / "full").glob("*.webp")):
         img_id = full.stem.upper()
-        if img_id in HELD_BACK or img_id in OFF_SITE:
+        if img_id in HELD_BACK or img_id in OFF_SITE or (held(img_id) and img_id not in PUBLISHED):
             continue
         thumb = IMG_OUT / "thumb" / full.name
         if img_id in IMAGES or not thumb.exists():
@@ -486,7 +506,8 @@ class Ctx:
             if link:
                 tag = (f'<a class="lb" href="{self.img_src(img_id, "full", swap=False)}" '
                        f'data-caption="{esc(caption or "")}">{tag}</a>')
-            return f'<figure class="fig {cls}">{tag}{cap}</figure>'
+            shape = " is-tall" if m["th"] > m["tw"] * 1.05 else " is-wide" if m["tw"] > m["th"] * 1.6 else ""   # lets a frame show the whole picture
+            return f'<figure class="fig {cls}{shape}">{tag}{cap}</figure>'
         return (
             f'<figure class="fig ph {cls}"><div class="ph-box" role="img" aria-label="{esc(alt)}">'
             f'<span class="ph-id">{img_id}</span><span class="ph-note">{note or self.ui("image_coming")}</span></div>{cap}</figure>'
@@ -527,7 +548,7 @@ def nav_html(ctx):
         cur = ' aria-current="page"' if path == current else ""
         pic = page_pic(ctx, path)
         img = f'<img src="{pic}" alt="" loading="lazy" decoding="async">' if pic else ""
-        return f'<li><a href="{ctx.url(path)}"{cur}><span class="m-pic">{img}</span><span class="m-name">{esc(tr(label, ctx.lang))}</span></a></li>'
+        return f'<li><a href="{ctx.url(path)}" data-place="{path}"{cur}><span class="m-pic">{img}</span><span class="m-name">{esc(tr(label, ctx.lang))}</span></a></li>'
 
     items = f'<li class="nav-item nav-home"><a href="{ctx.url("index.html")}"{" aria-current=\"page\"" if current == "index.html" else ""}>{ctx.ui("home")}</a></li>'
     for i, (label, path, groups) in enumerate(MENU):
@@ -593,9 +614,20 @@ def pager(ctx):
             f'<span class="onward-text wrap"><span class="onward-label">{ctx.ui("next_page")}</span><span class="onward-name">{n_name}</span></span></a>{wood_edge()}</nav>')
 
 
+def found_box(ctx):
+    """Discovered places: the visitor's browser remembers which pages they opened (only there, nothing is sent anywhere).
+    site.js fills in the count, lights one diamond per page found and names one page not yet visited."""
+    places = all_paths()
+    data = esc(json.dumps([[p, ctx.url(p), tr(trail[-1] if not (len(trail) > 1 and p.endswith("index.html")) else trail[0], ctx.lang)]
+                           for p, trail in places], ensure_ascii=False))
+    return (f'<div class="found wrap" hidden data-place="{ctx.path}" data-places="{data}" data-text="{esc(ctx.ui("found"))}" '
+            f'data-next="{esc(ctx.ui("found_next"))}" data-all="{esc(ctx.ui("found_all"))}">'
+            f'<p class="found-text" aria-live="polite"></p><ol class="found-row" aria-label="{esc(ctx.ui("found_label"))}"></ol></div>')
+
+
 def footer(ctx):
     return f"""
-<footer class="site-footer">
+<footer class="site-footer">{found_box(ctx)}
   <div class="wrap foot">
     <div>
       <p class="foot-title">{esc(SITE_TITLE)}</p>

@@ -1,5 +1,5 @@
 """Characters: the people of Elmara, and the creatures of the Wolfwood."""
-from components import T, catalog, quote, section, tags
+from components import T, catalog, party, quote, section, tags
 import nature_data
 from people_data import DE_NAME, GROUPS
 
@@ -92,8 +92,10 @@ def people(ctx):
   <div class="person-text"><h2>{T(ctx, name)}</h2><p class="person-role">{T(ctx, role)}</p>
   {quote(ctx, line, name)}<p class="big">{T(ctx, text)}</p>{tags(ctx, [where])}
   <div class="person-extra">{ctx.figure("ACT-" + img, caption=T(ctx, name), alt=T(ctx, name), show_caption=False) if ctx.has("ACT-" + img) else ""}</div></div></article>""")
-    names = "".join(f'<li><a href="#{i[3:].lower()}">{ctx.figure("FACE-" + FACE.get(i, i[3:]), alt="", link=False)}<b>{T(ctx, n)}</b></a></li>'
-                    for i, n, *_ in PEOPLE if ctx.has("FACE-" + FACE.get(i, i[3:])))
+    names = party(ctx, t("The people of Elmara", "Die Leute von Elmara"), [
+        dict(href=f"#{i[3:].lower()}", img="FACE-" + FACE.get(i, i[3:]), name=T(ctx, n), colour=COLOUR[i],
+             rows=[(t("Who", "Wer"), T(ctx, r)), (t("Where you meet them", "Wo du sie triffst"), T(ctx, w))])
+        for i, n, r, w, *_ in PEOPLE if ctx.has("FACE-" + FACE.get(i, i[3:]))], "party-people")
     town = ""
     for (key, title), intro, folk in GROUPS:
         cells = "".join(f'<li>{whole(ctx, i, DE_NAME.get(n, n) if ctx.lang == "de" else n, T(ctx, r))}</li>'
@@ -102,7 +104,7 @@ def people(ctx):
     return section(f"""
 <p class="lede">{t("Short, grounded and a little dry: the people who run Elmara and send you out of it.",
                    "Kurz, bodenständig und ein wenig trocken: die Leute, die Elmara am Laufen halten und dich hinausschicken.")}</p>
-<ul class="faces faces-nav">{names}</ul>
+{names}
 {"".join(rows)}""") + f"""<section class="folk"><div class="wrap section">
 <h2 class="folk-title">{t("And everyone else you pass in the street", "Und alle anderen, an denen du auf der Straße vorbeigehst")}</h2>
 <p class="lede">{t("Click a face to see the whole person.", "Klick auf ein Gesicht, um die ganze Person zu sehen.")}</p>

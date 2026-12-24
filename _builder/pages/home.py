@@ -45,6 +45,29 @@ def _T(ctx, v):
     return ctx.t(*v) if isinstance(v, (tuple, list)) else v
 
 
+
+# ---- Christmas 2026: from 24 December 2026 to 6 January 2027 the hero shows the Christmas picture with falling snow.
+# The visitor's own date decides; outside these days, or without JavaScript, the front page stays as it is.
+# Remove this block, its CSS (.is-xmas) and the snow in site.js after 6 January 2027.
+# Test in the preview with ?season=xmas or ?season=off.
+XMAS_ID = "XMAS-2026"
+
+
+def _xmas(ctx, t):
+    if not ctx.has(XMAS_ID):
+        return ""
+    alt = t("Christmas night on the snowy market square of Elmara: Lyvara with her staff, Joren with two steaming mugs and Liora "
+            "with a lantern stand before the lit Christmas tree, under a carved board that says Merry Christmas.",
+            "Weihnachtsnacht auf dem verschneiten Marktplatz von Elmara: Lyvara mit ihrem Stab, Joren mit zwei dampfenden Bechern und "
+            "Liora mit einer Laterne stehen vor dem leuchtenden Weihnachtsbaum, unter einer geschnitzten Tafel mit den Worten Merry Christmas.")
+    src = ctx.img_src(XMAS_ID, "full")
+    return ("<script>(function(){var q=/[?&]season=(xmas|off)/.exec(location.search),n=new Date(),"
+            "d=n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate(),"
+            "on=q?q[1]==='xmas':(d>=20261224&&d<=20270106);if(!on)return;"
+            "var i=document.currentScript.previousElementSibling;"
+            f'document.documentElement.classList.add("is-xmas");i.src="{src}";i.alt="{alt}";'
+            "})()</script>")
+
 def body(ctx):
     u, t = ctx.url, ctx.t
 
@@ -118,6 +141,7 @@ def body(ctx):
         # The logo is its own transparent layer over the painting's calm sky, so it stays sharp at every size.
         hero_cls = "hero hero-has-art"
         hero_art = (f'<div class="hero-stage"><div class="hero-art"><img class="hero-painting" src="{ctx.img_src(key, "full")}" alt="{alt}" fetchpriority="high">'
+                    + _xmas(ctx, t)
                     + (f'<h1 class="hero-logo"><img src="{ctx.img_src("TITLE-LOGO", "full")}" alt="Destiny of Valendhar" fetchpriority="high">'
                        f'<img class="logo-light" src="{ctx.asset("assets/img/site/logo-light.webp")}" alt=""></h1>'
                        if ctx.has("TITLE-LOGO") else

@@ -1,5 +1,5 @@
 """The Game: overview, combat, the four jobs, town life."""
-from components import back, facts, feature, loops, modes, quote, section, table, tags
+from components import back, facts, feature, loops, modes, party, quote, section, table, tags
 
 
 def overview(ctx):
@@ -199,6 +199,15 @@ def jobs(ctx):
                 f'{tags(ctx, [trainer, banner])}')
         out.append(f'<div id="{key}" class="job-{key}" style="scroll-margin-top:90px">'
                    + feature(ctx, img, None, name, body, flip=k % 2 == 1, extra=extra) + job_action(ctx, key) + '</div>')
+    # the party menu: one slot per job, the women's portraits (the men's stand in until those exist)
+    tints = {"paladin": "#8E2B34", "ranger": "#28593B", "whitemage": "#7C5A20", "elementalist": "#35397E"}
+    slots = []
+    for key, img, name, role, trainer, banner, *_ in JOB_DETAILS:
+        pic = next((x for x in (f"PORTRAIT-{key.upper()}-F", f"PORTRAIT-{key.upper()}-M") if ctx.has(x)), None)
+        if pic:
+            slots.append(dict(href=f"#{key}", img=pic, name=t(*name), colour=tints[key],
+                              rows=[(t("Role", "Rolle"), t(*role)), (t("Trainer", "Ausbilder"), t(*trainer)), (t("Colours", "Farben"), t(*banner))]))
+    menu = party(ctx, t("The four jobs", "Die vier Jobs"), slots, "party-jobs") if len(slots) == 4 else ""
     # The two line-ups appear once both images exist, so the page never shows a placeholder for them.
     line_ups = ""
     if ctx.has("PC-GROUP-M") and ctx.has("PC-GROUP-F"):
@@ -218,7 +227,7 @@ def jobs(ctx):
     return section(f"""
 <p class="lede" style="margin-bottom:56px">{t("The eight heroes on this page, four women and four men, are the characters you choose from in the character creator. Your character can learn all four jobs, switch between them and level each one separately. Different races to choose from will come later. Ability names are working names and will change as the jobs are tuned.",
                        "Die acht Helden auf dieser Seite, vier Frauen und vier Männer, sind die Figuren, aus denen du im Charakter-Editor wählst. Deine Figur kann alle vier Jobs lernen, zwischen ihnen wechseln und jeden für sich leveln. Später kommen verschiedene Völker zur Auswahl dazu. Die Namen der Fähigkeiten sind Arbeitstitel und ändern sich, während die Jobs abgestimmt werden.")}</p>
-{line_ups}{portraits}{"".join(out)}""")
+{menu}{line_ups}{portraits}{"".join(out)}""")
 
 
 LIFE = [
