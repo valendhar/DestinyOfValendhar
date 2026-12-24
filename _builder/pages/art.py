@@ -33,14 +33,14 @@ def key_art(ctx):
     ("KA-05", t("Wolves at the forest edge", "Wölfe am Waldrand")),
     ("KA-06", t("Inside the Wolfwood", "Im Wolfwood")),
     ("KA-07", t("The wolf den", "Der Wolfsbau")),
-    ("KA-08", t("Hayn at night", "Hayn bei Nacht")),
+    ("KA-08", t("Elmara at night", "Elmara bei Nacht")),
     ("VL-02", t("The alarm bell at dusk", "Die Alarmglocke in der Dämmerung")),
     ("KA-09", t("Misty dawn at the mill pond", "Nebliger Morgen am Mühlteich")),
 ], "gallery-2")}
 <h2 id="looks" style="margin-top:96px">{t("How the look changed", "Wie sich der Stil verändert hat")}</h2>
 <p class="lede">{t("Valendhar began as a painted, half-realistic world. Pull the slider to see the same places in their first look and in the new one.",
                    "Valendhar begann als gemalte, halbrealistische Welt. Zieh am Regler und sieh dieselben Orte im ersten und im neuen Stil.")}</p>
-<div class="compares">{compare(ctx, "OLD-ACT-BE-01", "ACT-BE-01", ("Hayn from the air", "Hayn aus der Luft"))}
+<div class="compares">{compare(ctx, "OLD-ACT-BE-01", "ACT-BE-01", ("Elmara from the air", "Elmara aus der Luft"))}
 {compare(ctx, "OLD-ACT-KA-01", "ACT-KA-01", ("The main street", "Die Hauptgasse"))}</div>""")
 
 
@@ -103,7 +103,7 @@ def media(ctx):
 PAGES = {
     "art/index.html": dict(
         title=("Key Art", "Key Art"), kicker=("Art", "Kunst"),
-        lede=("Painted concept art for Hayn and the Wolfwood.", "Gemalte Konzeptkunst für Hayn und den Wolfwood."),
+        lede=("Painted concept art for Elmara and the Wolfwood.", "Gemalte Konzeptkunst für Elmara und den Wolfwood."),
         banner="KA-08", body=key_art),
     "art/views.html": dict(
         title=("Views", "Ansichten"), kicker=("Art", "Kunst"),

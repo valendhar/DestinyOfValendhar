@@ -21,6 +21,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from off_site import OFF_SITE  # noqa: E402
 from site_map import MENU, NAV, PAGE_PIC, all_paths  # noqa: E402
 
 OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE.parent
@@ -31,12 +32,12 @@ ORIGINALS = HERE / "images" / "originals"
 MODERN = HERE.parent / "_Docs" / "ModernAnime" / "site" / "originals"
 MODERN_SHEETS = [HERE.parent / "_Docs" / "ModernAnime" / "sheets" / d for d in ("animals", "creatures", "people", "players", "plants", "props", "buildings")]
 MAIN_CAST = ("ROLAND", "JOST", "BRON", "HAGEN", "MIRA", "ELWYN", "HERMANN", "ELFRIEDE", "CLOTILDE", "LYVARA", "LENI", "THEODOR", "PHILIPPA", "RUNA", "NIVRI", "SAELIN")
-# not decided yet by the user: does Hayn have a mayor, what do people believe, is there vael amber in town
 # drawn before the grown-up look was settled (2026-12-23): toy-like, waiting for a new version
 HELD_BACK = ("NEW-G20-1", "NEW-G20-2", "NEW-G22-1", "NEW-G22-2", "NEW-G23-2", "NEW-G24-2", "NEW-G39-1")
 # houses still in the bright first anime look (to be redrawn): calmed down on the page so they sit beside the new ones
 TOO_BRIGHT = {f"BL-{n}" for n in list(range(13, 22)) + list(range(23, 29)) + [30, 31, 32]}
-UNDECIDED = ("MAYOR", "CHAPLAIN", "SEXTON", "AMBER-ASSAYER")
+# Keeper Ambrose waits for a new picture: his old one wears a cross
+UNDECIDED = ("CHAPLAIN",)
 
 
 def modern_sheet_wanted(src):
@@ -57,7 +58,7 @@ OFF_SITE_SHEETS = [HERE / "images" / "sheets" / "kit", HERE / "images" / "sheets
 IMG_OUT = OUT / "assets" / "img"
 
 SITE_TITLE = "Destiny of Valendhar"
-SITE_TAGLINE = "A forest town, a wood that has grown bold, and the road to Frankfurt."
+SITE_TAGLINE = "Three friends, one piece of amber, and a hill that should have stayed shut."
 AUTHOR = "Mike Stevanovic"
 COPYRIGHT = "Mike Stevanovic"
 YEAR = "2026"
@@ -152,8 +153,8 @@ UI = {
     "stub_prep": ("In preparation", "In Vorbereitung"),
     "stub_text": ("This page is being written. Check back soon.",
                   "Diese Seite entsteht gerade. Schau bald wieder vorbei."),
-    "tagline": ("A forest town, a wood that has grown bold, and the road to Frankfurt.",
-                "Eine Waldstadt, ein Wald, der kühn geworden ist, und die Straße nach Frankfurt."),
+    "tagline": ("Three friends, one piece of amber, and a hill that should have stayed shut.",
+                "Drei Freunde, ein Stück Bernstein und ein Hügel, der besser zu geblieben wäre."),
 }
 
 
@@ -352,7 +353,7 @@ def process_images():
             continue  # the CC5 base-body templates are working references for the prompts, not site pictures  # the material library stays off the site (2026-11-11): no web copy, so nothing is published
         if any(d in src.parents for d in MODERN_SHEETS) and not modern_sheet_wanted(src):
             continue
-        if src.stem.startswith("FACE-") and src.stem[5:] in UNDECIDED:
+        if (src.stem.startswith("FACE-") and src.stem[5:] in UNDECIDED) or src.stem.strip().upper() in OFF_SITE:
             continue
         if src.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
             chosen[src.stem.strip().upper()] = src  # a stray space before the extension happens when saving
@@ -410,7 +411,7 @@ def process_images():
     # Images already converted in an earlier build (originals not kept in the repo)
     for full in sorted((IMG_OUT / "full").glob("*.webp")):
         img_id = full.stem.upper()
-        if img_id in HELD_BACK:
+        if img_id in HELD_BACK or img_id in OFF_SITE:
             continue
         thumb = IMG_OUT / "thumb" / full.name
         if img_id in IMAGES or not thumb.exists():
@@ -585,7 +586,9 @@ def pager(ctx):
         n_name = esc(tr(n_trail[0], ctx.lang))
     pic = page_pic(ctx, n_path)
     back = (f'<p class="pager-prev wrap"><a href="{ctx.url(prev_[0])}">{esc(ctx.ui("prev_page", tr(prev_[1][-1], ctx.lang)))}</a></p>' if prev_ else "")
-    img = f'<img src="{pic.replace("/thumb/", "/full/")}" alt="" loading="lazy" decoding="async">' if pic else ""
+    # the strip is flatter than the banner, so the lamp keeper needs the top of her picture to keep her head
+    focus = ' style="object-position:50% 5%"' if "/STORY-LAMPS." in pic else ""
+    img = f'<img src="{pic.replace("/thumb/", "/full/")}" alt="" loading="lazy" decoding="async"{focus}>' if pic else ""
     return (f'{back}<nav class="onward" aria-label="{ctx.ui("next_page")}"><a href="{ctx.url(n_path)}">{img}'
             f'<span class="onward-text wrap"><span class="onward-label">{ctx.ui("next_page")}</span><span class="onward-name">{n_name}</span></span></a>{wood_edge()}</nav>')
 
@@ -620,7 +623,7 @@ TAB_SHORT = {
     "concept/buildings.html": ("Buildings", "Gebäude"), "concept/props.html": ("Props", "Requisiten"),
     "concept/wolfwood.html": ("Wolfwood", "Wolfwood"),
     "concept/gear.html": ("Gear", "Ausrüstung"),
-    "game/index.html": ("Overview", "Überblick"), "journey/index.html": ("Portal to Watchtower", "Portal zur Warte"),
+    "game/index.html": ("Overview", "Überblick"), "journey/index.html": ("Portal to Watchtower", "Portal zum Wachturm"),
 }
 
 
@@ -651,7 +654,7 @@ def crumbs(ctx, trail):
 
 
 # Where a page banner's wide strip sits in its picture, for pictures whose people would lose their heads in a centred crop.
-BANNER_FOCUS = {"GAME-BANNER": "center 22%", "JOBS-BANNER": "center 30%", "TOWNLIFE-BANNER": "center 22%", "PEOPLE-BANNER": "center 18%", "CREATURES-BANNER": "center 35%", "JOURNEY-BANNER": "center 45%", "WORLD-BANNER": "center 30%", "HAYN-BANNER": "center 35%", "ALPHA-2": "center 0%", "CO-02": "center 55%", "SD-01": "center 30%", "SD-03": "center 25%"}
+BANNER_FOCUS = {"STORY-LAMPS": "center 12%", "GAME-BANNER": "center 22%", "JOBS-BANNER": "center 30%", "TOWNLIFE-BANNER": "center 22%", "PEOPLE-BANNER": "center 18%", "CREATURES-BANNER": "center 35%", "JOURNEY-BANNER": "center 45%", "WORLD-BANNER": "center 30%", "HAYN-BANNER": "center 35%", "ALPHA-2": "center 0%", "CO-02": "center 55%", "SD-01": "center 30%", "SD-03": "center 25%"}
 
 
 def first_uploaded(ids):
@@ -781,7 +784,7 @@ def stub(title):
     return dict(title=title, body=body, kicker=UI["stub_kicker"])
 
 
-MOVED = {"world/timberwatch.html": "world/hayn.html", "world/three-oaks.html": "world/hayn.html", "game/village-life.html": "game/town-life.html",
+MOVED = {"world/hayn.html": "world/elmara.html", "world/three-oaks.html": "world/elmara.html", "world/timberwatch.html": "world/elmara.html", "game/village-life.html": "game/town-life.html",
          "devlog/bootcamp.html": "devlog/gameplay.html"}
 
 
@@ -807,13 +810,11 @@ def main():
             target.parent.mkdir(parents=True, exist_ok=True)
             html_out = page_shell(ctx, page, trail)
             if lang == "de":
-                # German names (the user's choice, 2026-11-08): the forest Three-Oaks is the Dreieich, the Wolfwood the Wolfsforst.
-                html_out = html_out.replace("Three-Oaks", "Dreieich").replace("Wolfwoods", "Wolfsforsts").replace("Wolfwood", "Wolfsforst")
-                # English writes "Sachsenhausen Watchtower" (decided 2026-12-10, no German words on the English pages); German says Sachsenhäuser Warte
-                html_out = html_out.replace("Sachsenhausen Watchtower", "Sachsenhäuser Warte")
+                # German names (the user's choice, 2026-11-08): the Wolfwood is the Wolfsforst.
+                html_out = html_out.replace("Wolfwoods", "Wolfsforsts").replace("Wolfwood", "Wolfsforst")
             target.write_text(html_out, encoding="utf-8")
             built += 1
-    # Pages that moved when Timberwatch became Three-Oaks and then Hayn: the old addresses forward, so shared links keep working.
+    # Pages that moved when the town was renamed (its older names are the file names in MOVED): the old addresses forward, so shared links keep working.
     for old, new in MOVED.items():
         for lang in LANGS:
             target = OUT / (PREFIX[lang] + old)

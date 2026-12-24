@@ -32,8 +32,8 @@ STOPS = [
                "Begleite einen Händlerkarren aus dem Nordtor und wehre dann zwei Wellen von Angreifern ab.")),
     (("DG-02", "DG-01"), ("A wounded scout warns you about the hill. The dead in its halls, three mini bosses, a two-phase boss, and a way back out to the road.",
                "Ein verwundeter Kundschafter warnt dich vor dem Hügel. Die Toten in seinen Hallen, drei Zwischenbosse, ein Boss mit zwei Phasen und ein Weg zurück zur Straße.")),
-    ("ACT-WARTE-ARRIVAL", ("Follow the last stretch of road up to the Sachsenhausen Watchtower, where Frankfurt lies below and the vertical slice ends.",
-                 "Folge dem letzten Stück Straße hinauf zur Sachsenhäuser Warte, unter der Frankfurt liegt und wo die Vertical Slice endet.")),
+    ("ACT-WARTE-ARRIVAL", ("Follow the last stretch of road up to the Southbank Watchtower, where Illyron lies below and the vertical slice ends.",
+                 "Folge dem letzten Stück Straße hinauf zum Wachturm am Südufer, wo Illyron unter dir liegt und die Vertical Slice endet.")),
 ]
 
 
@@ -67,18 +67,18 @@ QUESTS = [
     ("First Lessons", "Erste Lektionen", "Train with your guild master and beat the sparring dummy.", "Trainiere bei deinem Gildenmeister und besiege die Übungspuppe."),
     ("Field Supplies", "Vorräte vom Feld", "Gather six Silverleaf at the forest edge for Mira.", "Sammle sechs Silberblatt am Waldrand für Mira."),
     ("Cull the Pack", "Dünn das Rudel aus", "Defeat six grey wolves in the Wolfwood.", "Besiege sechs graue Wölfe im Wolfwood."),
-    ("Pelts for the Smith", "Felle für den Schmied", "Bring Hermann five wolf pelts.", "Bring Hermann fünf Wolfsfelle."),
+    ("Pelts for the Smith", "Felle für den Schmied", "Bring Harlan five wolf pelts.", "Bring Harlan fünf Wolfsfelle."),
     ("Gear Up", "Ausrüsten", "Craft Wolfhide Bracers and equip a forged weapon.", "Stell Wolfsleder-Armschienen her und rüste eine geschmiedete Waffe aus."),
     ("Bitter Remedy", "Bittere Arznei", "Brew three Healing Draughts at Mira's table.", "Braue drei Heiltränke an Miras Tisch."),
     ("The Old Watchtower", "Der alte Wachturm", "Find the scout's satchel at the ruined tower.", "Finde die Tasche des Kundschafters am verfallenen Turm."),
     ("Darker Woods", "Dunklere Wälder", "Defeat four dark wolves in the spruce wood.", "Besiege vier dunkle Wölfe im Fichtenwald."),
     ("The Alpha", "Der Alpha", "Enter the wolf den and defeat the Alpha.", "Betritt den Wolfsbau und besiege den Alpha."),
     ("Rest at the Wolf's Rest", "Einkehr in der Wolfsrast", "Set your return point at the inn and eat.", "Leg im Gasthaus deinen Rückkehrpunkt fest und iss."),
-    ("Road to Frankfurt", "Straße nach Frankfurt", "Escort the merchant's cart from the North Gate.", "Begleite den Händlerkarren vom Nordtor."),
+    ("Road to Illyron", "Straße nach Illyron", "Escort the merchant's cart from the North Gate.", "Begleite den Händlerkarren vom Nordtor."),
     ("Ambush!", "Hinterhalt!", "Defend the cart through two waves.", "Verteidige den Karren gegen zwei Wellen."),
     ("The Wounded Scout", "Der verwundete Kundschafter", "Optional: help the scout and hear his warning.", "Optional: Hilf dem Kundschafter und hör dir seine Warnung an."),
     ("Beneath the Hill", "Unter dem Hügel", "Clear the dungeon and defeat its boss.", "Säubere das Verlies und besiege seinen Boss."),
-    ("The Sachsenhausen Watchtower", "Die Sachsenhäuser Warte", "Follow the road to the watchtower above Frankfurt.", "Folge der Straße bis zur Warte über Frankfurt."),
+    ("The Southbank Watchtower", "Der Wachturm am Südufer", "Follow the road to the watchtower above Illyron.", "Folge der Straße bis zum Wachturm über Illyron."),
 ]
 
 
@@ -102,8 +102,8 @@ def quests_page(ctx):
     t = ctx.t
     rows = [[str(k + 1), (en, de), (den, dde)] for k, (en, de, den, dde) in enumerate(QUESTS)]
     return section(f"""
-<p class="lede" style="margin-bottom:28px">{t("Eighteen steps from the first signpost to the watchtower above Frankfurt. Names are working names.",
-                     "Achtzehn Schritte vom ersten Wegweiser bis zur Warte über Frankfurt. Die Namen sind Arbeitstitel.")}</p>
+<p class="lede" style="margin-bottom:28px">{t("Eighteen steps from the first signpost to the watchtower above Illyron. Names are working names. The quest chain is being rewritten for the new story.",
+                     "Achtzehn Schritte vom ersten Wegweiser bis zum Wachturm über Illyron. Die Namen sind Arbeitstitel. Die Questreihe wird gerade für die neue Geschichte umgeschrieben.")}</p>
 {table(ctx, [("Step", "Schritt"), ("Quest", "Quest"), ("What you do", "Was du tust")], rows, "quest-table")}
 {quest_moments(ctx)}
 <h2 style="margin-top:80px">{t("On the side", "Nebenbei")}</h2>
@@ -166,14 +166,14 @@ def after_alpha(ctx):
         return ""
     return '<div style="margin-top:72px">' + feature(ctx, "ALPHA-4", ("After the fight", "Nach dem Kampf"), ("The den goes quiet", "Im Bau wird es still"), [
         ("When the Alpha falls, the clearing goes still. Catch your breath, let the healer patch you up, and take its fang back to "
-         "Hayn: the town will want to hear about it.",
+         "Elmara: the town will want to hear about it.",
          "Wenn der Alpha fällt, wird es auf der Lichtung still. Komm wieder zu Atem, lass dich vom Heiler verarzten und bring seinen "
-         "Zahn nach Hayn: Die Stadt wird davon hören wollen.")], flip=True) + "</div>"
+         "Zahn nach Elmara: Die Stadt wird davon hören wollen.")], flip=True) + "</div>"
 
 
 PAGES = {
     "journey/index.html": dict(
-        title=("From Portal to Watchtower", "Vom Portal zur Warte"), kicker=("The Journey", "Die Reise"),
+        title=("From Portal to Watchtower", "Vom Portal zum Wachturm"), kicker=("The Journey", "Die Reise"),
         lede=("The whole vertical slice, stop by stop.", "Die ganze Vertical Slice, Station für Station."),
         banner=["JOURNEY-BANNER", "KA-03"], body=path_page),
     "journey/quests.html": dict(

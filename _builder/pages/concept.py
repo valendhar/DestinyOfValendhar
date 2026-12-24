@@ -11,6 +11,7 @@ from components import section
 from concept_de import NAMES, SUFFIX
 import nature_data
 import new_sheets
+from off_site import OFF_SITE
 from people_data import DE_NAME, GROUPS
 
 SHEETS = json.loads((Path(__file__).resolve().parent.parent / "concept_sheets.json").read_text(encoding="utf-8"))
@@ -20,34 +21,39 @@ SHEETS += [{"id": "DK-01b", "name": "Barrow architecture kit, mottled stone vari
 SHEETS += [{"id": "EN-06C-H", "name": "Barrow hound, head study", "number": 0, "folder": "creatures"},
            {"id": "EN-06C-P", "name": "Barrow hound, attack poses", "number": 0, "folder": "creatures"}]
 # Names the story changed after gen_order.py wrote the list (8 Dec 2026: the barrow belongs to the Wolf Vigil, not a wolf-cult).
-RENAMED = {"DK-08": "Wolf Vigil altar and relics", "BL-07": "The inn, the Wolf's Rest"}
+# 24 Dec 2026: the new names of the story, and no real places in the names of trees.
+RENAMED = {"DK-08": "Wolf Vigil altar and relics", "BL-07": "The inn, the Wolf's Rest", "BL-31": "Southbank Watchtower (slice end)", "AR-01": "Coat of arms of Elmara",
+           "FO-01": "Beech", "FO-02": "Oak", "FO-03": "Spruce"}
+PEOPLE_RENAMED = {"Hagen": "Calder", "Hermann": "Harlan"}
 NAMES["The inn, the Wolf's Rest"] = "Das Gasthaus Zur Wolfsrast"
 for e in SHEETS:
-    e["name"] = RENAMED.get(e["id"], e["name"])
+    base, comma, rest = RENAMED.get(e["id"], e["name"]).partition(", ")
+    e["name"] = PEOPLE_RENAMED.get(base, base) + comma + rest
+SHEETS = [e for e in SHEETS if e["id"] not in OFF_SITE]
 # The story's new people, made from the slice prompts (gen_slice_prompts.py), not from gen_order.py.
 SHEETS += [{"id": f"CH-{key}-{part}", "name": f"{name}, {suffix}", "number": 0, "folder": "people"}
-           for key, name in [("JOST", "Jost Hermannsohn"), ("ELFRIEDE", "Old Elfriede"), ("CLOTILDE", "Clotilde"), ("LYVARA", "Lyvara")]
+           for key, name in [("JOST", "Joren"), ("ELFRIEDE", "Old Elfrida"), ("CLOTILDE", "Clotilde"), ("LYVARA", "Lyvara")]
            for part, suffix in [("PT", "portrait"), ("FULL", "full body"), ("C1", "CC5 1: four-view character")]]
 # The recruit squad, the barrow's new dead and rooms, and the den's scorched side: slice prompts S100-S120, filed 9 Dec 2026.
 SHEETS += [{"id": f"CH-{key}-{part}", "name": f"{name}, {suffix}", "number": 0, "folder": "people"}
-           for key, name in [("RUPRECHT", "Ruprecht"), ("AGNES", "Agnes"), ("KASPAR", "Kaspar"), ("IDA", "Ida")]
+           for key, name in [("RUPRECHT", "Wystan"), ("AGNES", "Agnes"), ("KASPAR", "Fenn"), ("IDA", "Ida")]
            for part, suffix in [("PT", "portrait"), ("FULL", "full body")]]
 SHEETS += [{"id": i, "name": n, "number": 0, "folder": f} for i, n, f in [
     ("EN-06D-S", "Vigil acolyte, design sheet", "creatures"), ("EN-06E-S", "Barrow knight, design sheet", "creatures"),
-    ("EN-06F-S", "Lamp-shade, design sheet", "creatures"), ("EN-10-S", "Gerwin the Huntsman, design sheet", "creatures"),
-    ("EN-11-S", "The Bone Colossus, design sheet", "creatures"), ("EN-12-S", "Margarethe Venn, the Last Keeper, design sheet", "creatures"),
+    ("EN-06F-S", "Lamp-shade, design sheet", "creatures"), ("EN-10-S", "Garrick the Huntsman, design sheet", "creatures"),
+    ("EN-11-S", "The Bone Colossus, design sheet", "creatures"), ("EN-12-S", "Margery Venn, the Last Keeper, design sheet", "creatures"),
     ("DK-12", "The kennel court", "wolfwood"), ("DK-13", "The ledge path along the chasm", "wolfwood"),
     ("DK-14", "The chain landing", "wolfwood"), ("DK-15", "The keepers' cells", "wolfwood"),
     ("DK-16", "The lamp hall", "wolfwood"), ("DK-17", "The processional", "wolfwood"),
     ("FS-10", "Wolf den arena, the scorched side", "wolfwood")] if i not in {e["id"] for e in SHEETS}]
 # The barrow's three mini bosses in full, and their helpers: slice prompts S127-S141, filed 22 Dec 2026.
 SHEETS += [{"id": f"{key}-{part}", "name": f"{name}, {suffix}", "number": 0, "folder": "creatures"}
-           for key, name in [("EN-10", "Gerwin the Huntsman"), ("EN-11", "The Bone Colossus"), ("EN-12", "Margarethe Venn, the Last Keeper")]
+           for key, name in [("EN-10", "Garrick the Huntsman"), ("EN-11", "The Bone Colossus"), ("EN-12", "Margery Venn, the Last Keeper")]
            for part, suffix in [("T", "turnaround"), ("P", "move poses"), ("H", "head study"), ("W", "gear")]]
 SHEETS += [{"id": i, "name": f"{n}, design sheet", "number": 0, "folder": "creatures"} for i, n in [
-    ("EN-10A-S", "Gerwin's bone hound"), ("EN-11A-S", "Risen thrall"), ("EN-12A-S", "Vigil keeper")]]
+    ("EN-10A-S", "Garrick's bone hound"), ("EN-11A-S", "Risen thrall"), ("EN-12A-S", "Vigil keeper")]]
 # Four more line-ups in the Modern Anime style, December 2026
-for i, n, d in [("NP-06", "The young ones: Nivri, Saelin, Nele, Lutz and Rosalie", "Die Jungen: Nivri, Saelin, Nele, Lutz und Rosalie"),
+for i, n, d in [("NP-06", "The young ones: Nivri, Saelin, Nele, Kit and Rosalie", "Die Jungen: Nivri, Saelin, Nele, Kit und Rosalie"),
                 ("NP-07", "The recruit squad", "Der Rekrutentrupp"),
                 ("NP-08", "Seamstress, harp maker, mage and herbalist", "Schneiderin, Harfenbauer, Magier und Kräuterkundige"),
                 ("NP-09", "On the road and in the fields", "Unterwegs und auf den Feldern")]:
@@ -58,7 +64,7 @@ EXTRA = re.compile(r"-(E1|E2|D)$")
 SHOW_EN = {"CC5 1: four-view character": "model sheet"}
 MISSING_DE = set()
 
-JOBS = [("PALADIN", ("Paladin", "Paladin")), ("RANGER", ("Ranger", "Waldläufer")), ("WHITEMAGE", ("White Mage", "Weißmagier")),
+JOBS = [("PALADIN", ("Paladin", "Paladin")), ("RANGER", ("Ranger", "Ranger")), ("WHITEMAGE", ("White Mage", "Weißmagier")),
         ("ELEMENTALIST", ("Elementalist", "Elementalist"))]
 
 
@@ -166,7 +172,7 @@ def fresh(ctx, title, intro, rows):
     return fixed(ctx, title, intro, rows) if rows else ""
 
 
-HEROES = [(f"{i}-{g}", (f"{n[0]}, {s[0]}", f"{n[1]}, {s[1]}")) for i, n in [("PALADIN", ("Paladin", "Paladin")), ("ARCHER", ("Ranger", "Waldläufer")),
+HEROES = [(f"{i}-{g}", (f"{n[0]}, {s[0]}", f"{n[1]}, {s[1]}")) for i, n in [("PALADIN", ("Paladin", "Paladin")), ("ARCHER", ("Ranger", "Ranger")),
           ("WHITEMAGE", ("White Mage", "Weißmagier")), ("ELEMENTALIST", ("Elementalist", "Elementalist"))]
           for g, s in [("F", ("female", "weiblich")), ("M", ("male", "männlich"))]]
 
@@ -184,13 +190,13 @@ def heroes(ctx):
                 pick("heroes", r"-C1$")))
 
 
-CAST = [("ROLAND", "Captain Roland", "Hauptmann Roland"), ("JOST", "Jost Hermannsohn", "Jost Hermannsohn"), ("BRON", "Bron", "Bron"), ("HAGEN", "Hagen", "Hagen"),
-        ("MIRA", "Mira", "Mira"), ("ELWYN", "Elwyn", "Elwyn"), ("HERMANN", "Hermann", "Hermann"), ("ELFRIEDE", "Old Elfriede", "Die alte Elfriede"),
+CAST = [("ROLAND", "Captain Roland", "Hauptmann Roland"), ("JOST", "Joren", "Joren"), ("BRON", "Bron", "Bron"), ("HAGEN", "Calder", "Calder"),
+        ("MIRA", "Mira", "Mira"), ("ELWYN", "Elwyn", "Elwyn"), ("HERMANN", "Harlan", "Harlan"), ("ELFRIEDE", "Old Elfrida", "Die alte Elfrida"),
         ("CLOTILDE", "Clotilde", "Clotilde"), ("LYVARA", "Lyvara", "Lyvara")]
 
 
 def people(ctx):
-    out = modern(ctx, ("The main cast", "Die Hauptfiguren"), ("The people who send you out of Hayn, and take you back in.", "Die Leute, die dich aus Hayn hinausschicken und wieder aufnehmen."),
+    out = modern(ctx, ("The main cast", "Die Hauptfiguren"), ("The people who send you out of Elmara, and take you back in.", "Die Leute, die dich aus Elmara hinausschicken und wieder aufnehmen."),
                  [(i, (e, d)) for i, e, d in CAST], ("_TURNAROUND", "_EXPRESSIONS"), first=True)
     for (key, title), intro, folk in GROUPS:
         out += modern(ctx, title, intro, [(i, (n, DE_NAME.get(n, n))) for i, n, _ in folk], ("_TURNAROUND", "_EXPRESSIONS"))
@@ -205,16 +211,15 @@ BEASTS = [
     (("Beasts of the forest", "Tiere des Waldes"), None, [("BOAR", ("Wild boar", "Wildschwein")), ("BEAR", ("Brown bear", "Braunbär"))]),
     (("Road bandits", "Straßenräuber"), None, [("BANDIT-FOOTPAD", ("Footpad", "Wegelagerer")), ("BANDIT-ARCHER", ("Bandit archer", "Räuberschütze")),
                                                ("BANDIT-LEADER", ("Bandit leader", "Räuberhauptmann"))]),
-    (("Beneath the hill", "Unter dem Hügel"), ("The barrow's dead, the keepers who stayed, and the Warden who guards them.",
-                                              "Die Toten im Hügelgrab, die Hüter, die geblieben sind, und der Wächter, der über sie wacht."),
+    (("Beneath the hill", "Unter dem Hügel"), ("The barrow's dead, the keepers who stayed, and a Warden who is not who he looks like.",
+                                              "Die Toten im Hügelgrab, die Hüter, die geblieben sind, und ein Wächter, der nicht der ist, nach dem er aussieht."),
      [("SKELETON-WARRIOR", ("Skeleton warrior", "Skelettkrieger")), ("SKELETON-ARCHER", ("Skeleton archer", "Skelettschütze")), ("BARROW-HOUND", ("Barrow hound", "Grabhund")),
       ("ACOLYTE", ("Vigil acolyte", "Akolyth der Wache")), ("BARROW-KNIGHT", ("Barrow knight", "Grabritter")), ("LAMP-SHADE", ("Lamp-shade", "Lampenschatten")),
-      ("BARROW-WARDEN", ("The Barrow Warden", "Der Wächter des Hügelgrabs")), ("WARDEN-SPIRIT", ("The Warden's second breath", "Der zweite Atem des Wächters")),
-      ("WOLFRAM", ("Sir Wolfram in life", "Sir Wolfram zu Lebzeiten"))]),
+      ("BARROW-WARDEN", ("The Barrow Warden", "Der Hügelgrabwächter")), ("WARDEN-SPIRIT", ("The Warden's second breath", "Der zweite Atem des Wächters"))]),
     (("The mini bosses of the barrow", "Die Zwischenbosse des Hügelgrabs"), ("Each one stands beside its helper.", "Jeder steht neben seinem Helfer."),
-     [("GERWIN", ("Gerwin the Huntsman", "Gerwin der Jäger")), ("GERWINS-HOUND", ("Gerwin's bone hound", "Gerwins Knochenhund")), ("BONE-COLOSSUS", ("The Bone Colossus", "Der Knochenkoloss")),
-      ("THRALL", ("Risen thrall", "Auferstandener Knecht")), ("MARGARETHE", ("Margarethe Venn", "Margarethe Venn")), ("VIGIL-KEEPER", ("Vigil keeper", "Hüter der Wache"))]),
-    (("Dog and cat", "Hund und Katze"), ("Zausel and Minka, who run the town.", "Zausel und Minka, denen die Stadt gehört."), [("DOG", ("Zausel", "Zausel")), ("CAT", ("Minka", "Minka"))]),
+     [("GERWIN", ("Garrick the Huntsman", "Garrick der Jäger")), ("GERWINS-HOUND", ("Garrick's bone hound", "Garricks Knochenhund")), ("BONE-COLOSSUS", ("The Bone Colossus", "Der Knochenkoloss")),
+      ("THRALL", ("Risen thrall", "Auferstandener Knecht")), ("MARGARETHE", ("Margery Venn", "Margery Venn")), ("VIGIL-KEEPER", ("Vigil keeper", "Hüter der Wache"))]),
+    (("Dog and cat", "Hund und Katze"), ("Tousle and Minka, who run the town.", "Tousle und Minka, denen die Stadt gehört."), [("DOG", ("Tousle", "Tousle")), ("CAT", ("Minka", "Minka"))]),
 ]
 
 
@@ -222,14 +227,14 @@ def creatures(ctx):
     return section("".join(modern(ctx, t, i, rows, first=not k) for k, (t, i, rows) in enumerate(BEASTS))
                    + block(ctx, ("Animals of the wood", "Tiere im Wald"), None, pick("creatures", r"^CR-(0[4-7]|09|10)"))
                    + block(ctx, ("Farm animals", "Hoftiere"), None, pick("creatures", r"^AN-(?!06)"))
-                   + fresh(ctx, ("More animals", "Weitere Tiere"), ("Everything that hops, swims and flies around Hayn.", "Alles, was rund um Hayn hüpft, schwimmt und fliegt."), new_sheets.rows(new_sheets.ANIMALS))
+                   + fresh(ctx, ("More animals", "Weitere Tiere"), ("Everything that hops, swims and flies around Elmara.", "Alles, was rund um Elmara hüpft, schwimmt und fliegt."), new_sheets.rows(new_sheets.ANIMALS))
                    + fresh(ctx, ("Spirits and small wonders", "Geister und kleine Wunder"), None, [(i, n) for i, n, _ in nature_data.SPIRITS]))
 
 
 def buildings(ctx):
     return section(
-        block(ctx, ("Landmarks and houses", "Wahrzeichen und Häuser"), ("Each building of Hayn, with straight elevations and construction details "
-                                                                         "for the larger ones.", "Jedes Gebäude von Hayn, für die größeren mit geraden "
+        block(ctx, ("Landmarks and houses", "Wahrzeichen und Häuser"), ("Each building of Elmara, with straight elevations and construction details "
+                                                                         "for the larger ones.", "Jedes Gebäude von Elmara, für die größeren mit geraden "
                                                                          "Ansichten und Baudetails."), pick("buildings", r"^BL-"), first=True)
         + block(ctx, ("Bridges and signposts", "Brücken und Wegweiser"), None, pick("buildings", r"^ST-"))
         + fresh(ctx, ("New houses", "Neue Häuser"), ("Homes and workshops for everyone who moved in lately.", "Häuser und Werkstätten für alle, die zuletzt eingezogen sind."), new_sheets.houses())
@@ -331,7 +336,7 @@ def gear(ctx):
 
 SUB = [
     ("concept/heroes.html", ("Heroes", "Helden"), "FULL_PALADIN_F", heroes, "heroes"),
-    ("concept/people.html", ("People of Hayn", "Die Leute von Hayn"), "LENI_TURNAROUND", people, "people"),
+    ("concept/people.html", ("People of Elmara", "Die Leute von Elmara"), "LENI_TURNAROUND", people, "people"),
     ("concept/creatures.html", ("Creatures & Enemies", "Kreaturen & Gegner"), "ALPHA_TURNAROUND", creatures, "creatures"),
     ("concept/buildings.html", ("Buildings & Landmarks", "Gebäude & Wahrzeichen"), "BL-06", buildings, "buildings"),
     ("concept/props.html", ("Props & Interiors", "Requisiten & Innenräume"), None, props, "props"),
@@ -340,13 +345,13 @@ SUB = [
 ]
 LEDE = {
     "heroes": ("The four jobs, each as a man and a woman.", "Die vier Jobs, jeweils als Mann und als Frau."),
-    "people": ("The townsfolk of Hayn.", "Die Leute von Hayn."),
+    "people": ("The townsfolk of Elmara.", "Die Leute von Elmara."),
     "creatures": ("Everything that hunts in the Wolfwood, waits on the road or sleeps beneath the hill.",
                   "Alles, was im Wolfwood jagt, an der Straße lauert oder unter dem Hügel schläft."),
     "buildings": ("The town, building by building.", "Die Stadt, Haus für Haus."),
     "props": ("What fills the streets, the workshops and the rooms.", "Was die Gassen, Werkstätten und Zimmer füllt."),
     "wolfwood": ("The forest, its stones and the barrow beneath the hill.", "Der Wald, seine Steine und das Hügelgrab unter dem Hügel."),
-    "kit": ("The reusable pieces every building in Hayn is made from.", "Die wiederverwendbaren Teile, aus denen jedes Gebäude in Hayn besteht."),
+    "kit": ("The reusable pieces every building in Elmara is made from.", "Die wiederverwendbaren Teile, aus denen jedes Gebäude in Elmara besteht."),
     "historical": ("Historical details, rebuilt piece by piece.", "Historische Details, Stück für Stück nachgebaut."),
     "gear": ("Outfits for the cosmetic wardrobe.", "Kleidung für die kosmetische Garderobe."),
 }

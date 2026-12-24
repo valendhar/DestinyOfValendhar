@@ -24,7 +24,24 @@ assets/img/*/NEW-G23-2.webp
 assets/img/*/NEW-G24-2.webp
 assets/img/*/NEW-G39-1.webp
 assets/img/*/NP-10.webp
-assets/img/*/FACE-MAYOR.webp
 assets/img/*/FACE-CHAPLAIN.webp
-assets/img/*/FACE-SEXTON.webp
-assets/img/*/FACE-AMBER-ASSAYER.webp
+
+# Off the site since the new story (24 Dec 2026), see _builder/off_site.py
+assets/img/*/STORY-01.*
+assets/img/*/STORY-03.*
+assets/img/*/STORY-04.*
+assets/img/*/STORY-HORN.*
+assets/img/*/MAP-EUROPE-250.*
+assets/img/*/WOLFRAM_TURNAROUND.*
+assets/img/*/WOLFRAM_HEAD_VIEWS.*
+assets/img/*/WOLFRAM_EXPRESSIONS.*
+assets/img/*/PILGRIM_TURNAROUND.*
+assets/img/*/FACE-PILGRIM.*
+assets/img/*/IT-12.*
+assets/img/*/BL-24.*
+assets/img/*/BL-24-D.*
+assets/img/*/BL-24-E1.*
+assets/img/*/BL-24-E2.*
+assets/img/*/FS-07.*
+assets/img/*/IN-18.*
+assets/img/*/EX-29.*
