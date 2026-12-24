@@ -141,7 +141,7 @@ def body(ctx):
         # The logo is its own transparent layer over the painting's calm sky, so it stays sharp at every size.
         hero_cls = "hero hero-has-art"
         hero_art = (f'<div class="hero-stage"><div class="hero-art"><img class="hero-painting" src="{ctx.img_src(key, "full")}" alt="{alt}" fetchpriority="high">'
-                    + _xmas(ctx, t)
+                    + _xmas(ctx, t) + ARRIVAL
                     + (f'<h1 class="hero-logo"><img src="{ctx.img_src("TITLE-LOGO", "full")}" alt="Destiny of Valendhar" fetchpriority="high">'
                        f'<img class="logo-light" src="{ctx.asset("assets/img/site/logo-light.webp")}" alt=""></h1>'
                        if ctx.has("TITLE-LOGO") else
@@ -269,6 +269,13 @@ def body(ctx):
   </div>
 </section>
 """
+
+
+# The one moment on arrival: the key art comes up out of the night and a few amber motes rise, once per visit.
+# The script marks a visit already greeted, so a return to the front page in the same visit stays still.
+ARRIVAL = ('<script>try{if(sessionStorage.getItem("vd-arrived"))document.documentElement.classList.add("arrived");'
+           'else sessionStorage.setItem("vd-arrived","1")}catch(e){}</script>'
+           '<div class="hero-motes" aria-hidden="true"><i style="--x:34%;--d:0.99s;--t:5.0s;--s:5.3px;--w:3px"></i><i style="--x:38%;--d:0.81s;--t:4.7s;--s:5.0px;--w:-5px"></i><i style="--x:12%;--d:0.87s;--t:4.5s;--s:10.1px;--w:-30px"></i><i style="--x:26%;--d:1.89s;--t:5.7s;--s:8.5px;--w:-8px"></i><i style="--x:92%;--d:0.79s;--t:5.5s;--s:6.7px;--w:-28px"></i><i style="--x:16%;--d:1.29s;--t:5.4s;--s:5.9px;--w:7px"></i><i style="--x:62%;--d:1.41s;--t:4.8s;--s:5.3px;--w:-35px"></i><i style="--x:24%;--d:1.99s;--t:4.5s;--s:6.9px;--w:7px"></i><i style="--x:46%;--d:1.27s;--t:5.3s;--s:9.3px;--w:-20px"></i><i style="--x:57%;--d:1.70s;--t:5.5s;--s:9.4px;--w:-17px"></i><i style="--x:92%;--d:0.92s;--t:4.5s;--s:9.6px;--w:-28px"></i><i style="--x:49%;--d:0.77s;--t:5.1s;--s:9.8px;--w:6px"></i><i style="--x:83%;--d:1.30s;--t:5.1s;--s:8.6px;--w:6px"></i><i style="--x:46%;--d:2.30s;--t:5.7s;--s:7.8px;--w:13px"></i><i style="--x:11%;--d:2.03s;--t:5.0s;--s:11.2px;--w:26px"></i><i style="--x:31%;--d:1.43s;--t:5.1s;--s:5.0px;--w:-3px"></i></div>')
 
 
 PAGES = {

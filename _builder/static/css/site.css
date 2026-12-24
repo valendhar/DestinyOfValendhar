@@ -747,3 +747,19 @@ main { display: flow-root; }
 .found-row li.is-found { background: var(--amber); box-shadow: 0 0 7px rgba(242, 169, 59, .55); }
 .found-row li.is-here { background: var(--rune); box-shadow: 0 0 9px rgba(127, 227, 234, .8); }
 .m-list a.is-found .m-name::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 2px 8px; rotate: 45deg; background: var(--amber); opacity: .85; }
+
+/* ---------- Helgard's ring: where a page turns to a new topic, a small ringed moon and a line of ring silver ---------- */
+.section h2:not(:first-child)::before, .sheet-block + .sheet-block > h2::before { content: ""; display: block; height: 22px; margin: 0 0 30px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 22'%3E%3Cg transform='rotate(-14 22 11)' fill='none' stroke='%23C8D5EE' stroke-width='1.3'%3E%3Cpath d='M5 11A17 4.6 0 0 1 39 11' stroke-opacity='.5'/%3E%3Ccircle cx='22' cy='11' r='6' fill='%23283050' stroke-opacity='.75'/%3E%3Cpath d='M5 11A17 4.6 0 0 0 39 11'/%3E%3C/g%3E%3C/svg%3E") 0 50% / 44px 22px no-repeat, linear-gradient(90deg, rgba(200, 213, 238, .38), rgba(200, 213, 238, .08) 60%, transparent) 58px 50% / calc(100% - 58px) 1px no-repeat; }
+
+/* ---------- arrival on the front page: out of the night, once per visit ---------- */
+.hero-motes { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.hero-motes i { position: absolute; left: var(--x); bottom: 6%; width: var(--s); height: var(--s); border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, #FFF3D6 0 22%, #F7B54A 46%, rgba(242, 169, 59, 0) 72%); filter: drop-shadow(0 0 8px rgba(242, 169, 59, .95)) drop-shadow(0 0 2px #FFE2A8); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.arrived) .hero-art { animation: arrive 2.4s cubic-bezier(.25, .6, .2, 1) both; }
+  @keyframes arrive { from { filter: brightness(.1) saturate(.3) blur(5px); } 55% { filter: brightness(.75) saturate(.85) blur(0); } to { filter: none; } }
+  html:not(.arrived) .hero-motes i { animation: mote var(--t) var(--d) ease-out both; }
+  @keyframes mote { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 70% { opacity: .8; } 100% { opacity: 0; transform: translate(var(--w), -46vh); } }
+}
+.site-header { view-transition-name: site-header; }   /* the header stays put; only the page beneath it fades */
