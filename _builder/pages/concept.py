@@ -24,7 +24,10 @@ SHEETS += [{"id": "EN-06C-H", "name": "Barrow hound, head study", "number": 0, "
 # Names the story changed after gen_order.py wrote the list (8 Dec 2026: the barrow belongs to the Wolf Vigil, not a wolf-cult).
 # 24 Dec 2026: the new names of the story, and no real places in the names of trees.
 RENAMED = {"BL-24": "Chapel of the Sun", "DK-08": "Wolf Vigil altar and relics", "BL-07": "The inn, the Wolf's Rest", "BL-31": "Southbank Watchtower (slice end)", "AR-01": "Coat of arms of Elmara",
-           "FO-01": "Beech", "FO-02": "Oak", "FO-03": "Spruce"}
+           "FO-01": "Beech", "FO-02": "Oak", "FO-03": "Spruce",
+           # 25 Dec 2026: no working notes ("for Meshy", "for modelling") in the captions
+           "BL-29-B": "Market fountain, stonework alone", "BL-29-ST": "Market fountain, statue alone",
+           "BL-29-SP": "Market fountain, stag-head spout alone", "BL-29-E1": "front elevation and top plan"}
 PEOPLE_RENAMED = {"Hagen": "Calder", "Hermann": "Harlan"}
 NAMES["The inn, the Wolf's Rest"] = "Das Gasthaus Zur Wolfsrast"
 NAMES["Chapel of the Sun"] = "Kapelle der Sonne"

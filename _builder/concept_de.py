@@ -5,6 +5,7 @@ SUFFIX = {
     "head study": "Kopfstudie", "move poses": "Bewegungsposen", "gear": "Ausrüstung", "attack poses": "Angriffsposen", "CC5 1: four-view character": "Modellblatt in vier Ansichten",
     "starter outfit, full body": "Startausrüstung, ganzer Körper", "front and rear elevations": "Vorder- und Rückansicht",
     "left and right elevations": "Seitenansichten", "construction details": "Baudetails",
+    "front elevation and top plan": "Vorderansicht und Draufsicht",
 }
 
 NAMES = {
@@ -107,3 +108,10 @@ NAMES.update({"Coat of arms of Elmara": "Wappen von Elmara", "Coat of arms of th
               "The chain landing": "Die Kettenplattform", "The keepers' cells": "Die Zellen der Hüter",
               "The lamp hall": "Die Lampenhalle", "The processional": "Der Prozessionsgang",
               "Wolf den arena, the scorched side": "Arena im Wolfsbau, die verbrannte Seite"})
+
+# 2026-12-25: captions that were still English on the German pages
+NAMES.update({"South Gate": "Südtor", "West Gate (postern)": "Westtor (Nebenpforte)",
+              "Market fountain, stonework alone": "Marktbrunnen, nur das Steinwerk", "Market fountain, statue alone": "Marktbrunnen, nur die Statue",
+              "Market fountain, stag-head spout alone": "Marktbrunnen, nur der Hirschkopf-Wasserspeier",
+              "Market parasol stalls": "Marktstände mit Sonnenschirmen", "Garden beds": "Gartenbeete", "Field implements": "Feldgeräte",
+              "Sparring circle of stones": "Übungskreis aus Steinen"})
