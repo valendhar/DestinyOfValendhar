@@ -17,7 +17,7 @@ HOUSES = [(478, ("Bathhouse", "Badehaus")), (479, ("Glassmaker's hut", "Glashüt
           (482, ("Shoemaker's shop", "Schuhmacherei")), (483, ("Candle shop", "Kerzenladen")), (484, ("Potter's yard", "Töpferhof")), (485, ("Post station", "Poststation")),
           (486, ("Roofer's attic home", "Dachwohnung des Dachdeckers")), (487, ("Hamlet cottages", "Häuser im Weiler")), (488, ("Watch post on the Ramparts", "Wachposten an der Landwehr")),
           (489, ("Tannery by the stream", "Gerberei am Bach")), (490, ("Instrument workshop", "Instrumentenwerkstatt")), (491, ("Dyer's house", "Färberhaus")),
-          (492, ("Goose girl's shed", "Schuppen der Gänsemagd")), (493, ("Giant oak house", "Haus in der Rieseneiche")), (494, ("Pavilion of the Shumadii", "Pavillon der Shumadii"))]
+          (492, ("Goose girl's shed", "Schuppen der Gänsemagd")), (493, ("Giant oak house", "Haus in der Rieseneiche")), (494, ("Ruin of an Aldhar pavilion", "Ruine eines Pavillons der Aldhar"))]
 ANIMALS = [("G33", 5, ("Forest animals", "Tiere im Wald")), ("G35", 4, ("Birds", "Vögel")), ("G36", 6, ("Water and small animals", "Wasser- und Kleintiere")), ("G34", 5, ("Farm animals", "Hoftiere"))]
 PLANTS = [("G38", 6, ("Trees", "Bäume")), ("G39", 4, ("Flowers", "Blumen")), ("G40", 3, ("Ground plants and mushrooms", "Bodenpflanzen und Pilze")), ("G41", 3, ("Water plants and finds", "Wasserpflanzen und Funde"))]
 

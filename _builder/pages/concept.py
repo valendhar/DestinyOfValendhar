@@ -174,6 +174,9 @@ def modern(ctx, title, intro, rows, kinds=tuple(KIND), first=False, note=None):
 def fresh(ctx, title, intro, rows):
     """New sheets, only those already drawn."""
     rows = [r for r in rows if ctx.has(r[0])]
+    base = [n[0].rstrip("0123456789").rstrip() for _, n in rows]            # "Homes and yards 3" alone becomes "Homes and yards"; no gaps in the count
+    rows = [(i, n if n[0] == b else tuple(x.rstrip("0123456789").rstrip() + (f" {base[:k + 1].count(b)}" if base.count(b) > 1 else "") for x in n))
+            for k, ((i, n), b) in enumerate(zip(rows, base))]
     return fixed(ctx, title, intro, rows) if rows else ""
 
 
@@ -249,7 +252,7 @@ def buildings(ctx):
                                                                          "for the larger ones.", "Jedes Gebäude von Elmara, für die größeren mit geraden "
                                                                          "Ansichten und Baudetails."), pick("buildings", r"^BL-"), first=True)
         + block(ctx, ("Bridges and signposts", "Brücken und Wegweiser"), None, pick("buildings", r"^ST-"))
-        + fresh(ctx, ("New houses", "Neue Häuser"), ("Homes and workshops for everyone who moved in lately.", "Häuser und Werkstätten für alle, die zuletzt eingezogen sind."), new_sheets.houses())
+        + fresh(ctx, ("New houses", "Neue Häuser"), ("Homes and workshops for everyone who moved in lately, and one ruin that was here long before.", "Häuser und Werkstätten für alle, die zuletzt eingezogen sind, und eine Ruine, die schon lange vorher da war."), new_sheets.houses())
         + fresh(ctx, ("Wood, stone and cloth", "Holz, Stein und Stoff"), ("Bridges, stairs, arbours and platforms that make a street worth climbing.", "Brücken, Treppen, Lauben und Plattformen, für die sich das Klettern lohnt."), new_sheets.rows(new_sheets.BUILT)))
 
 

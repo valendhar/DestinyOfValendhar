@@ -36,8 +36,8 @@ MAIN_CAST = ("ROLAND", "JOST", "BRON", "HAGEN", "MIRA", "ELWYN", "HERMANN", "ELF
              "LIORA", "OSRIC", "RUSK")
 # drawn before the grown-up look was settled (2026-12-23): toy-like, waiting for a new version
 HELD_BACK = ("NEW-G20-1", "NEW-G20-2", "NEW-G22-1", "NEW-G22-2", "NEW-G23-2", "NEW-G24-2", "NEW-G39-1")
-# houses still in the bright first anime look (to be redrawn): calmed down on the page so they sit beside the new ones
-TOO_BRIGHT = {f"BL-{n}" for n in list(range(13, 22)) + list(range(23, 29)) + [30, 31, 32]}
+# pictures still in the bright first anime look, calmed down on the page; empty since the last houses were redrawn (25 Dec 2026)
+TOO_BRIGHT = set()
 # people whose sheets wait for a decision; empty since Keeper Ambrose got his new picture (24 Dec 2026)
 UNDECIDED = ()
 
