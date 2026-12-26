@@ -9,6 +9,11 @@ import fnmatch
 import os
 
 PENDING = ["CAITHIAN-PALADIN_*", "BUNNY-HEADBAND_*"]
+# More patterns, one per line, in a private file that is never published.
+_PRIVATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_Docs", "held_for_release.txt")
+if os.path.exists(_PRIVATE):
+    with open(_PRIVATE, encoding="utf-8") as f:
+        PENDING += [x.strip() for x in f if x.strip() and not x.startswith("#")]
 
 ACTIVE = os.environ.get("VD_PUBLISH_HOLD") == "1"
 

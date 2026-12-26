@@ -13,6 +13,16 @@ def shots(ctx, items, cls="gallery-2 gallery-169", style="margin:-32px 0 88px"):
     return f'<div style="{style}">{ctx.gallery(made, cls)}</div>' if made else ""
 
 
+def pair(ctx, a, b):
+    """Two pictures that only come together, so that a gallery of two columns never gets a hole."""
+    return [a, b] if ctx.has(a[0]) and ctx.has(b[0]) else []
+
+
+def wide(ctx, img, caption, style="margin:-32px 0 88px"):
+    """One picture across the whole page, if it is there."""
+    return f'<div style="{style}">{ctx.figure(img, ctx.t(*caption))}</div>' if ctx.has(img) else ""
+
+
 def world_map(ctx):
     """The map with its names in the page language, as wide as the page."""
     t, img = ctx.t, f"MAP-VALENDHAR-{ctx.lang.upper()}"
@@ -86,6 +96,10 @@ def valendhar(ctx):
      ("Liora and Lyvara are half-Shumadii. They belong to both sides, and both sides like to ask them when they will decide.",
       "Liora und Lyvara sind halb Shumadii. Sie gehören zu beiden Seiten, und beide Seiten fragen gern, wann sie sich entscheiden.")),
 ])}
+{shots(ctx, [
+    ("PLACE-L10", ("The Weeping Wood, where amber runs down the oldest trees like tears", "Der Weinende Wald, wo der Bernstein wie Tränen an den ältesten Bäumen herabläuft")),
+    ("PLACE-L11", ("The Shardlands: floating rock, black glass, and somebody's vegetable garden", "Die Scherbenlande: schwebender Fels, schwarzes Glas, und jemand hat hier einen Gemüsegarten")),
+], style="margin-top:28px")}
 <div style="margin-top:88px">
 {feature(ctx, "LIFE-LESSON", ("Magic", "Magie"), ("Amber and vael", "Bernstein und Vael"), [
     ("Vael is the energy in every living thing. Where it gathers, in very old trees and deep in the earth, it hardens into amber. Set a "
@@ -123,6 +137,10 @@ def valendhar(ctx):
      "before the river, at the Southbank Watchtower.",
      "Ein weiter Ring aus Erdwällen und Hecken, die Landwehr, schützt das Land um die Stadt. Die Vertical Slice endet auf dem letzten "
      "Hügel vor dem Fluss, am Wachturm am Südufer.")], flip=True)}
+{shots(ctx, [
+    ("PLACE-L06", ("Inside the Temple. The glass is dull from all the hands of people who made a wish", "Im Tempel. Das Glas ist matt von den Händen all derer, die sich hier etwas gewünscht haben")),
+    ("SIGN-ILLYRON", ("The arms of Illyron: the bridge, the tower and the river", "Das Wappen von Illyron: die Brücke, der Turm und der Fluss")),
+])}
 {feature(ctx, "KA-03", ("Old roads", "Alte Wege"), ("The Rune Portals", "Die Runenportale"), [
     ("Beside some of the old roads stand round stone platforms with faint blue glyphs, and above each one floats a rough block of stone. "
      "People say the winged ones built them. Only a few still work.",
@@ -147,6 +165,10 @@ def valendhar(ctx):
      ("A harbour of tall timber halls between mountains and cold water. They forgive slowly there and forget nobody.",
       "Ein Hafen mit hohen Holzhallen zwischen Bergen und kaltem Wasser. Dort verzeiht man langsam und vergisst niemanden.")),
 ])}
+{shots(ctx, [
+    ("PLACE-L08", ("Cortona: a greeting in the duelling court, and the bets are already placed", "Cortona: der Gruß im Duellhof, und die Wetten sind schon abgeschlossen")),
+    ("PLACE-L09", ("Ilvaren, below the glacier", "Ilvaren, unter dem Gletscher")),
+], style="margin-top:28px")}
 <h2 style="margin-top:88px">{t("What people believe", "Was die Leute glauben")}</h2>
 <div class="prose">
   <p>{t("This is read aloud in every village chapel, and most children can say it backwards:",
@@ -461,10 +483,10 @@ def barrow(ctx):
 def two_winters(ctx):
     amber = [
     ("Cracks run through the gold, and somebody catches you. “Good. You're breathing. That's the hard part, the rest is walking.” Lyvara is "
-     "a priestess and healer of the Temple of Arcadhos. She talks a lot, and she needs some time before she tells you: two winters have "
+     "a priestess and healer of the Temple of Arcadhos. She talks a lot, and she needs some time before she tells you: four winters have "
      "passed, and you have not aged a day.",
      "Risse laufen durch das Gold, und jemand fängt dich auf. „Gut. Du atmest. Das war der schwere Teil, der Rest ist Laufen.“ Lyvara ist "
-     "Priesterin und Heilerin des Tempels des Arcadhos. Sie redet viel, und sie braucht eine Weile, bis sie es dir sagt: Zwei Winter sind "
+     "Priesterin und Heilerin des Tempels des Arcadhos. Sie redet viel, und sie braucht eine Weile, bis sie es dir sagt: Vier Winter sind "
      "vergangen, und du bist keinen Tag älter geworden.")]
     city = [
     ("Joren and Liora are gone. Nobody knows where. At the Southbank Watchtower the guard has never heard your name. Below lies Illyron, "
@@ -472,9 +494,9 @@ def two_winters(ctx):
      "Joren und Liora sind fort. Niemand weiß, wohin. Am Wachturm am Südufer hat der Wachposten deinen Namen noch nie gehört. Unten liegt "
      "Illyron voller Flüchtlinge, und darüber flackert der Ring des kleinen Mondes.")]
     if ctx.has("STORY-S15"):
-        return (feature(ctx, "STORY-S15", ("1771", "1771"), ("Two winters", "Zwei Winter"), amber)
+        return (feature(ctx, "STORY-S15", ("1773", "1773"), ("Four winters", "Vier Winter"), amber)
                 + feature(ctx, ("STORY-S16", "OH-GATE"), ("The last hill", "Der letzte Hügel"), ("Illyron below, the ring above", "Unten Illyron, oben der Ring"), city, flip=True))
-    return feature(ctx, "OH-GATE", ("1771", "1771"), ("Two winters", "Zwei Winter"), amber + city)
+    return feature(ctx, "OH-GATE", ("1773", "1773"), ("Four winters", "Vier Winter"), amber + city)
 
 
 def story(ctx):
@@ -547,6 +569,8 @@ def story(ctx):
 {shots(ctx, [
     ("STORY-S03", ("Five children, one horse, and nobody holding the reins", "Fünf Kinder, ein Pferd, und niemand hält die Zügel")),
     ("PLACE-L04", ("The camp on the meadow, below the closed gate", "Das Lager auf der Wiese, vor dem geschlossenen Tor")),
+    *pair(ctx, ("STORY-S04", ("Four answers at a closed gate", "Vier Antworten an einem geschlossenen Tor")),
+          ("STORY-S05", ("Four pieces, one picture", "Vier Teile, ein Bild"))),
     ("STORY-S06", ("The gate opens", "Das Tor geht auf")),
     ("STORY-S07", ("Four guilds on one wall", "Vier Gilden auf einer Mauer")),
 ])}
@@ -565,7 +589,12 @@ def story(ctx):
 {shots(ctx, [
     ("STORY-S10", ("Keep the lamp: everybody in town gives the amber they can spare", "Hüte die Lampe: Alle in der Stadt geben, was sie an Bernstein entbehren können")),
     ("STORY-S11", ("The supper, and the cup your grandfather drops", "Das Abendessen, und die Tasse, die dein Großvater fallen lässt")),
+    *pair(ctx, ("STORY-S17", ("The three of you on the wall at night", "Ihr drei nachts auf der Mauer")),
+          ("STORY-S18", ("The last evening at the inn", "Der letzte Abend im Gasthaus"))),
+    *pair(ctx, ("STORY-S08", ("The morning after, and what the night watchman finds", "Der Morgen danach, und was der Nachtwächter findet")),
+          ("STORY-S12", ("The promise at the burned trees", "Das Versprechen bei den verbrannten Bäumen"))),
 ])}
+{wide(ctx, "STORY-S19", ("The morning you leave. Your grandfather comes to the gate, and he comes too late", "Der Morgen, an dem ihr aufbrecht. Dein Großvater kommt zum Tor, und er kommt zu spät"))}
 
 {feature(ctx, ("STORY-S13", "DG-01"), ("Under the hill", "Unter dem Hügel"), ("Blood knows blood", "Blut erkennt Blut"), [
     ("Wolves come out of the Wolfwood. They are singed, and they are not hunting, they are running. Deep in the forest the trees are burned "
@@ -586,6 +615,7 @@ def story(ctx):
      "blaues und rotes Licht füllt das Grab. Du kannst nur eine Hand festhalten. Im Dunkeln pfeifst du die drei Töne von zu Hause. Zwei "
      "Töne antworten, dann einer, dann keiner. Dann schließt sich der Bernstein um dich.")], flip=True)}
 
+{shots(ctx, [*pair(ctx, ("STORY-S14", ("Two hands slip away", "Zwei Hände entgleiten dir")), ("PLACE-L12", ("Four winters in the amber", "Vier Winter im Bernstein")))])}
 {two_winters(ctx)}
 
 <h2 style="margin-top:72px;margin-bottom:28px">{t("Pictures from the road", "Bilder von unterwegs")}</h2>
@@ -593,10 +623,10 @@ def story(ctx):
 
 <h2 style="margin-top:72px">{t("What awaits in the full game", "Was dich im ganzen Spiel erwartet")}</h2>
 <div class="prose" style="margin-bottom:28px">
-  <p>{t("The vertical slice ends on that hill, and the big story begins. The kingdom is losing its war. In two years the Black Dragon Host "
+  <p>{t("The vertical slice ends on that hill, and the big story begins. The kingdom is losing its war. In four years the Black Dragon Host "
         "has taken half the east, and everybody who could run has run to Illyron. The city becomes your new home, whether it has room for you "
         "or not. There you really learn your craft, and what woke in you under the hill does not go back to sleep.",
-        "Die Vertical Slice endet auf diesem Hügel, und die große Geschichte beginnt. Das Königreich verliert seinen Krieg. In zwei Jahren hat "
+        "Die Vertical Slice endet auf diesem Hügel, und die große Geschichte beginnt. Das Königreich verliert seinen Krieg. In vier Jahren hat "
         "das Heer des Schwarzen Drachen den halben Osten eingenommen, und wer fliehen konnte, ist nach Illyron geflohen. Die Stadt wird dein "
         "neues Zuhause, ob sie Platz für dich hat oder nicht. Dort lernst du dein Handwerk wirklich, und was unter dem Hügel in dir "
         "erwacht ist, schläft nicht wieder ein.")}</p>

@@ -205,6 +205,8 @@ def people(ctx):
                  [(i, (e, d)) for i, e, d in CAST], ("_TURNAROUND", "_EXPRESSIONS"), first=True)
     for (key, title), intro, folk in GROUPS:
         out += modern(ctx, title, intro, [(i, (n, DE_NAME.get(n, n))) for i, n, _ in folk], ("_TURNAROUND", "_EXPRESSIONS"))
+    out += modern(ctx, ("From the border villages", "Aus den Grenzdörfern"), ("They came with one cart and whatever fitted on it.", "Sie kamen mit einem Karren und dem, was darauf passte."),
+                  [("HANNA", ("Hanna", "Hanna")), ("WICK", ("Old Wick", "Der alte Wick")), ("FARROW", ("Goodman Farrow", "Gevatter Farrow")), ("POSY", ("Posy", "Posy")), ("PELL", ("Pell", "Pell"))], ("_TURNAROUND",))
     out += modern(ctx, ("Town guards", "Stadtwachen"), None, [("GUARD-M", ("Guard", "Wächter")), ("GUARD-F", ("Guard", "Wächterin"))], ("_TURNAROUND",))
     return section(out + block(ctx, ("Townsfolk", "Stadtbewohner"), ("Line-ups for the people who fill the streets, the market and the inn.",
                                                                     "Gruppenbilder für die Leute auf den Gassen, auf dem Markt und im Gasthaus."), pick("people", r"^NP-"))
@@ -256,10 +258,15 @@ def props(ctx):
         block(ctx, ("Street and yard", "Gasse und Hof"), None, pick("props", r"^EX-"), first=True)
         + fresh(ctx, ("Amber and lamps", "Bernstein und Lampen"), ("What the whole story hangs on, in the plainest iron there is.", "Woran die ganze Geschichte hängt, im schlichtesten Eisen, das es gibt."), [
             ("OBJ-O01", ("The amber from the brook", "Der Bernstein aus dem Bach")), ("OBJ-O02", ("Ward lamps: burning, dying, spent", "Schutzlampen: brennend, erlöschend, verbraucht")),
-            ("OBJ-O03", ("The lamp cart", "Der Lampenkarren"))])
+            ("OBJ-O03", ("The lamp cart", "Der Lampenkarren")), ("OBJ-O04A", ("Artifacts for everyday work", "Artefakte für den Alltag")),
+            ("OBJ-O06", ("What was found: token, scale, spoke, leaf", "Was gefunden wurde: Marke, Schuppe, Speiche, Blatt")),
+            ("OBJ-O07", ("The camp of the border villages", "Das Lager der Grenzdörfer"))])
         + fresh(ctx, ("Signs", "Zeichen"), None, [
             ("SIGN-Z01", ("Church of the Sun", "Kirche der Sonne")), ("SIGN-Z02", ("Temple of Arcadhos", "Tempel des Arcadhos")),
-            ("SIGN-Z03", ("The marks of the four guilds", "Die Zeichen der vier Gilden"))])
+            ("SIGN-Z03", ("The marks of the four guilds", "Die Zeichen der vier Gilden")), ("SIGN-ILLYRON", ("Illyron", "Illyron")),
+            ("SIGN-FIVE", ("Order of the Five", "Orden der Fünf")), ("SIGN-AMBER", ("The amber guilds", "Die Bernsteingilden")),
+            ("SIGN-CORTONA", ("Cortona", "Cortona")), ("SIGN-ELLYRVALD", ("Ellyrvald, the land of the Shumadii", "Ellyrvald, das Land der Shumadii")),
+            ("SIGN-VIGIL", ("The Wolf Vigil", "Die Wolfswacht")), ("SIGN-HOST", ("The Black Dragon Host", "Das Heer des Schwarzen Drachen"))])
         + block(ctx, ("The market", "Der Markt"), None, pick("props", r"^MK-"))
         + block(ctx, ("Workshops", "Werkstätten"), None, pick("props", r"^WS-"))
         + block(ctx, ("Lights", "Licht"), None, pick("props", r"^LT-"))

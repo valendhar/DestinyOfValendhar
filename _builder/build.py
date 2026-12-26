@@ -80,8 +80,11 @@ CUT_OUT = ("KP-", "KE-", "HI-")  # kit pieces, the kit references ("How the kit 
 try:
     sys.path.insert(0, str(HERE.parent / "_Docs" / "Tools"))
     from cutout import cutout as _cutout  # noqa: E402
+    from cutout_props import cutout_props as _cutout_props, PROPS as CUT_PROPS  # noqa: E402  (prop sheets on perfectly even paper)
+    CUT_PROPS_TIME = (HERE.parent / "_Docs" / "Tools" / "cutout_props.py").stat().st_mtime
+    CUT_PROPS = CUT_PROPS + ("OBJ-O04", "OBJ-O05", "OBJ-O06", "OBJ-O07")   # drawn on the same even paper
 except ImportError:
-    _cutout = None
+    _cutout, CUT_PROPS, CUT_PROPS_TIME = None, (), 0
 # Light pieces (pale stone on white) would vanish under the brightness rule; the registry marks them "cutout": "light".
 import json  # noqa: E402
 try:
@@ -243,7 +246,9 @@ CUT_TOOL_TIME = (HERE.parent / "_Docs" / "Tools" / "cutout.py").stat().st_mtime 
 
 
 # pictures whose pale parts are the colour of the paper: these stay on their paper, a cut-out would eat into the wings
-ON_PAPER = {"NP-12", "SIGN-Z01", "SIGN-Z02"}
+ON_PAPER = {"NP-12", "SIGN-Z01", "SIGN-Z02", "SIGN-ILLYRON", "SIGN-FIVE", "SIGN-HOST", "SIGN-VIGIL", "SIGN-AMBER", "SIGN-CORTONA", "SIGN-ELLYRVALD"}   # the Host's black banner would vanish on a dark page
+# older prop sheets on another paper: the usual cut-out suits them better than the one for the new prop sheets
+OLD_PAPER = {"DK-01", "DK-01B", "DK-03", "DK-07", "EX-29", "IN-18", "IN-21"}
 # small enclosed spots here are teeth and flour, not gaps: they are put back after the cut
 KEEP_SPOTS = {"CH-JOST-FULL", "NP-11"}
 
@@ -264,6 +269,13 @@ def _cut_one(job):
     pale hair and cream cloth stay whole; they get no floor shadow, because the figures stand free in their panels."""
     src, dst, modern = job
     base = dst[:-5]
+    name = Path(base).name.upper()
+    if modern and name.startswith(CUT_PROPS) and name not in OLD_PAPER:                               # white linen, eggs and flour stay whole, gaps open
+        _cutout_props(src, base + "_out.png", THUMB_MAX, name)
+        Image.open(base + "_out.png").save(dst, "WEBP", quality=82, method=6)
+        os.remove(base + "_out.png")
+        stamp(dst)
+        return
     with Image.open(src) as im:
         im = im.convert("RGB")
         im.thumbnail((THUMB_MAX, THUMB_MAX), Image.LANCZOS)
@@ -301,7 +313,8 @@ def make_cutouts():
             continue
         if not src or not thumb.exists() or any(d in src.parents for d in MODERN_SHEETS):
             continue                                                        # the new sheets keep their warm paper, it suits the bright pages
-        if dst.exists() and dst.stat().st_size > 0 and dst.stat().st_mtime >= max(src.stat().st_mtime, CUT_TOOL_TIME):
+        tool = CUT_PROPS_TIME if MODERN in src.parents and img_id.startswith(CUT_PROPS) and img_id not in OLD_PAPER else CUT_TOOL_TIME
+        if dst.exists() and dst.stat().st_size > 0 and dst.stat().st_mtime >= max(src.stat().st_mtime, tool):
             CUT.add(img_id)
             continue
         figure = MODERN in src.parents and img_id.startswith(("PORTRAIT-", "CH-", "FULL_", "PC-", "NP-"))   # always on plain paper, even when the figure fills the frame
