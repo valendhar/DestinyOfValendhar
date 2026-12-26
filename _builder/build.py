@@ -35,7 +35,7 @@ MODERN_SHEETS = [HERE.parent / "_Docs" / "ModernAnime" / "sheets" / d for d in (
 MAIN_CAST = ("ROLAND", "JOST", "BRON", "HAGEN", "MIRA", "ELWYN", "HERMANN", "ELFRIEDE", "CLOTILDE", "LYVARA", "LENI", "THEODOR", "PHILIPPA", "RUNA", "NIVRI", "SAELIN",
              "LIORA", "OSRIC", "RUSK")
 # drawn before the grown-up look was settled (2026-12-23): toy-like, waiting for a new version
-HELD_BACK = ("NEW-G20-1", "NEW-G20-2", "NEW-G22-1", "NEW-G22-2", "NEW-G23-2", "NEW-G24-2", "NEW-G39-1")
+HELD_BACK = ("NEW-G39-1",)
 # pictures still in the bright first anime look, calmed down on the page; empty since the last houses were redrawn (25 Dec 2026)
 TOO_BRIGHT = set()
 # people whose sheets wait for a decision; empty since Keeper Ambrose got his new picture (24 Dec 2026)
