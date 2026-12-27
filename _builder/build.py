@@ -21,7 +21,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from off_site import OFF_SITE  # noqa: E402
+from off_site import off_site  # noqa: E402
 from held_for_release import held  # noqa: E402
 from site_map import MENU, NAV, PAGE_PIC, all_paths  # noqa: E402
 
@@ -411,7 +411,7 @@ def process_images():
             continue  # the CC5 base-body templates are working references for the prompts, not site pictures  # the material library stays off the site (2026-11-11): no web copy, so nothing is published
         if any(d in src.parents for d in MODERN_SHEETS) and not modern_sheet_wanted(src):
             continue
-        if (src.stem.startswith("FACE-") and src.stem[5:] in UNDECIDED) or src.stem.strip().upper() in OFF_SITE or held(src.stem.strip()):
+        if (src.stem.startswith("FACE-") and src.stem[5:] in UNDECIDED) or off_site(src.stem) or held(src.stem.strip()):
             continue   # held(): only while publishing, a picture not yet released keeps its live web copy or none
         if src.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
             chosen[src.stem.strip().upper()] = src  # a stray space before the extension happens when saving
@@ -469,7 +469,7 @@ def process_images():
     # Images already converted in an earlier build (originals not kept in the repo)
     for full in sorted((IMG_OUT / "full").glob("*.webp")):
         img_id = full.stem.upper()
-        if img_id in HELD_BACK or img_id in OFF_SITE or (held(img_id) and img_id not in PUBLISHED):
+        if img_id in HELD_BACK or off_site(img_id) or (held(img_id) and img_id not in PUBLISHED):
             continue
         thumb = IMG_OUT / "thumb" / full.name
         if img_id in IMAGES or not thumb.exists():
@@ -591,11 +591,13 @@ def nav_html(ctx):
     items = f'<li class="nav-item nav-home"><a href="{ctx.url("index.html")}"{" aria-current=\"page\"" if current == "index.html" else ""}>{ctx.ui("home")}</a></li>'
     for i, (label, path, groups) in enumerate(MENU):
         name, inner, inside = tr(label, ctx.lang), "", False
+        if not groups:
+            cur = ' aria-current="page"' if path == current else ""
+            items += f'<li class="nav-item{" is-active" if path == current else ""}"><a href="{ctx.url(path)}"{cur}>{esc(name)}</a></li>'
+            continue
         for head, sec in groups:
             kids = sections[sec][2]
             pages = [(l, p) for l, p, _ in kids]
-            if sec == "Art":
-                pages.append((sections["Media"][0], sections["Media"][1]))
             inside = inside or any(p == current for _, p in pages)
             h = f'<p class="m-head">{esc(tr(head, ctx.lang))}</p>' if head else ""
             inner += f'<div class="m-group">{h}<ul class="m-list">{"".join(card(l, p) for l, p in pages)}</ul></div>'
@@ -688,11 +690,6 @@ def section_of(ctx):
 
 # short names for the tab strip, where the full page titles would not fit in one row
 TAB_SHORT = {
-    "concept/index.html": ("Overview", "Überblick"), "concept/heroes.html": ("Heroes", "Helden"),
-    "concept/people.html": ("People", "Leute"), "concept/creatures.html": ("Creatures", "Kreaturen"),
-    "concept/buildings.html": ("Buildings", "Gebäude"), "concept/props.html": ("Props", "Requisiten"),
-    "concept/wolfwood.html": ("Wolfwood", "Wolfwood"),
-    "concept/gear.html": ("Gear", "Ausrüstung"),
     "game/index.html": ("Overview", "Überblick"), "journey/index.html": ("Portal to Watchtower", "Portal zum Wachturm"),
 }
 
@@ -724,7 +721,7 @@ def crumbs(ctx, trail):
 
 
 # Where a page banner's wide strip sits in its picture, for pictures whose people would lose their heads in a centred crop.
-BANNER_FOCUS = {"STORY-LAMPS": "center 12%", "GAME-BANNER": "center 22%", "JOBS-BANNER": "center 30%", "TOWNLIFE-BANNER": "center 22%", "PEOPLE-BANNER": "center 18%", "CREATURES-BANNER": "center 35%", "JOURNEY-BANNER": "center 45%", "WORLD-BANNER": "center 30%", "HAYN-BANNER": "center 35%", "ALPHA-2": "center 0%", "CO-02": "center 55%", "SD-01": "center 30%", "SD-03": "center 25%"}
+BANNER_FOCUS = {"LAND-PORTAL": "center 18%", "TOMB-LAMPS": "center 30%", "STORY-LAMPS": "center 12%", "GAME-BANNER": "center 22%", "JOBS-BANNER": "center 30%", "TOWNLIFE-BANNER": "center 22%", "PEOPLE-BANNER": "center 18%", "CREATURES-BANNER": "center 35%", "JOURNEY-BANNER": "center 45%", "WORLD-BANNER": "center 30%", "HAYN-BANNER": "center 35%", "ALPHA-2": "center 0%", "CO-02": "center 55%", "SD-01": "center 30%", "SD-03": "center 25%"}
 
 
 def first_uploaded(ids):
@@ -855,7 +852,12 @@ def stub(title):
 
 
 MOVED = {"world/hayn.html": "world/elmara.html", "world/three-oaks.html": "world/elmara.html", "world/timberwatch.html": "world/elmara.html", "game/village-life.html": "game/town-life.html",
-         "devlog/bootcamp.html": "devlog/gameplay.html"}
+         "devlog/bootcamp.html": "devlog/gameplay.html",
+         # the sheets left the site on 27 Dec 2026
+         "concept/heroes.html": "game/jobs.html", "concept/gear.html": "game/jobs.html", "concept/people.html": "characters/index.html",
+         "concept/creatures.html": "characters/creatures.html", "concept/props.html": "art/index.html",
+         "concept/index.html": "art/index.html", "concept/buildings.html": "art/landmarks.html", "concept/wolfwood.html": "art/wolfwood.html",
+         "world/plants.html": "world/wolfwood.html"}
 
 
 def main():
@@ -884,12 +886,12 @@ def main():
                 html_out = html_out.replace("Wolfwoods", "Wolfsforsts").replace("Wolfwood", "Wolfsforst")
             target.write_text(html_out, encoding="utf-8")
             built += 1
-    # Pages that moved when the town was renamed (its older names are the file names in MOVED): the old addresses forward, so shared links keep working.
+    # Pages that moved (the town was renamed, the sheets were taken off): the old addresses forward, so shared links keep working.
     for old, new in MOVED.items():
         for lang in LANGS:
             target = OUT / (PREFIX[lang] + old)
             target.parent.mkdir(parents=True, exist_ok=True)
-            href = new.split("/")[-1]
+            href = new.split("/")[-1] if old.split("/")[0] == new.split("/")[0] else "../" + new
             target.write_text(f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{esc(SITE_TITLE)}</title>'
                               f'<script>location.replace("{href}" + location.hash)</script>'
                               f'<meta http-equiv="refresh" content="0; url={href}"><link rel="canonical" href="{href}"></head>'

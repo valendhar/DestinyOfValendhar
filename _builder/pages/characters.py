@@ -93,7 +93,7 @@ FACE = {"CH-HALDOR": "HERMANN"}
 def whole(ctx, i, name, role):
     """A small face with name and trade; a click opens the whole person."""
     face = f'{ctx.figure("FACE-" + i, alt=name, link=False)}<b>{name}</b><span>{role}</span>'
-    full = next((x for x in (f"CH-{i}-FULL", f"{i}_TURNAROUND") if ctx.has(x)), None)
+    full = next((x for x in (f"CH-{i}-FULL",) if ctx.has(x)), None)
     return f'<a class="lb" href="{ctx.img_src(full, "full", swap=False)}" data-caption="{name}: {role}">{face}</a>' if full else face
 
 
@@ -131,7 +131,6 @@ def people(ctx):
 {names}
 {"".join(rows)}""") + f"""<section class="folk"><div class="wrap section">
 <h2 class="folk-title">{t("And everyone else you pass in the street", "Und alle anderen, an denen du auf der Straße vorbeigehst")}</h2>
-<p class="lede">{t("Click a face to see the whole person.", "Klick auf ein Gesicht, um die ganze Person zu sehen.")}</p>
 {town}{column and f'<div style="margin-top:88px">{column}</div>'}</div></section>"""
 
 
@@ -152,8 +151,11 @@ def creatures(ctx):
         rows = shown(ctx, rows)
         return (f'<div class="sheet-block" id="{key}"><h2>{T(ctx, title)}</h2><p class="lede">{T(ctx, intro)}</p>{catalog(ctx, rows, "catalog-beasts")}</div>'
                 if rows else "")
+    # the groups after "neighbours" have only sheets so far; each shows up again as soon as one of its pictures is not a sheet
     day = (group("dangers", ("What you fight in the wood", "Womit du im Wald kämpfst"),
                  ("You can read every one of them: watch the ground, the ears and the teeth.", "Man kann sie alle lesen: Achte auf den Boden, die Ohren und die Zähne."), nature_data.DANGER)
+           + group("neighbours", ("Everyone else who lives here", "Wer hier sonst noch wohnt"),
+                   ("Mostly friendly. Keep some bread in your bag.", "Meistens freundlich. Hab immer etwas Brot in der Tasche."), nature_data.NEIGHBOURS)
            + group("spirits", ("Small wonders", "Kleine Wunder"),
                    ("Older than the town, and mostly friendly. Keep some bread in your bag.", "Älter als die Stadt und meistens freundlich. Hab immer etwas Brot in der Tasche."), nature_data.SPIRITS)
            + group("wild", ("Wild animals", "Wilde Tiere"),

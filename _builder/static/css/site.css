@@ -89,7 +89,7 @@ p { margin: 0 0 1em; }
 .nav-row { display: flex; align-items: center; }
 .nav-item > a, .nav-row > a { display: block; padding: 10px; color: var(--text); text-decoration: none; font-weight: 500; font-size: 1.08rem; white-space: nowrap; }
 .nav-item > a:hover, .nav-row > a:hover { color: var(--link-hi); }
-.nav-list > .is-active > .nav-row > a { color: var(--head); font-weight: 700; background: url("crack-h-lit.svg") 10px 100% / calc(100% - 20px) 8px no-repeat; }
+.nav-list > .is-active > a, .nav-list > .is-active > .nav-row > a { color: var(--head); font-weight: 700; background: url("crack-h-lit.svg") 10px 100% / calc(100% - 20px) 8px no-repeat; }
 .sub-toggle { background: none; border: 0; color: var(--soft); cursor: pointer; width: 28px; height: 40px; margin-left: -8px; display: grid; place-items: center; transition: rotate .2s, color .2s; }
 .sub-toggle:hover { color: var(--link-hi); }
 .chev { width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
@@ -780,3 +780,14 @@ main { display: flow-root; }
 .gallery.gallery-8 .fig img { aspect-ratio: 3 / 4; object-fit: cover; object-position: top; }
 .gallery.gallery-8 figcaption { font-size: .86rem; line-height: 1.25; }
 @media (max-width: 900px) { .gallery.gallery-8 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---- Media page: videos */
+.films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; }
+.films-one { grid-template-columns: minmax(0, 900px); }   /* the first film is 480p: larger than this it looks soft */
+.film { margin: 0; }
+.film video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #05070d; border-radius: 5px; }
+.film figcaption { position: relative; padding: 18px 90px 0 0; }
+.film h3 { margin: 0 0 4px; }
+.film p { margin: 0; max-width: 62ch; text-wrap: pretty; }
+.film-length { position: absolute; right: 0; top: 24px; color: var(--soft); }
+@media (max-width: 860px) { .films { grid-template-columns: minmax(0, 1fr); } }

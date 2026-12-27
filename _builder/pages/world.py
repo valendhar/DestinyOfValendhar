@@ -139,7 +139,7 @@ def valendhar(ctx):
      "Hügel vor dem Fluss, am Wachturm am Südufer.")], flip=True)}
 {shots(ctx, [
     ("PLACE-L06", ("Inside the Temple. The glass is dull from all the hands of people who made a wish", "Im Tempel. Das Glas ist matt von den Händen all derer, die sich hier etwas gewünscht haben")),
-    ("SIGN-ILLYRON", ("The arms of Illyron: the bridge, the tower and the river", "Das Wappen von Illyron: die Brücke, der Turm und der Fluss")),
+    ("STORY-S16", ("From the Southbank Watchtower you see the bridge, the river and the whole city", "Vom Wachturm am Südufer siehst du die Brücke, den Fluss und die ganze Stadt")),
 ])}
 {feature(ctx, "KA-03", ("Old roads", "Alte Wege"), ("The Rune Portals", "Die Runenportale"), [
     ("Beside some of the old roads stand round stone platforms with faint blue glyphs, and above each one floats a rough block of stone. "
@@ -422,7 +422,6 @@ def mini_bosses(ctx):
     """The three mini bosses on the way to the Warden; story in _Docs/Story/Compiled/25_Characters.md, Part B (24 Dec 2026)."""
     t = ctx.t
     k = ("On the way to the Warden", "Auf dem Weg zum Wächter")
-    more = f'<p><a href="{ctx.url("concept/creatures.html")}">{t("See all their design sheets", "Alle Designblätter ansehen")}</a></p>'
     when = ("About 270 years ago", "Vor etwa 270 Jahren")
     night = [
         ("One night a hired company came up the hill road. They wanted the amber in hundreds of lamps. The huntsman of the Wolf Vigil blew his "
@@ -456,7 +455,7 @@ def mini_bosses(ctx):
                 ("The last name on the altar of the Wolf Vigil. Margery was a weaver from Elmara, and she knew every name on the walls by heart. "
                  "Once she kept the lamps. Now she puts them out, one after another.",
                  "Der letzte Name auf dem Altar der Wolfswacht. Margery war eine Weberin aus Elmara und kannte jeden Namen an den Wänden auswendig. "
-                 "Einst hütete sie die Lampen. Jetzt löscht sie sie, eine nach der anderen.")], extra=more))
+                 "Einst hütete sie die Lampen. Jetzt löscht sie sie, eine nach der anderen.")]))
 
 
 def barrow(ctx):
@@ -647,19 +646,6 @@ def story(ctx):
 ])}""")
 
 
-def plants(ctx):
-    from components import T as _T, catalog as _catalog
-    import nature_data
-
-    def group(key, title, intro, rows, cls):
-        rows = [r for r in rows if ctx.has(r[0])]
-        return f'<div class="sheet-block" id="{key}"><h2>{_T(ctx, title)}</h2><p class="lede">{_T(ctx, intro)}</p>{_catalog(ctx, rows, cls)}</div>' if rows else ""
-    return section(group("trees", ("Trees", "Bäume"), ("The wood changes as you walk: birch at the edge, beech and oak within, spruce where it gets dark.",
-                                                      "Der Wald ändert sich, während du gehst: Birken am Rand, Buchen und Eichen drinnen, Fichten dort, wo es dunkel wird."), nature_data.TREES, "catalog-trees")
-                   + group("plants", ("Flowers, herbs and mushrooms", "Blumen, Kräuter und Pilze"), ("Some to pick, some to eat, and a few to leave exactly where they are.",
-                                                                                                "Manche zum Pflücken, manche zum Essen, und ein paar, die man besser genau dort lässt, wo sie sind."), nature_data.PLANTS, ""), "beasts")
-
-
 PAGES = {
     "world/index.html": dict(
         title=("Valendhar", "Valendhar"), kicker=("World", "Welt"),
@@ -686,8 +672,4 @@ PAGES = {
         lede=("A cart to guard, an ambush, a tomb under a hill, and a city at the end.",
               "Ein Karren zum Beschützen, ein Hinterhalt, ein Grab unter einem Hügel und am Ende eine Stadt."),
         banner=["RD-03", "VW-08"], body=road),
-    "world/plants.html": dict(
-        title=("Trees & Plants", "Bäume & Pflanzen"), kicker=("World", "Welt"),
-        lede=("What grows between the town wall and the dark of the spruce.", "Was zwischen der Stadtmauer und dem Dunkel der Fichten wächst."),
-        banner=["WOOD-CLEARING", "KA-06"], body=plants),
 }

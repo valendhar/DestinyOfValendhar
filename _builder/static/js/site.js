@@ -287,7 +287,7 @@
     };
     const start = () => (window.forestSound ? Promise.resolve() : new Promise((ok, no) => {
       const el = document.createElement("script"); el.src = snd.dataset.src; el.onload = ok; el.onerror = no; document.head.appendChild(el);
-    })).then(() => window.forestSound.play(document.body.classList.contains("is-night")));
+    })).then(() => { if (snd.getAttribute("aria-pressed") === "true") window.forestSound.play(document.body.classList.contains("is-night")); });
     snd.addEventListener("click", () => {
       const on = snd.getAttribute("aria-pressed") !== "true";
       label(on); keep(on ? "on" : "off");
@@ -301,6 +301,16 @@
       };
       addEventListener("pointerdown", first); addEventListener("keydown", first);
     }
+    // a video has its own sound: the forest is silent while one plays and comes back afterwards
+    let hushed = false;
+    document.querySelectorAll("video").forEach(v => {
+      v.addEventListener("play", () => {
+        document.querySelectorAll("video").forEach(o => { if (o !== v) o.pause(); });
+        if (snd.getAttribute("aria-pressed") === "true") { hushed = true; label(false); if (window.forestSound) window.forestSound.stop(); }
+      });
+      const back = () => { if (hushed && ![...document.querySelectorAll("video")].some(o => !o.paused && !o.ended)) { hushed = false; label(true); start(); } };
+      v.addEventListener("pause", back); v.addEventListener("ended", back);
+    });
   }
 
   // ---------------- story reader: progress bar, text size, paper/night (remembered in this browser)
