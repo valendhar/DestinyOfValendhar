@@ -855,8 +855,8 @@ MOVED = {"world/hayn.html": "world/elmara.html", "world/three-oaks.html": "world
          "devlog/bootcamp.html": "devlog/gameplay.html",
          # the sheets left the site on 27 Dec 2026
          "concept/heroes.html": "game/jobs.html", "concept/gear.html": "game/jobs.html", "concept/people.html": "characters/index.html",
-         "concept/creatures.html": "characters/creatures.html", "concept/props.html": "art/index.html",
-         "concept/index.html": "art/index.html", "concept/buildings.html": "art/landmarks.html", "concept/wolfwood.html": "art/wolfwood.html",
+         "concept/creatures.html": "characters/creatures.html", "concept/props.html": "art/landmarks.html",
+         "art/index.html": "art/landmarks.html", "concept/index.html": "art/landmarks.html", "concept/buildings.html": "art/landmarks.html", "concept/wolfwood.html": "art/wolfwood.html",
          "world/plants.html": "world/wolfwood.html"}
 
 

@@ -1,47 +1,5 @@
-"""Art: key art, scenes of the buildings, the Wolfwood and the barrow, views and interiors."""
-from components import compare, section
-
-
-def key_art(ctx):
-    t = ctx.t
-    swatches = [
-        ("#62B5EE", t("Clear sky", "Klarer Himmel")), ("#FFF6E4", t("Lime plaster", "Kalkputz")),
-        ("#D8584A", t("Clay tile", "Tonziegel")), ("#A9D84E", t("Sunlit leaves", "Laub in der Sonne")),
-        ("#6B6FB8", t("Shade", "Schatten")), ("#FFC45C", t("Lantern light", "Laternenlicht")),
-    ]
-    sw = "".join(f'<li><span class="swatch" style="background:{c}"></span><span class="sw-name">{n}</span>'
-                 f'<span class="sw-hex">{c}</span></li>' for c, n in swatches)
-    return section(f"""
-<div class="intro" style="margin-bottom:64px">
-  <div class="prose">
-    <p class="big">{t("Modern anime, painted by hand: clean lines and lively faces for the people, soft light and open skies for the world "
-                      "they walk through.",
-                      "Moderner Anime, von Hand gemalt: klare Linien und lebendige Gesichter für die Figuren, weiches Licht und weite "
-                      "Himmel für die Welt, durch die sie gehen.")}</p>
-    <p>{t("The default light is a clear day after rain: a warm sun, blue-violet shade that never turns black, and tall cream-white clouds. "
-          "Below the hill the page turns to night, and every lamp counts.",
-          "Das Standardlicht ist ein klarer Tag nach dem Regen: eine warme Sonne, blauviolette Schatten, die nie schwarz werden, und hohe, "
-          "cremeweiße Wolken. Unter dem Hügel wird es Nacht, und jede Lampe zählt.")}</p>
-  </div>
-  <div><ul class="swatches swatches-3">{sw}</ul></div>
-</div>
-{ctx.gallery([
-    ("KA-01", t("The main street at noon", "Die Hauptgasse am Mittag")),
-    ("KA-02", t("Market day around the fountain", "Markttag am Brunnen")),
-    ("KA-03", t("Arrival at the Rune Portal", "Ankunft am Runenportal")),
-    ("KA-04", t("The forge", "Die Schmiede")),
-    ("KA-05", t("Wolves at the forest edge", "Wölfe am Waldrand")),
-    ("KA-06", t("Inside the Wolfwood", "Im Wolfwood")),
-    ("KA-07", t("The wolf den", "Der Wolfsbau")),
-    ("KA-08", t("Elmara at night", "Elmara bei Nacht")),
-    ("VL-02", t("The alarm bell at dusk", "Die Alarmglocke in der Dämmerung")),
-    ("KA-09", t("Misty dawn at the mill pond", "Nebliger Morgen am Mühlteich")),
-], "gallery-2")}
-<h2 id="looks" style="margin-top:96px">{t("How the look changed", "Wie sich der Stil verändert hat")}</h2>
-<p class="lede">{t("Valendhar began as a painted, half-realistic world. Pull the slider to see the same places in their first look and in the new one.",
-                   "Valendhar begann als gemalte, halbrealistische Welt. Zieh am Regler und sieh dieselben Orte im ersten und im neuen Stil.")}</p>
-<div class="compares">{compare(ctx, "OLD-ACT-BE-01", "ACT-BE-01", ("Elmara from the air", "Elmara aus der Luft"))}
-{compare(ctx, "OLD-ACT-KA-01", "ACT-KA-01", ("The main street", "Die Hauptgasse"))}</div>""")
+"""Art: scenes of the buildings, the Wolfwood and the barrow, views and interiors."""
+from components import section
 
 
 def scenes(ctx, *groups):
@@ -129,6 +87,8 @@ def views(ctx):
     ("VW-08", t("The road out of town", "Die Straße aus der Stadt")),
     ("VW-09", t("The farmstead and fields", "Der Bauernhof und die Felder")),
     ("VW-10", t("From the forest ridge", "Vom Waldkamm")),
+    ("KA-02", t("Market day around the fountain", "Markttag am Brunnen")),
+    ("KA-08", t("The square at night", "Der Platz bei Nacht")),
 ], "gallery-2 gallery-169")}""")
 
 
@@ -154,10 +114,6 @@ def interiors(ctx):
 
 
 PAGES = {
-    "art/index.html": dict(
-        title=("Key Art", "Key Art"), kicker=("Art", "Kunst"),
-        lede=("Painted scenes from Elmara and the Wolfwood.", "Gemalte Szenen aus Elmara und dem Wolfwood."),
-        banner="KA-08", body=key_art),
     "art/landmarks.html": dict(
         title=("Buildings & Landmarks", "Gebäude & Wahrzeichen"), kicker=("Art", "Kunst"),
         lede=("Every tower, bridge and inn, on a day when something happens there.", "Jeder Turm, jede Brücke und das Gasthaus, an einem Tag, an dem dort etwas passiert."),

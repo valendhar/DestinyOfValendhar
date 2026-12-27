@@ -30,8 +30,7 @@ NAV = [
         (("People of Elmara", "Die Leute von Elmara"), "characters/index.html", []),
         (("Creatures", "Kreaturen"), "characters/creatures.html", []),
     ]),
-    (("Art", "Kunst"), "art/index.html", [
-        (("Key Art", "Key Art"), "art/index.html", []),
+    (("Art", "Kunst"), "art/landmarks.html", [
         (("Buildings & Landmarks", "Gebäude & Wahrzeichen"), "art/landmarks.html", []),
         (("Wolfwood & Barrow", "Wolfwood & Hügelgrab"), "art/wolfwood.html", []),
         (("Views", "Ansichten"), "art/views.html", []),
@@ -55,7 +54,7 @@ MENU = [
     (("The Journey", "Die Reise"), "journey/index.html", [(None, "The Journey")]),
     (("World", "Welt"), "world/index.html", [(None, "World")]),
     (("Characters", "Figuren"), "characters/index.html", [(None, "Characters")]),
-    (("Art", "Kunst"), "art/index.html", [(None, "Art")]),
+    (("Art", "Kunst"), "art/landmarks.html", [(None, "Art")]),
     (("Media", "Medien"), "media/index.html", []),
     (("DevLog", "DevLog"), "devlog/index.html", [(None, "DevLog")]),
 ]
@@ -69,7 +68,7 @@ PAGE_PIC = {
     "world/index.html": ["WORLD-BANNER"], "world/story.html": ["STORY-S13", "STORY-LAMPS"], "world/elmara.html": ["DAY-NIGHT", "KA-08"],
     "world/wolfwood.html": ["SD-03", "KA-06"], "world/road.html": ["RD-03", "VW-08"],
     "characters/index.html": ["PEOPLE-BANNER", "KA-02"], "characters/creatures.html": ["CREATURES-BANNER", "KA-05"],
-    "art/index.html": ["KA-08"], "art/views.html": ["VW-02"], "art/interiors.html": ["IT-01"], "media/index.html": ["KA-03"],
+    "art/views.html": ["VW-02"], "art/interiors.html": ["IT-01"], "media/index.html": ["KA-03"],
     "art/landmarks.html": ["LAND-NORTHGATE", "DAY-EVENING"], "art/wolfwood.html": ["TOMB-WOLVES", "DK-04"],
     "devlog/index.html": ["DL-69C90E95"], "devlog/greyboxing.html": ["DL-35B0E525"], "devlog/dungeon.html": ["DL-8E675D17"],
     "devlog/gameplay.html": ["DL-6844CB63"], "devlog/ui.html": ["DL-4F529178"],
