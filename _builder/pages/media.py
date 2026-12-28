@@ -13,7 +13,7 @@ from components import section
 
 # file name without ending, title, one line, length
 VIDEOS = [
-    ("wolfwood-teaser", ("In the Wolfwood", "Im Wolfwood"),
+    ("wolfwood-teaser", ("Destiny of Valendhar: First Chapter Teaser", "Destiny of Valendhar: Teaser zum ersten Kapitel"),
      ("A paladin, a ranger and three wolves on a forest path. The wolves are not the worst of it.",
       "Eine Paladinin, eine Waldläuferin und drei Wölfe auf einem Waldweg. Die Wölfe sind nicht das Schlimmste."), ("1 min 15 s", "1 Min. 15 Sek.")),
 ]
