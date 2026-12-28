@@ -146,7 +146,7 @@ def body(ctx):
         hero_cls = "hero hero-has-art"
         hero_art = (f'<div class="hero-stage"><div class="hero-art"><img class="hero-painting" src="{ctx.img_src(key, "full")}" alt="{alt}" fetchpriority="high">'
                     + _xmas(ctx, t) + ARRIVAL
-                    + (f'<h1 class="hero-logo"><img src="{ctx.img_src("TITLE-LOGO", "full")}" alt="Destiny of Valendhar" fetchpriority="high">'
+                    + (f'<h1 class="hero-logo"><img src="{ctx.img_src("TITLE-LOGO", "full")}" alt="Destiny of Valendhar: The Wolf\'s Vigil" fetchpriority="high">'
                        f'<img class="logo-light" src="{ctx.asset("assets/img/site/logo-light.webp")}" alt=""></h1>'
                        if ctx.has("TITLE-LOGO") else
                        '<h1 class="hero-wordmark"><span class="wm-small">Destiny of</span><span class="wm-big">Valendhar</span></h1>')

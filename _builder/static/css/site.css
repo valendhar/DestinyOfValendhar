@@ -1,6 +1,6 @@
 /* Destiny of Valendhar, site styles: "Edge of the wood" (December 2026)
    The page is the wood at dusk. Every picture ends in a dark line of spruces, and the title stands below it.
-   Colours come from the finished logo and the coats of arms: slate from the letters, bone from the dragon, brass and oxblood from the
+   Colours were taken from the first anime logo and the coats of arms: slate, bone, brass and oxblood from the
    kingdom's eagle. The rune light from the broken V only ever means "you are here" or "this is lit": current tab, focus, the lit road.
    Deeper under the hill (barrow, den, the dead) the same page turns towards violet night: body.is-night.
    Type: Marcellus shares the flared Roman letters of the logo; Alegreya Sans is the reading face. */
@@ -222,10 +222,10 @@ p { margin: 0 0 1em; }
 .hero { position: relative; }
 .hero-stage { position: relative; overflow: hidden; background: var(--ground); }
 .hero-art { position: relative; margin: 0 auto; }
-.hero-painting { width: 100%; aspect-ratio: 1672 / 941; max-height: calc(100svh - var(--header-h) - 235px); min-height: 340px; object-fit: cover; object-position: 50% 40%; }
+.hero-painting { width: 100%; aspect-ratio: 1672 / 941; max-height: calc(100svh - var(--header-h) - 235px); min-height: 340px; object-fit: cover; object-position: 50% 14%; }
 .hero-art::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, var(--ground), rgba(23, 28, 47, .28) 9%, transparent 24%), radial-gradient(ellipse 78% 90% at 50% 46%, transparent 58%, rgba(23, 28, 47, .5)); }
 .hero-art svg { width: 100%; height: auto; display: block; }
-.hero-logo { position: absolute; z-index: 2; margin: 0; left: 30%; top: 2.5%; width: 40%; max-width: 760px; }
+.hero-logo { position: absolute; z-index: 2; margin: 0; left: 41%; top: 2.5%; width: 33%; max-width: 720px; }   /* right of the White Mage's staff, above the black wolf */
 .hero-logo img { width: 100%; }
 .hero-logo .logo-light { position: absolute; inset: 0; height: 100%; mix-blend-mode: screen; opacity: .28; }
 /* the one moment at the start: the crack in the V lights up and settles */
@@ -255,7 +255,7 @@ p { margin: 0 0 1em; }
 .hero-copy .hero-sub { grid-row: 1 / span 2; grid-column: 2; }
 .hero-hook { font: 400 clamp(2rem, 3.5vw, 2.9rem)/1.1 var(--display); color: var(--head); margin: 0; text-wrap: balance; }
 .hero-sub { font-size: 1.22rem; line-height: 1.5; color: var(--soft); margin: 6px 0 18px; }
-@media (max-width: 860px) { .hero-copy { grid-template-columns: 1fr; } .hero-copy .hero-sub { grid-row: auto; grid-column: auto; margin-bottom: 0; } .hero-copy .cta-row { grid-row: auto; } .hero-logo { left: 18%; width: 64%; top: 4%; } }
+@media (max-width: 860px) { .hero-copy { grid-template-columns: 1fr; } .hero-copy .hero-sub { grid-row: auto; grid-column: auto; margin-bottom: 0; } .hero-copy .cta-row { grid-row: auto; } .hero-logo { left: 37%; width: 48%; top: 3%; } }
 /* ---------- facts & intro ---------- */
 .facts { margin: 0; }
 .facts div { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 9.5em 1fr; gap: 16px; }
