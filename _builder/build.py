@@ -136,6 +136,10 @@ UI = {
     "found_next": ("Not yet visited:", "Noch nicht besucht:"),
     "found_all": ("You have seen every page. Thank you for travelling with us.", "Du hast jede Seite gesehen. Danke, dass du mit uns gereist bist."),
     "found_label": ("Places found", "Gefundene Orte"),
+    "found_ask": ("Valendhar has {total} places to find. Shall I count yours?", "In Valendhar gibt es {total} Orte zu finden. Soll ich deine zählen?"),
+    "found_ask_note": ("The list stays in your browser and is not sent to anyone.", "Die Liste bleibt in deinem Browser und wird an niemanden gesendet."),
+    "found_start": ("Count my places", "Meine Orte zählen"),
+    "found_stop": ("Stop counting and delete the list", "Nicht mehr zählen und Liste löschen"),
     "prev_page": ("Previous page: {}", "Vorherige Seite: {}"),
     "start_over": ("Back to the front page", "Zurück zur Startseite"),
     "sound": ("Sound", "Ton"),
@@ -655,14 +659,15 @@ def pager(ctx):
 
 
 def found_box(ctx):
-    """Discovered places: the visitor's browser remembers which pages they opened (only there, nothing is sent anywhere).
+    """Discovered places: once the visitor asks for it, their browser remembers which pages they opened (only there, nothing is sent).
     site.js fills in the count, lights one diamond per page found and names one page not yet visited."""
     places = all_paths()
     data = esc(json.dumps([[p, ctx.url(p), tr(trail[-1] if not (len(trail) > 1 and p.endswith("index.html")) else trail[0], ctx.lang)]
                            for p, trail in places], ensure_ascii=False))
     return (f'<div class="found wrap" hidden data-place="{ctx.path}" data-places="{data}" data-text="{esc(ctx.ui("found"))}" '
-            f'data-next="{esc(ctx.ui("found_next"))}" data-all="{esc(ctx.ui("found_all"))}">'
-            f'<p class="found-text" aria-live="polite"></p><ol class="found-row" aria-label="{esc(ctx.ui("found_label"))}"></ol></div>')
+            f'data-next="{esc(ctx.ui("found_next"))}" data-all="{esc(ctx.ui("found_all"))}" '
+            f'data-ask="{esc(ctx.ui("found_ask"))}" data-ask-note="{esc(ctx.ui("found_ask_note"))}" data-start="{esc(ctx.ui("found_start"))}" data-stop="{esc(ctx.ui("found_stop"))}">'
+            f'<p class="found-text" aria-live="polite"></p><ol class="found-row" aria-label="{esc(ctx.ui("found_label"))}"></ol><button type="button" class="found-btn"></button></div>')
 
 
 OUTSIDE_MENU = {}       # pages that only the footer links to (the Impressum): path -> title, filled in by main()

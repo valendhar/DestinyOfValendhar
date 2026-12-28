@@ -101,32 +101,53 @@
     light();
   } else if (way) way.querySelectorAll(".waypoint").forEach(li => li.classList.add("lit"));
 
-  // ---------------- discovered places: kept only in this browser, never sent anywhere
+  // ---------------- discovered places: counted only after the visitor has asked for it, kept only in this browser, never sent
+  // anywhere. "Stop" deletes the list. (The old key vd-found was filled without asking, so it is removed.)
   const found = document.querySelector(".found");
   if (found) {
-    let seen = [];
-    try { seen = JSON.parse(localStorage.getItem("vd-found") || "[]"); } catch (e) {}
-    const here = found.dataset.place;
-    if (!seen.includes(here)) { seen.push(here); try { localStorage.setItem("vd-found", JSON.stringify(seen)); } catch (e) {} }
-    const places = JSON.parse(found.dataset.places), have = new Set(seen);
-    const n = places.filter(([p]) => have.has(p)).length;
-    const row = found.querySelector(".found-row"), text = found.querySelector(".found-text");
-    places.forEach(([p, url, name]) => {
-      const li = document.createElement("li");
-      li.title = name;
-      if (have.has(p)) li.className = p === here ? "is-here" : "is-found";
-      row.appendChild(li);
+    const KEY = "vd-places", d = found.dataset, places = JSON.parse(d.places);
+    const row = found.querySelector(".found-row"), text = found.querySelector(".found-text"), btn = found.querySelector(".found-btn");
+    const menu = document.querySelectorAll(".m-list a[data-place]");
+    let seen = null;                                      // null: not counting
+    try { localStorage.removeItem("vd-found"); seen = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* storage blocked */ }
+    if (!Array.isArray(seen)) seen = null;
+    const show = () => {
+      const small = document.createElement("small"), have = new Set(seen || []);
+      if (seen && !have.has(d.place) && places.some(([p]) => p === d.place)) {
+        seen.push(d.place); have.add(d.place);
+        try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) { /* counts this page only */ }
+      }
+      row.textContent = "";
+      row.hidden = !seen;
+      if (seen) {
+        places.forEach(([p, url, name]) => {
+          const li = document.createElement("li");
+          li.title = name;
+          if (have.has(p)) li.className = p === d.place ? "is-here" : "is-found";
+          row.appendChild(li);
+        });
+        text.textContent = d.text.replace("{n}", places.filter(([p]) => have.has(p)).length).replace("{total}", places.length);
+        const next = places.find(([p]) => !have.has(p));
+        if (next) {
+          small.append(d.next + " ");
+          const a = document.createElement("a"); a.href = next[1]; a.textContent = next[2]; small.appendChild(a);
+        } else small.textContent = d.all;
+      } else {
+        text.textContent = d.ask.replace("{total}", places.length);
+        small.textContent = d.askNote;
+      }
+      text.appendChild(small);
+      btn.textContent = seen ? d.stop : d.start;
+      btn.classList.toggle("is-stop", !!seen);
+      menu.forEach(a => a.classList.toggle("is-found", have.has(a.dataset.place)));
+    };
+    btn.addEventListener("click", () => {
+      seen = seen ? null : [];
+      if (!seen) try { localStorage.removeItem(KEY); } catch (e) { /* nothing was kept */ }
+      show();
     });
-    text.textContent = found.dataset.text.replace("{n}", n).replace("{total}", places.length);
-    const next = places.find(([p]) => !have.has(p));
-    const small = document.createElement("small");
-    if (next) {
-      small.append(found.dataset.next + " ");
-      const a = document.createElement("a"); a.href = next[1]; a.textContent = next[2]; small.appendChild(a);
-    } else small.textContent = found.dataset.all;
-    text.appendChild(small);
+    show();
     found.hidden = false;
-    document.querySelectorAll(".m-list a[data-place]").forEach(a => { if (have.has(a.dataset.place)) a.classList.add("is-found"); });
   }
 
   // ---------------- party menus: the amber cursor goes to the face pointed at, the card below shows who it is
