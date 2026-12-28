@@ -14,7 +14,7 @@ from components import section
 SERIES = {
     "greyboxing": dict(
         path="devlog/greyboxing.html", name=("Town greyboxing", "Greyboxing der Stadt"),
-        lede=("Elmara blocked out in Unreal Engine, before anything is modeled.", "Elmara in der Unreal Engine als Blöcke angelegt, bevor etwas modelliert wird."),
+        lede=("Hayn blocked out in Unreal Engine, before anything is modeled.", "Hayn in der Unreal Engine als Blöcke angelegt, bevor etwas modelliert wird."),
         text=("Simple blocks for every building, street, wall and gate, walked through to check the town's size and feel. Each "
               "part picks up where the last one stopped.",
               "Einfache Blöcke für jedes Gebäude, jede Gasse, Mauer und jedes Tor, zu Fuß abgelaufen, um Größe und Gefühl der "
@@ -32,10 +32,10 @@ SERIES = {
         lede=("The game's systems blocked out and tested before they go into the town.",
               "Die Systeme des Spiels als Rohbau angelegt und getestet, bevor sie in die Stadt kommen."),
         text=("Greyboxing for how the game plays rather than how it looks: on the Bootcamp, a plain test map next to the town, "
-              "quests, jobs and guilds are built and tried out one at a time, and only what works moves into Elmara.",
+              "quests, jobs and guilds are built and tried out one at a time, and only what works moves into Hayn.",
               "Greyboxing dafür, wie sich das Spiel spielt, nicht wie es aussieht: Auf dem Bootcamp, einer schlichten Testkarte "
               "neben der Stadt, werden Quests, Jobs und Gilden einzeln gebaut und ausprobiert, und nur was funktioniert, "
-              "kommt nach Elmara.")),
+              "kommt nach Hayn.")),
     "ui": dict(
         path="devlog/ui.html", name=("Interface", "Benutzeroberfläche"),
         lede=("The game's own interface, built and tested piece by piece in Unreal Engine.",
@@ -51,9 +51,9 @@ SERIES = {
 VIDEOS = [
     dict(loom="69c90e95a88d42f2b42c090bd647b8b0", series="greyboxing", ratio="4 / 3", minutes=("2½ min", "2½ Min."), when=("November 2026", "November 2026"),
          title=("The first walk through the town", "Der erste Gang durch die Stadt"),
-         text=("The first walk through Elmara in Unreal Engine: simple blocks for every building, the streets, the wall and the gates, "
+         text=("The first walk through Hayn in Unreal Engine: simple blocks for every building, the streets, the wall and the gates, "
                "to check that the town has the right size and feels right before anything is modeled.",
-               "Der erste Gang durch Elmara in der Unreal Engine: einfache Blöcke für jedes Gebäude, die Gassen, die Mauer und die Tore, "
+               "Der erste Gang durch Hayn in der Unreal Engine: einfache Blöcke für jedes Gebäude, die Gassen, die Mauer und die Tore, "
                "um zu prüfen, ob die Stadt die richtige Größe hat und sich richtig anfühlt, bevor etwas modelliert wird.")),
     dict(loom="35b0e525d46b45db979834cd7fd38fc8", series="greyboxing", ratio="4 / 3", minutes=("2½ min", "2½ Min."), when=("November 2026", "November 2026"),
          title=("Timber frames and trees", "Fachwerk und Bäume"),
@@ -67,11 +67,11 @@ VIDEOS = [
          title=("The first quest", "Die erste Quest"),
          text=("A testing ground built next to the town, where each gameplay system is tried out on its own before it goes into the "
                "real world. This first greybox area tests quests: the player takes on a task, the objectives track each step, and the "
-               "quest completes. Small and plain on purpose, so that what works here can later be placed in Elmara with confidence.",
+               "quest completes. Small and plain on purpose, so that what works here can later be placed in Hayn with confidence.",
                "Ein Testgelände neben der Stadt, auf dem jedes Gameplay-System für sich ausprobiert wird, bevor es in die echte Welt "
                "kommt. Dieser erste Greybox-Bereich testet Quests: Die Spielfigur nimmt eine Aufgabe an, die Ziele verfolgen jeden "
                "Schritt, und die Quest wird abgeschlossen. Bewusst klein und schlicht, damit das, was hier funktioniert, später mit "
-               "Sicherheit in Elmara eingebaut werden kann.")),
+               "Sicherheit in Hayn eingebaut werden kann.")),
     dict(loom="73aadce009fd426cb5bf49760992f193", series="gameplay", ratio="4 / 3", minutes=("3 min", "3 Min."), when=("November 2026", "November 2026"),
          title=("Jobs, cursors and selection", "Jobs, Mauszeiger und Auswahl"),
          text=("Three systems that make the town readable and the hero flexible. The cursor now changes as it passes over people: "
@@ -175,9 +175,9 @@ VIDEOS = [
                "dieselbe Weise wieder ablegen.")),
     dict(loom="c674ed183cbe458680cd257bfe9ab98f", series="greyboxing", ratio="4 / 3", minutes=("4 min", "4 Min."), when=("November 2026", "November 2026"),
          title=("Detailing the town", "Die Stadt im Detail"),
-         text=("The greybox of Elmara filled in with the new meshes and props: the town's streets and buildings get their details, "
+         text=("The greybox of Hayn filled in with the new meshes and props: the town's streets and buildings get their details, "
                "so it starts to look like a lived-in place rather than a set of blocks.",
-               "Das Greyboxing von Elmara, ausgefüllt mit den neuen Meshes und Requisiten: Die Gassen und Gebäude der Stadt bekommen "
+               "Das Greyboxing von Hayn, ausgefüllt mit den neuen Meshes und Requisiten: Die Gassen und Gebäude der Stadt bekommen "
                "ihre Details, sodass sie wie ein bewohnter Ort wirkt statt wie eine Reihe von Blöcken.")),
     dict(loom="597eb74e841045be9fce06a95336e3e6", series="gameplay", ratio="4 / 3", minutes=("3½ min", "3½ Min."), when=("November 2026", "November 2026"),
          title=("A first combat test", "Ein erster Kampftest"),

@@ -1,4 +1,4 @@
-"""Characters: the people of Elmara, and the creatures of the Wolfwood."""
+"""Characters: the people of Hayn, and the creatures of the Wolfwood."""
 from components import T, catalog, feature, party, quote, section, tags
 import nature_data
 from held_for_release import held
@@ -7,9 +7,9 @@ from people_data import DE_NAME, GROUPS
 PEOPLE = [
     ("CH-ROLAND", ("Captain Roland", "Hauptmann Roland"), ("Captain of the watch", "Hauptmann der Wache"),
      ("Town Hall & Watch House", "Rathaus & Wachhaus"),
-     ("A tired, decent border captain with too much road to guard and too few people to guard it. He gives you your first "
+     ("A tired, decent captain with too much road to guard and too few people to guard it. He gives you your first "
       "task and most of the ones after it.",
-      "Ein müder, anständiger Grenzhauptmann mit zu viel Straße zum Bewachen und zu wenig Leuten dafür. Er gibt dir deine erste "
+      "Ein müder, anständiger Hauptmann mit zu viel Straße zum Bewachen und zu wenig Leuten dafür. Er gibt dir deine erste "
       "Aufgabe und die meisten danach."),
      ("You can hold a weapon? Good. That puts you ahead of most of my watch.",
       "Du kannst eine Waffe halten? Gut. Damit bist du den meisten meiner Wache voraus.")),
@@ -29,7 +29,7 @@ PEOPLE = [
       "mit all ihren Fehlern und gibt ihr einen Namen. Die Zeichnungen sind nicht gut. Die Namen schon."),
      ("That was already broken.", "Das war vorher schon kaputt.")),
     ("CH-OSRIC", ("Osric", "Osric"), ("Your grandfather", "Dein Großvater"),
-     ("At home in Elmara", "Zu Hause in Elmara"),
+     ("At home in Hayn", "Zu Hause in Hayn"),
      ("Seventy and upright, with a walking stick he does not need yet. He peels an apple in a single strip and is cross all day if it "
       "breaks. Ask him a question, and he gives you something to do.",
       "Siebzig und aufrecht, mit einem Gehstock, den er noch nicht braucht. Er schält einen Apfel in einem einzigen Streifen und ärgert "
@@ -37,34 +37,34 @@ PEOPLE = [
      ("Fetch the water. Then we'll talk.", "Hol das Wasser. Dann reden wir.")),
     ("CH-BRON", ("Bron", "Bron"), ("Drill master · Paladin guild", "Drillmeister · Paladin-Gilde"),
      ("Barracks & Training Yard", "Kaserne & Übungsplatz"),
-     ("Gruff, loud, and right more often than anyone likes. Bron has trained every guard in Elmara.",
-      "Barsch, laut und öfter im Recht, als irgendwem lieb ist. Bron hat jede Wache in Elmara ausgebildet."),
+     ("Gruff, loud, and right more often than anyone likes. Bron has trained every guard in Hayn.",
+      "Barsch, laut und öfter im Recht, als irgendwem lieb ist. Bron hat jede Wache in Hayn ausgebildet."),
      ("Shield up. Again.", "Schild hoch. Nochmal.")),
-    ("CH-HAGEN", ("Calder", "Calder"), ("Ranger master · Ranger guild", "Rangermeister · Ranger-Gilde"),
+    ("CH-HAGEN", ("Hagen", "Hagen"), ("Ranger master · Ranger guild", "Rangermeister · Ranger-Gilde"),
      ("Hunters' Lodge", "Jägerhütte"),
-     ("Quiet. Calder knows the Wolfwood better than anyone alive, and was the first to notice the pack changing.",
-      "Ruhig. Calder kennt den Wolfwood besser als jeder andere, und er hat als Erster bemerkt, dass sich das Rudel verändert."),
+     ("Quiet. Hagen knows the Wolfwood better than anyone alive, and was the first to notice the pack changing.",
+      "Ruhig. Hagen kennt den Wolfwood besser als jeder andere, und er hat als Erster bemerkt, dass sich das Rudel verändert."),
      ("They're not hungry. That's what worries me.", "Sie sind nicht hungrig. Das macht mir Sorgen.")),
     ("CH-MIRA", ("Mira", "Mira"), ("Herbalist · White Mage guild", "Kräuterkundige · Weißmagier-Gilde"),
      ("Herbalist's House & Spring Shrine", "Kräuterhaus & Quellschrein"),
-     ("Warm and practical, and a Shumadii, one of the long-lived people of the north. Mira patches up the town, sells herbs, and teaches healing at the old spring shrine in her garden. After forty years she is still the new herbalist.",
-      "Warmherzig und praktisch, und eine Shumadii aus dem langlebigen Volk des Nordens. Mira flickt die Stadt zusammen, verkauft Kräuter und lehrt das Heilen am alten Quellschrein in ihrem Garten. Nach vierzig Jahren ist sie noch immer die neue Kräuterfrau."),
+     ("Warm and practical, and a Shumadii, one of the long-lived people of Ellyrvald. Mira patches up the town, sells herbs, and teaches healing at the old spring shrine in her garden. After forty years she is still the new herbalist.",
+      "Warmherzig und praktisch, und eine Shumadii aus dem langlebigen Volk von Ellyrvald. Mira flickt die Stadt zusammen, verkauft Kräuter und lehrt das Heilen am alten Quellschrein in ihrem Garten. Nach vierzig Jahren ist sie noch immer die neue Kräuterfrau."),
      ("Sit. Drink this. Then tell me which wolf.", "Setz dich. Trink das. Dann sag mir, welcher Wolf.")),
     ("CH-ELWYN", ("Elwyn", "Elwyn"), ("The mage · Elementalist guild", "Der Magier · Elementaristen-Gilde"),
      ("Elwyn's Tower", "Elwyns Turm"),
-     ("A Shumadii, older than anyone in Elmara can remember. Curious and slightly distracted, with candles melted onto stacks of books. The red glow in the tower window at night "
+     ("A Shumadii, older than anyone in Hayn can remember. Curious and slightly distracted, with candles melted onto stacks of books. The red glow in the tower window at night "
       "is the only magic most townsfolk ever see.",
-      "Ein Shumadii, älter, als sich irgendwer in Elmara erinnern kann. Neugierig und etwas zerstreut, mit Kerzen, die auf Bücherstapeln heruntergebrannt sind. Das rote Leuchten im "
+      "Ein Shumadii, älter, als sich irgendwer in Hayn erinnern kann. Neugierig und etwas zerstreut, mit Kerzen, die auf Bücherstapeln heruntergebrannt sind. Das rote Leuchten im "
       "Turmfenster ist die einzige Magie, die die meisten Stadtbewohner je sehen."),
      ("Ah, a student. Mind the books. And the floor. And that.", "Ah, ein Schüler. Pass auf die Bücher auf. Und den Boden. Und darauf.")),
-    ("CH-HALDOR", ("Harlan", "Harlan"), ("The smith", "Der Schmied"), ("The forge", "Die Schmiede"),
-     ("Father of Joren and Liora. Harlan sells weapons and armour, buys pelts, and will teach anyone with five pelts and some iron how to make a pair of bracers.",
-      "Der Vater von Joren und Liora. Harlan verkauft Waffen und Rüstungen, kauft Felle und bringt jedem, der fünf Felle und etwas Eisen hat, bei, wie man Armschienen macht."),
+    ("CH-HALDOR", ("Hermann", "Hermann"), ("The smith", "Der Schmied"), ("The forge", "Die Schmiede"),
+     ("Father of Joren and Liora. Hermann sells weapons and armour, buys pelts, and will teach anyone with five pelts and some iron how to make a pair of bracers.",
+      "Der Vater von Joren und Liora. Hermann verkauft Waffen und Rüstungen, kauft Felle und bringt jedem, der fünf Felle und etwas Eisen hat, bei, wie man Armschienen macht."),
      ("Pelts. Not scraps. Pelts.", "Felle. Keine Fetzen. Felle.")),
-    ("CH-ELFRIEDE", ("Old Elfrida", "Die alte Elfrida"), ("Storekeeper", "Krämerin"), ("General store", "Krämerladen"),
-     ("Potions, rope, lamps and bags, on the square. Old Elfrida sells you what you need, which is not always what "
+    ("CH-ELFRIEDE", ("Old Elfriede", "Die alte Elfriede"), ("Storekeeper", "Krämerin"), ("General store", "Krämerladen"),
+     ("Potions, rope, lamps and bags, on the square. Old Elfriede sells you what you need, which is not always what "
       "you asked for.",
-      "Tränke, Seile, Lampen und Taschen, am Platz. Die alte Elfrida verkauft dir, was du brauchst, und das ist nicht immer "
+      "Tränke, Seile, Lampen und Taschen, am Platz. Die alte Elfriede verkauft dir, was du brauchst, und das ist nicht immer "
       "das, wonach du gefragt hast."),
      ("Bags, bread, bandages. If it's not here, you don't need it.",
       "Taschen, Brot, Verbände. Was es hier nicht gibt, brauchst du nicht.")),
@@ -76,9 +76,9 @@ PEOPLE = [
       "Bett, Eintopf, Bier. In der Reihenfolge, wenn du Verstand hast.")),
     ("CH-LYVARA", ("Lyvara", "Lyvara"), ("Priestess and healer of the Temple of Arcadhos", "Priesterin und Heilerin des Tempels des Arcadhos"),
      ("The barrow beneath the hill", "Das Hügelgrab unter dem Hügel"),
-     ("Half-Shumadii, grown up in the Temple in Illyron among old people and older books. She walks alone from tomb to tomb, "
+     ("Half-Shumadii, grown up in the Temple in Frankfurt among old people and older books. She walks alone from tomb to tomb, "
       "talks to the graves about the weather, and can use that staff. She is the one who breaks the amber and catches you.",
-      "Halb Shumadii, aufgewachsen im Tempel in Illyron unter alten Leuten und noch älteren Büchern. Sie geht allein von Grab zu Grab, "
+      "Halb Shumadii, aufgewachsen im Tempel in Frankfurt unter alten Leuten und noch älteren Büchern. Sie geht allein von Grab zu Grab, "
       "erzählt den Toten vom Wetter und kann mit diesem Stab umgehen. Sie ist es, die den Bernstein zerbricht und dich auffängt."),
      ("Good. You're breathing. That's the hard part, the rest is walking.",
       "Gut. Du atmest. Das war der schwere Teil, der Rest ist Laufen.")),
@@ -109,7 +109,7 @@ def people(ctx):
   <div class="person-text"><h2>{T(ctx, name)}</h2><p class="person-role">{T(ctx, role)}</p>
   {quote(ctx, line, name)}<p class="big">{T(ctx, text)}</p>{tags(ctx, [where])}
   <div class="person-extra">{ctx.figure("ACT-" + img, caption=T(ctx, name), alt=T(ctx, name), show_caption=False) if ctx.has("ACT-" + img) else ""}</div></div></article>""")
-    names = party(ctx, t("The people of Elmara", "Die Leute von Elmara"), [
+    names = party(ctx, t("The people of Hayn", "Die Leute von Hayn"), [
         dict(href=f"#{i[3:].lower()}", img="FACE-" + FACE.get(i, i[3:]), name=T(ctx, n), colour=COLOUR[i],
              rows=[(t("Who", "Wer"), T(ctx, r)), (t("Where you meet them", "Wo du sie triffst"), T(ctx, w))])
         for i, n, r, w, *_ in PEOPLE if ctx.has("FACE-" + FACE.get(i, i[3:]))], "party-people")
@@ -126,8 +126,8 @@ def people(ctx):
         ("Pell and Posy are twins, eight years old. They were on the cart that came without a driver.",
          "Pell und Posy sind Zwillinge, acht Jahre alt. Sie saßen auf dem Karren, der ohne Kutscher ankam.")]) if ctx.has("NP-11") else ""
     return section(f"""
-<p class="lede">{t("Short, grounded and a little dry: the people who run Elmara and send you out of it.",
-                   "Kurz, bodenständig und ein wenig trocken: die Leute, die Elmara am Laufen halten und dich hinausschicken.")}</p>
+<p class="lede">{t("Short, grounded and a little dry: the people who run Hayn and send you out of it.",
+                   "Kurz, bodenständig und ein wenig trocken: die Leute, die Hayn am Laufen halten und dich hinausschicken.")}</p>
 {names}
 {"".join(rows)}""") + f"""<section class="folk"><div class="wrap section">
 <h2 class="folk-title">{t("And everyone else you pass in the street", "Und alle anderen, an denen du auf der Straße vorbeigehst")}</h2>
@@ -169,17 +169,17 @@ def creatures(ctx):
 
 PAGES = {
     "characters/index.html": dict(
-        title=("People of Elmara", "Die Leute von Elmara"), kicker=("Characters", "Figuren"),
+        title=("People of Hayn", "Die Leute von Hayn"), kicker=("Characters", "Figuren"),
         lede=("A captain, two old friends, a grandfather who keeps something back, four guild masters, a smith, a storekeeper, an innkeeper, "
-              "a healer from Illyron, and the town around them.",
+              "a healer from Frankfurt, and the town around them.",
               "Ein Hauptmann, zwei alte Freunde, ein Großvater, der etwas verschweigt, vier Gildenmeister, ein Schmied, eine Krämerin, eine "
-              "Wirtin, eine Heilerin aus Illyron und die Stadt um sie herum.") if not held("CH-LIORA-FULL") else
-             ("A captain, an old friend, four guild masters, a smith, a storekeeper, an innkeeper, a healer from Illyron, and the town around them.",
-              "Ein Hauptmann, ein alter Freund, vier Gildenmeister, ein Schmied, eine Krämerin, eine Wirtin, eine Heilerin aus Illyron und die Stadt um sie herum."),
+              "Wirtin, eine Heilerin aus Frankfurt und die Stadt um sie herum.") if not held("CH-LIORA-FULL") else
+             ("A captain, an old friend, four guild masters, a smith, a storekeeper, an innkeeper, a healer from Frankfurt, and the town around them.",
+              "Ein Hauptmann, ein alter Freund, vier Gildenmeister, ein Schmied, eine Krämerin, eine Wirtin, eine Heilerin aus Frankfurt und die Stadt um sie herum."),
         banner=["PEOPLE-BANNER", "KA-02"], body=people),
     "characters/creatures.html": dict(
         title=("Creatures", "Kreaturen"), kicker=("Characters", "Figuren"),
-        lede=("What sings, grazes, glows and bites between Elmara and the hill.",
-              "Was zwischen Elmara und dem Hügel singt, grast, leuchtet und beißt."),
+        lede=("What sings, grazes, glows and bites between Hayn and the hill.",
+              "Was zwischen Hayn und dem Hügel singt, grast, leuchtet und beißt."),
         banner=["CREATURES-BANNER", "KA-05"], body=creatures),
 }
