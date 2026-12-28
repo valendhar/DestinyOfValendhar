@@ -15,7 +15,7 @@ from components import section
 VIDEOS = [
     ("wolfwood-teaser", ("In the Wolfwood", "Im Wolfwood"),
      ("A paladin, a ranger and three wolves on a forest path. The wolves are not the worst of it.",
-      "Eine Paladinin, eine Waldläuferin und drei Wölfe auf einem Waldweg. Die Wölfe sind nicht das Schlimmste."), ("1 min", "1 Min.")),
+      "Eine Paladinin, eine Waldläuferin und drei Wölfe auf einem Waldweg. Die Wölfe sind nicht das Schlimmste."), ("1 min 15 s", "1 Min. 15 Sek.")),
 ]
 
 # picture id, caption. A screenshot that is not there yet is left out.
