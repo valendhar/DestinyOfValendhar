@@ -745,7 +745,7 @@ def first_uploaded(ids):
     return ids
 
 
-SITE_URL = "https://valendhar.github.io/DestinyOfValendhar/"
+SITE_URL = "https://destinyofvalendhar.com/"
 
 
 def share_picture(img_id):
