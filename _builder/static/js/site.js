@@ -296,42 +296,78 @@
     up.addEventListener("click", e => { e.preventDefault(); scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); });
   }
 
-  // ---------------- sound: silent until the visitor turns it on; the choice is remembered in this browser. The player loads only then.
+  // ---------------- music: the main title theme, quietly. Silent until the visitor turns it on; the choice is remembered in this
+  // browser, and the file loads only then. From page to page it goes on where it was (kept until the tab is closed).
+  // The file itself is quiet (about -28 LUFS), because iPhones ignore the volume set here.
   const snd = document.querySelector(".sound-toggle");
   if (snd) {
-    const keep = v => { try { localStorage.setItem("forest-sound", v); } catch (e) { /* not kept */ } };
-    const wanted = () => { try { return localStorage.getItem("forest-sound") === "on"; } catch (e) { return false; } };
+    const VOLUME = 1, AT = "music-at";
+    const keep = v => { try { localStorage.setItem("site-music", v); localStorage.removeItem("forest-sound"); } catch (e) { /* not kept */ } };
+    const wanted = () => { try { return localStorage.getItem("site-music") === "on"; } catch (e) { return false; } };
+    const isOn = () => snd.getAttribute("aria-pressed") === "true";
     const label = on => {
       snd.setAttribute("aria-pressed", on ? "true" : "false");
       snd.title = on ? snd.dataset.off : snd.dataset.on;
       snd.setAttribute("aria-label", snd.title);
     };
-    const start = () => (window.forestSound ? Promise.resolve() : new Promise((ok, no) => {
-      const el = document.createElement("script"); el.src = snd.dataset.src; el.onload = ok; el.onerror = no; document.head.appendChild(el);
-    })).then(() => { if (snd.getAttribute("aria-pressed") === "true") window.forestSound.play(document.body.classList.contains("is-night")); });
+    let music = null, fading = 0, away = false;       // away: another tab or app is in front, the music waits
+    const mark = () => { if (music && music.currentTime) try { sessionStorage.setItem(AT, music.currentTime.toFixed(2)); } catch (e) { /* starts from the beginning */ } };
+    const fade = (to, ms, then) => {
+      clearInterval(fading);
+      const from = music.volume, t0 = performance.now();
+      fading = setInterval(() => {
+        const k = Math.min(1, (performance.now() - t0) / ms);
+        music.volume = Math.min(1, Math.max(0, from + (to - from) * k));
+        if (k === 1) { clearInterval(fading); if (then) then(); }
+      }, 40);
+    };
+    const start = () => {
+      if (!music) {
+        music = new Audio(snd.dataset.src);
+        music.addEventListener("ended", () => setTimeout(() => {      // it rings out, rests three seconds and begins again
+          if (!isOn() || !music.paused) return;
+          music.currentTime = 0;
+          if (document.hidden) away = true; else start().catch(() => {});
+        }, 3000));
+        music.volume = 0;
+        let at = 0;
+        try { at = parseFloat(sessionStorage.getItem(AT)) || 0; } catch (e) { /* from the beginning */ }
+        if (at) music.addEventListener("loadedmetadata", () => { if (at < music.duration - 1) music.currentTime = at; }, { once: true });
+        setInterval(() => { if (!music.paused) mark(); }, 2000);
+      }
+      return music.play().then(() => { if (isOn()) fade(VOLUME, 1800); else music.pause(); });
+    };
+    const stop = () => { if (music) { mark(); fade(0, 600, () => music.pause()); } };
     snd.addEventListener("click", () => {
-      const on = snd.getAttribute("aria-pressed") !== "true";
+      const on = !isOn();
       label(on); keep(on ? "on" : "off");
-      if (on) start(); else if (window.forestSound) window.forestSound.stop();
+      if (on) start().catch(() => label(false)); else stop();
     });
-    if (wanted()) {               // browsers allow sound on a new page only after a click or key: start with the first one
+    if (wanted()) {               // some browsers allow sound on a new page only after a click or key: then it starts with the first one
       label(true);
-      const first = e => {
-        removeEventListener("pointerdown", first); removeEventListener("keydown", first);
-        if (!(e.target.closest && e.target.closest(".sound-toggle")) && snd.getAttribute("aria-pressed") === "true") start();
-      };
-      addEventListener("pointerdown", first); addEventListener("keydown", first);
-    }
-    // a video has its own sound: the forest is silent while one plays and comes back afterwards
-    let hushed = false;
-    document.querySelectorAll("video").forEach(v => {
-      v.addEventListener("play", () => {
-        document.querySelectorAll("video").forEach(o => { if (o !== v) o.pause(); });
-        if (snd.getAttribute("aria-pressed") === "true") { hushed = true; label(false); if (window.forestSound) window.forestSound.stop(); }
+      start().catch(() => {
+        const first = e => {
+          removeEventListener("pointerdown", first); removeEventListener("keydown", first);
+          if (!(e.target.closest && e.target.closest(".sound-toggle")) && isOn()) start().catch(() => {});
+        };
+        addEventListener("pointerdown", first); addEventListener("keydown", first);
       });
-      const back = () => { if (hushed && ![...document.querySelectorAll("video")].some(o => !o.paused && !o.ended)) { hushed = false; label(true); start(); } };
-      v.addEventListener("pause", back); v.addEventListener("ended", back);
+    }
+    addEventListener("pagehide", mark);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { if (music && !music.paused) { away = true; mark(); music.pause(); } }
+      else if (away) { away = false; if (isOn()) start().catch(() => {}); }
     });
+    // a video has its own sound: the music is silent while one plays and comes back afterwards
+    let hushed = false;
+    const hush = () => { if (isOn()) { hushed = true; label(false); stop(); } };
+    const back = () => { if (hushed) { hushed = false; label(true); start().catch(() => {}); } };
+    document.querySelectorAll("video").forEach(v => {
+      v.addEventListener("play", () => { document.querySelectorAll("video").forEach(o => { if (o !== v) o.pause(); }); hush(); });
+      const over = () => { if (![...document.querySelectorAll("video")].some(o => !o.paused && !o.ended)) back(); };
+      v.addEventListener("pause", over); v.addEventListener("ended", over);
+    });
+    document.addEventListener("devlog-video", e => { if (e.detail) hush(); else back(); });
   }
 
   // ---------------- story reader: progress bar, text size, paper/night (remembered in this browser)
@@ -434,6 +470,7 @@
       f.referrerPolicy = "strict-origin-when-cross-origin";
       f.style.aspectRatio = d.ratio;
       frame.appendChild(f);
+      document.dispatchEvent(new CustomEvent("devlog-video", { detail: true }));
     };
     const openCard = a => {
       list = [...a.closest(".dl-grid").querySelectorAll(".dl-open")];
@@ -455,6 +492,7 @@
     dlv.addEventListener("click", e => { if (e.target === dlv) dlv.close(); });
     dlv.addEventListener("close", () => {
       frame.innerHTML = "";   // stops the video
+      document.dispatchEvent(new CustomEvent("devlog-video", { detail: false }));
       history.replaceState(null, "", location.pathname + location.search);
       if (opener) opener.focus();
     });

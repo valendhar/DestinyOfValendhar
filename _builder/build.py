@@ -143,8 +143,8 @@ UI = {
     "prev_page": ("Previous page: {}", "Vorherige Seite: {}"),
     "start_over": ("Back to the front page", "Zurück zur Startseite"),
     "sound": ("Sound", "Ton"),
-    "sound_on": ("Turn the forest sound on", "Waldgeräusche einschalten"),
-    "sound_off": ("Turn the forest sound off", "Waldgeräusche ausschalten"),
+    "sound_on": ("Turn the music on", "Musik einschalten"),
+    "sound_off": ("Turn the music off", "Musik ausschalten"),
     "top": ("Back to the top", "Zurück nach oben"),
     "skip": ("Skip to content", "Zum Inhalt springen"),
     "show_pages": ("Show {} pages", "Seiten unter {} anzeigen"),
@@ -623,7 +623,7 @@ def nav_html(ctx):
     <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">
       <span class="burger" aria-hidden="true"></span><span class="menu-label">{ctx.ui("menu")}</span></button>
     <nav id="main-nav" class="main-nav" aria-label="Main"><ul class="nav-list">{items}</ul></nav>
-    <button class="sound-toggle" type="button" aria-pressed="false" aria-label="{ctx.ui("sound_on")}" data-on="{ctx.ui("sound_on")}" data-off="{ctx.ui("sound_off")}" data-src="{ctx.asset('assets/js/sound.js')}" title="{ctx.ui("sound_on")}">
+    <button class="sound-toggle" type="button" aria-pressed="false" aria-label="{ctx.ui("sound_on")}" data-on="{ctx.ui("sound_on")}" data-off="{ctx.ui("sound_off")}" data-src="{ctx.asset('assets/media/theme-the-crown.mp3')}" title="{ctx.ui("sound_on")}">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="s-body" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="s-wave" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="s-mute" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
     <div class="lang-switch" role="group" aria-label="{ctx.ui("lang_label")}">{langs}</div>
   </div>
