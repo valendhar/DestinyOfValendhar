@@ -221,7 +221,13 @@ def card(ctx, v, show_series=False):
 
 def viewer(ctx):
     t = ctx.t
+    ask = t("This video comes from Loom, a service of Atlassian in the USA. When you play it, your browser sends Loom data such as your IP address, and Loom may set cookies.",
+            "Dieses Video kommt von Loom, einem Dienst von Atlassian in den USA. Wenn du es abspielst, schickt dein Browser Daten wie deine IP-Adresse an Loom, und Loom kann Cookies setzen.")
+    keep = t("Your choice covers all DevLog videos until you close this browser tab.", "Deine Zustimmung gilt für alle DevLog-Videos, bis du diesen Browser-Tab schließt.")
+    more = f'<a class="text-link" href="{ctx.url("datenschutz.html")}">{t("Privacy policy", "Datenschutzerklärung")}</a>'
     return (f'<dialog class="dl-viewer" aria-labelledby="dl-v-title"><div class="dl-v-frame"></div>'
+            f'<template class="dl-v-ask-text"><div class="dl-v-ask"><p>{ask}</p><p>{keep} {more}</p>'
+            f'<button type="button" class="btn btn-gold">{t("Agree and play", "Zustimmen und abspielen")}</button></div></template>'
             f'<div class="dl-v-text"><p class="dl-v-label"></p><h2 id="dl-v-title"></h2><p class="dl-v-meta"></p><p class="dl-v-body"></p>'
             f'<p class="dl-v-links"><a class="text-link dl-v-loom" target="_blank" rel="noopener">{t("Watch on Loom", "Auf Loom ansehen")}</a></p>'
             f'<div class="dl-v-nav"><button type="button" class="dl-v-prev">{t("Previous part", "Voriger Teil")}</button>'
@@ -233,10 +239,10 @@ def latest(ctx):
     t = ctx.t
     v = VIDEOS[-1]
     s = SERIES[v["series"]]
+    pic = f'<img src="{ctx.img_src(thumb_id(v), "full")}" alt="">' if ctx.has(thumb_id(v)) else ""
     newest = f"""<article class="devlog-entry dl-latest">
   <div class="devlog-video" style="aspect-ratio:{v['ratio']}">
-    <iframe src="https://www.loom.com/embed/{v['loom']}" title="{t(*v['title'])}" loading="eager"
-      allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <a class="dl-latest-open" href="https://www.loom.com/share/{v['loom']}" target="_blank" rel="noopener" data-v="{v['loom'][:8]}" aria-label="{escape(t('Play: ', 'Abspielen: ') + t(*v['title']))}">{pic}<span class="dl-play" aria-hidden="true"></span></a>
   </div>
   <div class="devlog-text">
     <p class="kicker"><a href="{ctx.url(s['path'])}">{t(*s['name'])}</a>, {t(f'part {part_no(v)}', f'Teil {part_no(v)}')}</p>

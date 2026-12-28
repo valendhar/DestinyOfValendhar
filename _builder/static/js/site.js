@@ -374,24 +374,27 @@
     atEnd();
   }
 
-  // ---------------- devlog viewer: a card opens its video here instead of on Loom; the player loads only then.
+  // ---------------- devlog viewer: a card opens its video here instead of on Loom. The player comes from Loom (USA), so it
+  // loads only after the visitor has said yes; the yes is kept until the browser tab is closed.
   // Each part has its own address (#v-<id>), so a link can open a video directly. Prev / Next step through the series.
   const dlv = document.querySelector(".dl-viewer");
   if (dlv && typeof dlv.showModal === "function") {
     const frame = dlv.querySelector(".dl-v-frame");
-    let list = [], at = 0, opener = null;
+    let list = [], at = 0, opener = null, loomOk = false;
+    try { loomOk = sessionStorage.getItem("loom-ok") === "1"; } catch (e) { /* asked again on the next page */ }
     const fill = i => {
       at = i;
       const a = list[i], d = a.dataset;
       frame.innerHTML = "";
-      const f = document.createElement("iframe");
-      f.src = "https://www.loom.com/embed/" + d.loom + "?autoplay=1";
-      f.title = d.title;
-      f.allow = "fullscreen; picture-in-picture; autoplay";
-      f.allowFullscreen = true;
-      f.referrerPolicy = "strict-origin-when-cross-origin";
-      f.style.aspectRatio = d.ratio;
-      frame.appendChild(f);
+      if (loomOk) play(d); else {
+        frame.appendChild(dlv.querySelector(".dl-v-ask-text").content.cloneNode(true));
+        frame.querySelector("button").addEventListener("click", () => {
+          loomOk = true;
+          try { sessionStorage.setItem("loom-ok", "1"); } catch (e) { /* asked again on the next page */ }
+          frame.innerHTML = "";
+          play(d);
+        });
+      }
       dlv.querySelector(".dl-v-label").textContent = d.label;
       dlv.querySelector("h2").textContent = d.title;
       dlv.querySelector(".dl-v-meta").textContent = d.meta;
@@ -401,6 +404,16 @@
       dlv.querySelector(".dl-v-next").disabled = i === list.length - 1;
       history.replaceState(null, "", "#" + a.closest(".dl-card").id);
     };
+    const play = d => {
+      const f = document.createElement("iframe");
+      f.src = "https://www.loom.com/embed/" + d.loom + "?autoplay=1";
+      f.title = d.title;
+      f.allow = "fullscreen; picture-in-picture; autoplay";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      f.style.aspectRatio = d.ratio;
+      frame.appendChild(f);
+    };
     const openCard = a => {
       list = [...a.closest(".dl-grid").querySelectorAll(".dl-open")];
       opener = a;
@@ -408,10 +421,12 @@
       if (!dlv.open) dlv.showModal();
     };
     document.addEventListener("click", e => {
-      const a = e.target.closest(".dl-open");
+      const big = e.target.closest(".dl-latest-open");      // the newest video, shown large: the same viewer
+      const a = big ? document.querySelector("#v-" + big.dataset.v + " .dl-open") : e.target.closest(".dl-open");
       if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
       openCard(a);
+      if (big) opener = big;
     });
     dlv.querySelector(".dl-v-prev").addEventListener("click", () => fill(at - 1));
     dlv.querySelector(".dl-v-next").addEventListener("click", () => fill(at + 1));

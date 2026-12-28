@@ -665,6 +665,14 @@ def found_box(ctx):
             f'<p class="found-text" aria-live="polite"></p><ol class="found-row" aria-label="{esc(ctx.ui("found_label"))}"></ol></div>')
 
 
+OUTSIDE_MENU = {}       # pages that only the footer links to (the Impressum): path -> title, filled in by main()
+
+
+def legal_links(ctx):
+    links = "".join(f' <a href="{ctx.url(p)}"{" aria-current=\"page\"" if p == ctx.path else ""}>{esc(tr(title, ctx.lang))}</a>' for p, title in OUTSIDE_MENU.items())
+    return f'<br><span class="foot-legal">{links.strip()}</span>' if links else ""
+
+
 def footer(ctx):
     return f"""
 <footer class="site-footer">{found_box(ctx)}
@@ -675,7 +683,7 @@ def footer(ctx):
     </div>
     <p class="foot-note">{ctx.ui("foot_note")} {ctx.ui("names_note")}<br>
     © {YEAR} {esc(COPYRIGHT)}. {ctx.ui("rights")}<br>
-    {ctx.ui("trademark")}</p>
+    {ctx.ui("trademark")}{legal_links(ctx)}</p>
   </div>
 </footer>"""
 
@@ -809,9 +817,8 @@ def page_shell(ctx, page, trail):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{'#12152A' if night else '#171C2F'}">
 <link rel="icon" href="{ctx.asset('assets/img/site/mark-v.png')}" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="preload" href="{ctx.asset('assets/fonts/marcellus-400-latin.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{ctx.asset('assets/fonts/alegreya-sans-400-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{ctx.asset('assets/css/site.css')}">
 </head>
 <body class="page-{ctx.path.replace('/', '-').replace('.html', '')}{' is-night' if night else ''}">
@@ -864,7 +871,8 @@ def main():
     process_images()
     make_cutouts()
     pages = load_pages()
-    for d in ("css", "js", "media"):
+    OUTSIDE_MENU.update({p: v["title"] for p, v in pages.items() if v.get("outside_menu")})
+    for d in ("css", "js", "media", "fonts"):      # the fonts lie on the site itself: nothing is loaded from Google
         dst = OUT / "assets" / d
         dst.mkdir(parents=True, exist_ok=True)
         for f in (HERE / "static" / d).glob("*"):
@@ -875,7 +883,7 @@ def main():
     (OUT / ".nojekyll").write_text("")
     built = 0
     for lang in LANGS:
-        for path, trail in all_paths():
+        for path, trail in all_paths() + [(p, [title]) for p, title in OUTSIDE_MENU.items()]:
             page = pages.get(path) or stub(trail[-1])
             ctx = Ctx(path, lang)
             target = OUT / ctx.out_path
