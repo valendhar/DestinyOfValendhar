@@ -1,7 +1,7 @@
 """Navigation tree for the whole site.
 
 Each node: ((english label, german label), path, children)
-- path is relative to the language root, e.g. "world/hayn.html"
+- path is relative to the language root, e.g. "world/elmara.html"
   (the German copy of every page lives under de/ with the same path)
 - a node with children and a path gets a "landing" link plus a dropdown
 """
@@ -22,12 +22,12 @@ NAV = [
     (("World", "Welt"), "world/index.html", [
         (("Valendhar", "Valendhar"), "world/index.html", []),
         (("The Story", "Die Geschichte"), "world/story.html", []),
-        (("Hayn", "Hayn"), "world/hayn.html", []),
+        (("Elmara", "Elmara"), "world/elmara.html", []),
         (("The Wolfwood", "Der Wolfwood"), "world/wolfwood.html", []),
-        (("The Road to Frankfurt", "Die Straße nach Frankfurt"), "world/road.html", []),
+        (("The Road to Illyron", "Die Straße nach Illyron"), "world/road.html", []),
     ]),
     (("Characters", "Figuren"), "characters/index.html", [
-        (("People of Hayn", "Die Leute von Hayn"), "characters/index.html", []),
+        (("People of Elmara", "Die Leute von Elmara"), "characters/index.html", []),
         (("Creatures", "Kreaturen"), "characters/creatures.html", []),
     ]),
     (("Art", "Kunst"), "art/landmarks.html", [
@@ -65,7 +65,7 @@ PAGE_PIC = {
     "game/index.html": ["GAME-WORLD", "KA-01"], "game/combat.html": ["CO-02", "KA-07"], "game/jobs.html": ["HOME-GUILDS", "VW-04"],
     "game/town-life.html": ["TOWNLIFE-BANNER", "KA-02"],
     "journey/index.html": ["JOURNEY-BANNER", "KA-03"], "journey/quests.html": ["SD-01", "VW-02"], "journey/the-alpha.html": ["ACT-CR-02", "KA-07"],
-    "world/index.html": ["WORLD-BANNER"], "world/story.html": ["STORY-S13", "STORY-LAMPS"], "world/hayn.html": ["DAY-NIGHT", "KA-08"],
+    "world/index.html": ["WORLD-BANNER"], "world/story.html": ["STORY-S13", "STORY-LAMPS"], "world/elmara.html": ["DAY-NIGHT", "KA-08"],
     "world/wolfwood.html": ["SD-03", "KA-06"], "world/road.html": ["RD-03", "VW-08"],
     "characters/index.html": ["PEOPLE-BANNER", "KA-02"], "characters/creatures.html": ["CREATURES-BANNER", "KA-05"],
     "art/views.html": ["VW-02"], "art/interiors.html": ["IT-01"], "media/index.html": ["KA-03"],

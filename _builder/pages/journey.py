@@ -32,8 +32,8 @@ STOPS = [
                "Begleite einen Händlerkarren aus dem Nordtor und wehre dann zwei Wellen von Angreifern ab.")),
     (("DG-02", "DG-01"), ("A wounded scout warns you about the hill. The dead in its halls, three mini bosses, a two-phase boss, and a way back out to the road.",
                "Ein verwundeter Kundschafter warnt dich vor dem Hügel. Die Toten in seinen Hallen, drei Zwischenbosse, ein Boss mit zwei Phasen und ein Weg zurück zur Straße.")),
-    (("STORY-S16", "ACT-WARTE-ARRIVAL"), ("Follow the last stretch of road up to the Sachsenhausen Watchtower, where Frankfurt lies below and Chapter 1 ends.",
-                 "Folge dem letzten Stück Straße hinauf zur Sachsenhäuser Warte, wo Frankfurt unter dir liegt und Kapitel 1 endet.")),
+    (("STORY-S16", "ACT-WARTE-ARRIVAL"), ("Follow the last stretch of road up to the Southbank Watchtower, where Illyron lies below and the vertical slice ends.",
+                 "Folge dem letzten Stück Straße hinauf zum Wachturm am Südufer, wo Illyron unter dir liegt und die Vertical Slice endet.")),
 ]
 
 
@@ -47,9 +47,9 @@ def path_page(ctx):
                     + feature(ctx, img, act, name, [what], flip=k % 2 == 1, extra=extra) + '</div>')
     return section(f"""
 <div class="intro" style="margin-bottom:80px">
-  <p class="big">{t("Chapter 1 is one road, walked in eleven stops, "
+  <p class="big">{t("The vertical slice is one road, walked in eleven stops, "
                     "and every stop teaches one new thing.",
-                    "Kapitel 1 ist eine Straße in elf Stationen, "
+                    "Die Vertical Slice ist eine Straße in elf Stationen, "
                     "und jede Station bringt dir eine neue Sache bei.")}</p>
   {facts(ctx, [
       (("Levels", "Stufen"), ("1 to 5 by the Alpha, 6–7 after the dungeon", "1 bis 5 beim Alpha, 6–7 nach dem Verlies")),
@@ -67,18 +67,18 @@ QUESTS = [
     ("First Lessons", "Erste Lektionen", "Train with your guild master and beat the sparring dummy.", "Trainiere bei deinem Gildenmeister und besiege die Übungspuppe."),
     ("Field Supplies", "Vorräte vom Feld", "Gather six Silverleaf at the forest edge for Mira.", "Sammle sechs Silberblatt am Waldrand für Mira."),
     ("Cull the Pack", "Dünn das Rudel aus", "Defeat six grey wolves in the Wolfwood.", "Besiege sechs graue Wölfe im Wolfwood."),
-    ("Pelts for the Smith", "Felle für den Schmied", "Bring Hermann five wolf pelts.", "Bring Hermann fünf Wolfsfelle."),
+    ("Pelts for the Smith", "Felle für den Schmied", "Bring Harlan five wolf pelts.", "Bring Harlan fünf Wolfsfelle."),
     ("Gear Up", "Ausrüsten", "Craft Wolfhide Bracers and equip a forged weapon.", "Stell Wolfsleder-Armschienen her und rüste eine geschmiedete Waffe aus."),
     ("Bitter Remedy", "Bittere Arznei", "Brew three Healing Draughts at Mira's table.", "Braue drei Heiltränke an Miras Tisch."),
     ("The Old Watchtower", "Der alte Wachturm", "Find the scout's satchel at the ruined tower.", "Finde die Tasche des Kundschafters am verfallenen Turm."),
     ("Darker Woods", "Dunklere Wälder", "Defeat four dark wolves in the spruce wood.", "Besiege vier dunkle Wölfe im Fichtenwald."),
     ("The Alpha", "Der Alpha", "Enter the wolf den and defeat the Alpha.", "Betritt den Wolfsbau und besiege den Alpha."),
     ("Rest at the Wolf's Rest", "Einkehr in der Wolfsrast", "Set your return point at the inn and eat.", "Leg im Gasthaus deinen Rückkehrpunkt fest und iss."),
-    ("Road to Frankfurt", "Straße nach Frankfurt", "Escort the merchant's cart from the North Gate.", "Begleite den Händlerkarren vom Nordtor."),
+    ("Road to Illyron", "Straße nach Illyron", "Escort the merchant's cart from the North Gate.", "Begleite den Händlerkarren vom Nordtor."),
     ("Ambush!", "Hinterhalt!", "Defend the cart through two waves.", "Verteidige den Karren gegen zwei Wellen."),
     ("The Wounded Scout", "Der verwundete Kundschafter", "Optional: help the scout and hear his warning.", "Optional: Hilf dem Kundschafter und hör dir seine Warnung an."),
     ("Beneath the Hill", "Unter dem Hügel", "Clear the dungeon and defeat its boss.", "Säubere das Verlies und besiege seinen Boss."),
-    ("The Sachsenhausen Watchtower", "Die Sachsenhäuser Warte", "Follow the road to the watchtower above Frankfurt.", "Folge der Straße bis zum Wachturm über Frankfurt."),
+    ("The Southbank Watchtower", "Der Wachturm am Südufer", "Follow the road to the watchtower above Illyron.", "Folge der Straße bis zum Wachturm über Illyron."),
 ]
 
 
@@ -99,9 +99,9 @@ def quest_moments(ctx):
 
 
 # where each part of the quest chain is played: (first step, place)
-QUEST_PLACES = [(1, ("Hayn", "Hayn")), (5, ("The Wolfwood", "Der Wolfwood")), (13, ("Back in Hayn", "Zurück in Hayn")),
-                (14, ("The road to Frankfurt", "Die Straße nach Frankfurt")), (17, ("Beneath the hill", "Unter dem Hügel")),
-                (18, ("Above Frankfurt", "Über Frankfurt"))]
+QUEST_PLACES = [(1, ("Elmara", "Elmara")), (5, ("The Wolfwood", "Der Wolfwood")), (13, ("Back in Elmara", "Zurück in Elmara")),
+                (14, ("The road to Illyron", "Die Straße nach Illyron")), (17, ("Beneath the hill", "Unter dem Hügel")),
+                (18, ("Above Illyron", "Über Illyron"))]
 
 
 def quest_log(ctx):
@@ -128,8 +128,8 @@ def quest_log(ctx):
 def quests_page(ctx):
     t = ctx.t
     return section(f"""
-<p class="lede" style="margin-bottom:28px">{t("Eighteen steps from the first signpost to the watchtower above Frankfurt. Names are working names. The quest chain is being rewritten for the new story.",
-                     "Achtzehn Schritte vom ersten Wegweiser bis zum Wachturm über Frankfurt. Die Namen sind Arbeitstitel. Die Questreihe wird gerade für die neue Geschichte umgeschrieben.")}</p>
+<p class="lede" style="margin-bottom:28px">{t("Eighteen steps from the first signpost to the watchtower above Illyron. Names are working names. The quest chain is being rewritten for the new story.",
+                     "Achtzehn Schritte vom ersten Wegweiser bis zum Wachturm über Illyron. Die Namen sind Arbeitstitel. Die Questreihe wird gerade für die neue Geschichte umgeschrieben.")}</p>
 {quest_log(ctx)}
 {quest_moments(ctx)}
 <h2 style="margin-top:80px">{t("On the side", "Nebenbei")}</h2>
@@ -152,9 +152,9 @@ def alpha_page(ctx):
   <div class="prose">
     {quote(ctx, ("It's bigger than the others. Bigger than any wolf should be. Take antidotes.",
                  "Er ist größer als die anderen. Größer, als ein Wolf sein sollte. Nimm Gegengift mit."), ("Captain Roland", "Hauptmann Roland"))}
-    <p>{t("The Alpha leads the pack from a den under a rock outcrop deep in the spruce. It is the first boss of Chapter 1: winnable alone "
+    <p>{t("The Alpha leads the pack from a den under a rock outcrop deep in the spruce. It is the first boss of the vertical slice: winnable alone "
           "at level 5 with any job, and noticeably easier with another player who can hold its attention or keep you healed.",
-          "Der Alpha führt das Rudel aus einem Bau unter einem Felsvorsprung tief im Fichtenwald. Er ist der erste Boss von Kapitel 1: "
+          "Der Alpha führt das Rudel aus einem Bau unter einem Felsvorsprung tief im Fichtenwald. Er ist der erste Boss der Vertical Slice: "
           "allein auf Stufe 5 mit jedem Job zu schaffen und spürbar leichter mit einem anderen Spieler, der seine Aufmerksamkeit hält oder dich heilt.")}</p>
   </div>
   {facts(ctx, [
@@ -192,15 +192,15 @@ def after_alpha(ctx):
         return ""
     return '<div style="margin-top:72px">' + feature(ctx, "ALPHA-4", ("After the fight", "Nach dem Kampf"), ("The den goes quiet", "Im Bau wird es still"), [
         ("When the Alpha falls, the clearing goes still. Catch your breath, let the healer patch you up, and take its fang back to "
-         "Hayn: the town will want to hear about it.",
+         "Elmara: the town will want to hear about it.",
          "Wenn der Alpha fällt, wird es auf der Lichtung still. Komm wieder zu Atem, lass dich vom Heiler verarzten und bring seinen "
-         "Zahn nach Hayn: Die Stadt wird davon hören wollen.")], flip=True) + "</div>"
+         "Zahn nach Elmara: Die Stadt wird davon hören wollen.")], flip=True) + "</div>"
 
 
 PAGES = {
     "journey/index.html": dict(
         title=("From Portal to Watchtower", "Vom Portal zum Wachturm"), kicker=("The Journey", "Die Reise"),
-        lede=("The whole of Chapter 1, stop by stop.", "Das ganze Kapitel 1, Station für Station."),
+        lede=("The whole vertical slice, stop by stop.", "Die ganze Vertical Slice, Station für Station."),
         banner=["JOURNEY-BANNER", "KA-03"], body=path_page),
     "journey/quests.html": dict(
         title=("The Quest Chain", "Die Questreihe"), kicker=("The Journey", "Die Reise"),

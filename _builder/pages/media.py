@@ -36,7 +36,7 @@ def media(ctx):
     t = ctx.t
     shots = [(i, t(*c)) for i, c in SHOTS if ctx.has(i)]
     pictures = ctx.gallery(shots, "gallery-2 gallery-169") if shots else (
-        f'<p class="lede">{t("Screenshots from the game will be here as soon as Hayn is ready to be seen.", "Screenshots aus dem Spiel gibt es hier, sobald Hayn sich sehen lassen kann.")}</p>')
+        f'<p class="lede">{t("Screenshots from the game will be here as soon as Elmara is ready to be seen.", "Screenshots aus dem Spiel gibt es hier, sobald Elmara sich sehen lassen kann.")}</p>')
     return section(f"""<h2>{t("Videos", "Videos")}</h2>
 <div class="films{" films-one" if len(VIDEOS) == 1 else ""}">{"".join(video(ctx, *v) for v in VIDEOS)}</div>
 <h2 style="margin-top:88px">{t("Screenshots", "Screenshots")}</h2>

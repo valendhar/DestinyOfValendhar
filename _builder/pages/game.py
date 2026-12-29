@@ -13,13 +13,13 @@ def overview(ctx):
                       "Destiny of Valendhar ist ein Fantasy-Online-MMO in der dritten Person, das viele Spieler gleichzeitig spielen, angesiedelt in der Welt "
                       "Valendhar. Du spielst eine Figur, lernst jeden Job in seiner Gilde und kämpfst mit einer Leiste voller Fähigkeiten gegen "
                       "Gegner, die du per Zieltaste auswählst, so wie klassische MMOs sich spielen.")}</p>
-    <p>{t("The game comes out in chapters, and this site shows Chapter 1. It is a small part, but built to finished quality: "
-          "one town, one forest, one road and one dungeon, from the first step to the last boss. "
-          "It is the part being built now, and the measure for every chapter after it.",
-          "Das Spiel erscheint in Kapiteln, und diese Seite zeigt Kapitel 1. Es ist ein kleiner Teil, aber in fertiger Qualität: "
-          "eine Stadt, ein Wald, eine Straße und ein Verlies, vom ersten "
-          "Schritt bis zum letzten Boss. Es ist der Teil, der gerade entsteht, und der Maßstab für jedes "
-          "Kapitel danach.")}</p>
+    <p>{t("This site shows the game's vertical slice, not the full game. A vertical slice is one small part built to finished quality "
+          "first: here, one town, one forest, one road and one dungeon, from the first step to the last boss. "
+          "It is the part being built now, and the measure for everything after it.",
+          "Diese Seite zeigt die Vertical Slice des Spiels, nicht das ganze Spiel. Eine Vertical Slice ist ein kleiner Teil, der zuerst "
+          "in fertiger Qualität entsteht: hier eine Stadt, ein Wald, eine Straße und ein Verlies, vom ersten "
+          "Schritt bis zum letzten Boss. Es ist der Teil, der gerade entsteht, und der Maßstab für alles, "
+          "was danach kommt.")}</p>
   </div>
   {facts(ctx, [
       (("Genre", "Genre"), ("Fantasy online MMO, third person", "Fantasy-Online-MMO, dritte Person")),
@@ -28,7 +28,7 @@ def overview(ctx):
       (("Party roles", "Gruppenrollen"), ("Tank, healer, damage", "Tank, Heiler, Schaden")),
       (("Your character", "Deine Figur"), ("One of eight heroes, four women and four men, chosen in the character creator; different races to choose from later", "Einer von acht Helden, vier Frauen und vier Männer, gewählt im Charakter-Editor; später auch verschiedene Völker zur Auswahl")),
       (("Jobs", "Jobs"), ("One character, every job: unlock them at the guilds, switch between them, and level each one on its own", "Eine Figur, alle Jobs: in den Gilden freischalten, zwischen ihnen wechseln und jeden für sich leveln")),
-      (("Published", "Erscheint"), ("In chapters. This site shows Chapter 1", "In Kapiteln. Diese Seite zeigt Kapitel 1")),
+      (("Vertical slice", "Vertical Slice"), ("A small finished part of the MMO, not the full game", "Ein kleiner fertiger Teil des MMOs, nicht das ganze Spiel")),
       (("Players", "Spieler"), ("Many players at the same time, online in one world", "Viele Spieler gleichzeitig, online in einer Welt")),
       (("Platform", "Plattform"), ("PC first", "Zuerst für PC")),
       (("Engine", "Engine"), ("Unreal Engine 5", "Unreal Engine 5")),
@@ -70,7 +70,7 @@ def overview(ctx):
 
     loop = section(f"""
 <h2>{t("The loop", "Der Kreislauf")}</h2>
-<p class="lede">{t("What you do, again and again, between the Rune Portal and Frankfurt.", "Was du zwischen dem Runenportal und Frankfurt immer wieder tust.")}</p>
+<p class="lede">{t("What you do, again and again, between the Rune Portal and Illyron.", "Was du zwischen dem Runenportal und Illyron immer wieder tust.")}</p>
 {loops(ctx, [
     (("Take a task", "Auftrag annehmen"), ("From Captain Roland, a trainer or a townsperson with a problem.",
                                            "Von Hauptmann Roland, einem Trainer oder einem Stadtbewohner mit einem Problem.")),
@@ -129,12 +129,12 @@ JOB_DETAILS = [
      ["Warden's Chain", "Shield Bash", "Challenge", "Amber Guard", "Ward Sweep"],
      ("Shield up. Again. The wolf won't wait for you to be ready.", "Schild hoch. Nochmal. Der Wolf wartet nicht, bis du bereit bist."), "Bron"),
     ("ranger", "VW-05", ("Ranger", "Ranger"), ("Ranged damage · bow", "Fernkampf-Schaden · Bogen"),
-     ("Hagen, ranger master of the Hunters' Lodge", "Hagen, Rangermeister der Jägerhütte"),
+     ("Calder, ranger master of the Hunters' Lodge", "Calder, Rangermeister der Jägerhütte"),
      ("Forest green, a bow", "Waldgrün, ein Bogen"),
      ("Rangers fight from a distance, set traps and leap back out of reach when a wolf gets too close.",
       "Ranger kämpfen aus der Distanz, stellen Fallen und springen zurück, wenn ein Wolf zu nah kommt."),
      ["Quick Shot", "Piercing Arrow", "Volley", "Snare Trap", "Spring Back"],
-     ("Breathe out, then loose. The forest is patient. Be more patient.", "Ausatmen, dann loslassen. Der Wald ist geduldig. Sei geduldiger."), "Hagen"),
+     ("Breathe out, then loose. The forest is patient. Be more patient.", "Ausatmen, dann loslassen. Der Wald ist geduldig. Sei geduldiger."), "Calder"),
     ("whitemage", "VW-06", ("White Mage", "Weißmagier"), ("Healer · staff", "Heiler · Stab"),
      ("Mira, herbalist of the Herbalist's House and the Spring Shrine", "Mira, Kräuterkundige im Kräuterhaus und am Quellschrein"),
      ("White and pale gold, a water drop", "Weiß und Blassgold, ein Wassertropfen"),
@@ -232,13 +232,13 @@ LIFE = [
     ("LIFE-BOARD", ("The last good task on the board", "Die letzte gute Aufgabe am Aushang")), ("LIFE-ROOFS", ("Ru-Tamo has never needed a ladder", "Ru-Tamo hat noch nie eine Leiter gebraucht")),
     ("LIFE-MARKET", ("Wilma checks the scales. Minka is on them", "Wilma prüft die Waage. Minka liegt darauf")), ("LIFE-THIEF", ("Third fish this week", "Der dritte Fisch in dieser Woche")),
     ("LIFE-SCHOOL", ("Natural history, unplanned", "Naturkunde, ungeplant")), ("LIFE-DYER", ("Dorothea feels the red", "Dorothea fühlt das Rot")),
-    ("LIFE-BARBER", ("Reinhold has reached the second charge", "Reinhold ist beim zweiten Sturmangriff")), ("LIFE-CELLAR", ("Eberhard has seen him", "Eberhard hat ihn gesehen")),
-    ("LIFE-GLASS", ("Kilian blows, Nele takes notes", "Kilian bläst, Nele macht Notizen")), ("LIFE-SHOES", ("Lutz needs new ones again", "Lutz braucht schon wieder neue")),
+    ("LIFE-BARBER", ("Renshaw has reached the second charge", "Renshaw ist beim zweiten Sturmangriff")), ("LIFE-CELLAR", ("Everard has seen him", "Everard hat ihn gesehen")),
+    ("LIFE-GLASS", ("Killian blows, Nele takes notes", "Killian bläst, Nele macht Notizen")), ("LIFE-SHOES", ("Kit needs new ones again", "Kit braucht schon wieder neue")),
     ("LIFE-CANDLES", ("An afternoon at the candle shop", "Ein Nachmittag im Kerzenladen")), ("LIFE-VAULT", ("Your belongings are safe. Please sign", "Deine Sachen sind sicher. Bitte unterschreiben")),
     ("LIFE-WALL", ("The wall is never finished", "Die Mauer wird nie fertig")), ("LIFE-GATE", ("First watch, first rain", "Erste Wache, erster Regen")),
-    ("LIFE-DUEL", ("Theodor would like a rematch", "Theodor möchte eine Revanche")), ("LIFE-LESSON", ("Elwyn's tea stays warm", "Elwyns Tee bleibt warm")),
-    ("LIFE-STABLE", ("Rike waits", "Rike wartet")), ("LIFE-GEESE", ("The geese do not listen", "Die Gänse hören nicht")),
-    ("LIFE-ORCHARD", ("Apple harvest at the East Gate", "Apfelernte am Osttor")), ("LIFE-STORY", ("Grandmother Adelheid does all the voices", "Großmutter Adelheid macht alle Stimmen")),
+    ("LIFE-DUEL", ("Theron would like a rematch", "Theron möchte eine Revanche")), ("LIFE-LESSON", ("Elwyn's tea stays warm", "Elwyns Tee bleibt warm")),
+    ("LIFE-STABLE", ("Wren waits", "Wren wartet")), ("LIFE-GEESE", ("The geese do not listen", "Die Gänse hören nicht")),
+    ("LIFE-ORCHARD", ("Apple harvest at the East Gate", "Apfelernte am Osttor")), ("LIFE-STORY", ("Grandmother Adelaide does all the voices", "Großmutter Adelaide macht alle Stimmen")),
     ("LIFE-SUNSET", ("Four friends, five pretzels", "Vier Freunde, fünf Brezeln")), ("LIFE-LANTERNS", ("The night of the lanterns", "Die Nacht der Laternen")),
     ("LIFE-SNOW", ("Nele brought a catapult", "Nele hat ein Katapult dabei")),
 ]
@@ -248,7 +248,7 @@ def life(ctx):
     pics = [(i, ctx.t(*c)) for i, c in LIFE if ctx.has(i)]
     if len(pics) < 2:
         return ""
-    return f"""<h2 style="margin-top:96px">{ctx.t("A day in Hayn", "Ein Tag in Hayn")}</h2>
+    return f"""<h2 style="margin-top:96px">{ctx.t("A day in Elmara", "Ein Tag in Elmara")}</h2>
 <p class="lede" style="margin-bottom:30px">{ctx.t("Nobody here is waiting for you. They have work to do, and it is worth stopping to watch.",
                   "Niemand hier wartet auf dich. Alle haben zu tun, und es lohnt sich, stehen zu bleiben und zuzusehen.")}</p>
 {ctx.gallery(pics, "gallery-2 gallery-169")}"""
@@ -257,10 +257,10 @@ def life(ctx):
 def town_life(ctx):
     t = ctx.t
     return section(f"""
-{feature(ctx, "KA-04", ("The forge", "Die Schmiede"), ("Hermann buys pelts and sells steel", "Hermann kauft Felle und verkauft Stahl"), [
-    ("Hermann the smith sells weapons and armour, buys the wolf pelts you bring back, and teaches you to forge: five pelts and "
+{feature(ctx, "KA-04", ("The forge", "Die Schmiede"), ("Harlan buys pelts and sells steel", "Harlan kauft Felle und verkauft Stahl"), [
+    ("Harlan the smith sells weapons and armour, buys the wolf pelts you bring back, and teaches you to forge: five pelts and "
      "some iron make a pair of Wolfhide Bracers.",
-     "Hermann der Schmied verkauft Waffen und Rüstungen, kauft die Wolfsfelle, die du mitbringst, und bringt dir das Schmieden bei: "
+     "Harlan der Schmied verkauft Waffen und Rüstungen, kauft die Wolfsfelle, die du mitbringst, und bringt dir das Schmieden bei: "
      "fünf Felle und etwas Eisen ergeben ein Paar Wolfsleder-Armschienen.")])}
 {feature(ctx, "IT-08", ("The herbalist", "Die Kräuterkundige"), ("Silverleaf into Healing Draughts", "Silberblatt wird zu Heiltränken"), [
     ("The herbs you gather at the forest edge go onto Mira's alchemy table and come back as Healing Draughts. Wolfsbane makes "
@@ -295,8 +295,8 @@ PAGES = {
         banner=["CO-02", "KA-07"], body=combat),
     "game/jobs.html": dict(
         title=("The Four Jobs", "Die vier Jobs"), kicker=("The Game", "Das Spiel"),
-        lede=("Tank, ranged damage, healer and magic damage, each taught by its own guild in Hayn.",
-              "Tank, Fernkampf-Schaden, Heiler und Magie-Schaden, jeder gelehrt von seiner eigenen Gilde in Hayn."),
+        lede=("Tank, ranged damage, healer and magic damage, each taught by its own guild in Elmara.",
+              "Tank, Fernkampf-Schaden, Heiler und Magie-Schaden, jeder gelehrt von seiner eigenen Gilde in Elmara."),
         banner=["JOBS-BANNER", "VW-04"], body=jobs),
     "game/town-life.html": dict(
         title=("Town Life", "Stadtleben"), kicker=("The Game", "Das Spiel"),

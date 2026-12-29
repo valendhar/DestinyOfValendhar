@@ -33,7 +33,7 @@ def landmarks(ctx):
         ]),
         (("On the road", "Auf der Straße"), [
             ("LAND-BRIDGE", ("One bridge, one shield, too many bandits", "Eine Brücke, ein Schild, zu viele Banditen")),
-            ("ACT-WARTE-ARRIVAL", ("The Sachsenhausen Watchtower, with Frankfurt below", "Die Sachsenhäuser Warte, darunter Frankfurt")),
+            ("ACT-WARTE-ARRIVAL", ("The Southbank Watchtower, with Illyron below", "Der Wachturm am Südufer, darunter Illyron")),
         ]))
 
 

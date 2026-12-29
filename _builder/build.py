@@ -155,8 +155,8 @@ UI = {
     "lang_label": ("Language", "Sprache"),
     "foot_by": ("A fantasy online MMO in development by {}.",
                 "Ein Fantasy-Online-MMO in Entwicklung von {}."),
-    "foot_note": ("In development. The game comes out in chapters, and this site shows Chapter 1. All art shown is concept and design work, not in-engine capture.",
-                  "In Entwicklung. Das Spiel erscheint in Kapiteln, und diese Seite zeigt Kapitel 1. Alle gezeigten Bilder sind Konzept- und Designarbeiten, keine Aufnahmen aus der Engine."),
+    "foot_note": ("In development. This site shows the game's vertical slice, not the full game. All art shown is concept and design work, not in-engine capture.",
+                  "In Entwicklung. Diese Seite zeigt die Vertical Slice des Spiels, nicht das ganze Spiel. Alle gezeigten Bilder sind Konzept- und Designarbeiten, keine Aufnahmen aus der Engine."),
     "rights": ("All rights reserved.", "Alle Rechte vorbehalten."),
     "trademark": ("Unreal Engine is a trademark of Epic Games, Inc. This project is not affiliated with or endorsed by Epic Games.",
                   "Unreal Engine ist eine Marke von Epic Games, Inc. Dieses Projekt steht in keiner Verbindung zu Epic Games "
@@ -863,7 +863,7 @@ def stub(title):
     return dict(title=title, body=body, kicker=UI["stub_kicker"])
 
 
-MOVED = {"world/elmara.html": "world/hayn.html", "world/three-oaks.html": "world/hayn.html", "world/timberwatch.html": "world/hayn.html", "game/village-life.html": "game/town-life.html",
+MOVED = {"world/hayn.html": "world/elmara.html", "world/three-oaks.html": "world/elmara.html", "world/timberwatch.html": "world/elmara.html", "game/village-life.html": "game/town-life.html",
          "devlog/bootcamp.html": "devlog/gameplay.html",
          # the sheets left the site on 27 Dec 2026
          "concept/heroes.html": "game/jobs.html", "concept/gear.html": "game/jobs.html", "concept/people.html": "characters/index.html",

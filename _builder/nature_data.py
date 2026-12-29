@@ -67,9 +67,9 @@ FARM = [
 DANGER = [
     (("ACT-CR-01", "CR-01"), ("Grey wolf", "Grauer Wolf"), ("Packs of two or three that flank you, and give up the chase if you run far enough. Level 2–3.", "Rudel zu zweit oder dritt, die dich flankieren und aufgeben, wenn du weit genug läufst. Stufe 2–3.")),
     (("ACT-CR-01D", "CR-01"), ("Dark wolf", "Dunkler Wolf"), ("The deep-wood variant: packs of three, a harder bite and a howl that strengthens the pack. Level 4.", "Die Variante aus dem tiefen Wald: Rudel zu dritt, ein härterer Biss und ein Heulen, das das Rudel stärkt. Stufe 4.")),
-    (("ACT-CR-02", "CR-02"), ("The Alpha", "Der Alpha"), ("Charcoal fur, a heavy mane, an old burn. The first boss of Chapter 1. Level 5, elite.", "Kohlschwarzes Fell, eine schwere Mähne, eine alte Brandnarbe. Der erste Boss von Kapitel 1. Stufe 5, Elite.")),
+    (("ACT-CR-02", "CR-02"), ("The Alpha", "Der Alpha"), ("Charcoal fur, a heavy mane, an old burn. The first boss of the vertical slice. Level 5, elite.", "Kohlschwarzes Fell, eine schwere Mähne, eine alte Brandnarbe. Der erste Boss der Vertical Slice. Stufe 5, Elite.")),
     (("ACT-CR-03", "CR-03"), ("Wild boar", "Wildschwein"), ("Alone, and charges in a straight line you can see coming. Level 3.", "Allein unterwegs, und greift in einer geraden Linie an, die du kommen siehst. Stufe 3.")),
-    (("ACT-CR-08", "CR-08"), ("Brown bear", "Braunbär"), ("Deep in the spruce. Not certain for Chapter 1.", "Tief im Fichtenwald. In Kapitel 1 noch nicht sicher.")),
+    (("ACT-CR-08", "CR-08"), ("Brown bear", "Braunbär"), ("Deep in the spruce. Not certain for the vertical slice.", "Tief im Fichtenwald. In der Vertical Slice noch nicht sicher.")),
     ("NEW-G37-582", ("Thorn boar", "Dornenkeiler"), ("Bramble on its back and a bad temper under it.", "Brombeeren auf dem Rücken und schlechte Laune darunter.")),
     ("NEW-G37-577", ("Root crawler", "Wurzelkriecher"), ("A knot of roots with one amber eye.", "Ein Wurzelknäuel mit einem Bernsteinauge.")),
     ("NEW-G37-587", ("Ash whelp", "Aschewelpe"), ("Burnt black, with glowing cracks. Something in the den left it behind.", "Schwarz verbrannt, mit glühenden Rissen. Etwas im Bau hat sie zurückgelassen.")),
