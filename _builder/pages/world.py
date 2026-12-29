@@ -593,18 +593,31 @@ def story(ctx):
     *pair(ctx, ("STORY-S08", ("The morning after, and what the night watchman finds", "Der Morgen danach, und was der Nachtwächter findet")),
           ("STORY-S12", ("The promise at the burned trees", "Das Versprechen bei den verbrannten Bäumen"))),
 ])}
-{wide(ctx, "ACT-DRAGON-LAMPS", ("Four lamps on the field before the North Gate, and a whole town awake behind the wall", "Vier Lampen auf dem Feld vor dem Nordtor, und hinter der Mauer ist die ganze Stadt wach"))}
-{shots(ctx, pair(ctx, ("ACT-DRAGON-SAWMILL", ("The dragon comes in low over the sawmill", "Der Drache kommt tief über das Sägewerk")),
-          ("ACT-DRAGON-RUN", ("One lamp has gone out, and you run with the light for it", "Eine Lampe ist erloschen, und du läufst mit dem Licht zu ihr"))))}
-{wide(ctx, "STORY-S19", ("The morning you leave. Your grandfather comes to the gate, and he comes too late", "Der Morgen, an dem ihr aufbrecht. Dein Großvater kommt zum Tor, und er kommt zu spät"))}
 
-{feature(ctx, ("STORY-S13", "DG-01"), ("Under the hill", "Unter dem Hügel"), ("Blood knows blood", "Blut erkennt Blut"), [
+{feature(ctx, "ACT-DRAGON-SAWMILL", ("The North Gate", "Das Nordtor"), ("The night nobody sleeps", "Die Nacht, in der niemand schläft"), [
     ("Wolves come out of the Wolfwood. They are singed, and they are not hunting, they are running. Deep in the forest the trees are burned "
      "in a way Joren knows, and under them lies a black scale as big as your palm. The three of you promise each other to find out who "
      "burned your home.",
      "Aus dem Wolfwood kommen Wölfe. Ihr Fell ist versengt, und sie jagen nicht, sie fliehen. Tief im Wald sind Bäume auf eine Art "
      "verbrannt, die Joren kennt, und darunter liegt eine schwarze Schuppe, so groß wie deine Handfläche. Ihr drei versprecht euch "
      "herauszufinden, wer euer Zuhause verbrannt hat."),
+    ("What burned your home is still in the wood, and it is hungry. At Oldmere everybody was asleep, says Joren, so this time nobody will be. "
+     "The council has no better plan, until old Grandmother Adelaide asks for a piece of chalk and draws a children's game on the captain's "
+     "map. The dragon counts to nine, and by nine you had better be standing in the light of a lamp.",
+     "Was euer Zuhause verbrannt hat, ist noch im Wald, und es hat Hunger. In Oldmere haben alle geschlafen, sagt Joren, also schläft diesmal "
+     "niemand. Der Rat hat keinen besseren Plan, bis die alte Großmutter Adelaide um ein Stück Kreide bittet und ein Kinderspiel auf die Karte "
+     "des Hauptmanns malt. Der Drache zählt bis neun, und bei neun stehst du besser im Licht einer Lampe."),
+    ("The next evening four lamps hang on poles in the field before the North Gate, and there is a candle in every window. The old watchman "
+     "blows three long notes on his horn. You stand out there with your friends, and over the wood the stars go out, one row after another. "
+     "Behind you, on the wall, the whole town begins to count.",
+     "Am nächsten Abend hängen vier Lampen an Pfählen auf dem Feld vor dem Nordtor, und in jedem Fenster brennt eine Kerze. Der alte "
+     "Nachtwächter bläst drei lange Töne auf seinem Horn. Du stehst mit deinen Freunden da draußen, und über dem Wald gehen die Sterne aus, "
+     "eine Reihe nach der anderen. Hinter dir, auf der Mauer, beginnt die ganze Stadt zu zählen.")], flip=True)}
+{shots(ctx, pair(ctx, ("ACT-DRAGON-LAMPS", ("Four lamps on the field before the North Gate, and a whole town awake behind the wall", "Vier Lampen auf dem Feld vor dem Nordtor, und hinter der Mauer ist die ganze Stadt wach")),
+          ("ACT-DRAGON-RUN", ("One lamp has gone out, and you run with the light for it", "Eine Lampe ist erloschen, und du läufst mit dem Licht zu ihr"))))}
+{wide(ctx, "STORY-S19", ("The morning you leave. Your grandfather comes to the gate, and he comes too late", "Der Morgen, an dem ihr aufbrecht. Dein Großvater kommt zum Tor, und er kommt zu spät"))}
+
+{feature(ctx, ("STORY-S13", "DG-01"), ("Under the hill", "Unter dem Hügel"), ("Blood knows blood", "Blut erkennt Blut"), [
     ("The scale has to go to Illyron. On the way a wounded scout warns you not to stop at the hill, and then the cart cannot get past it "
      "after dark. Under the hill lies Ulfar, who carried a shield beside Arcadhos. Something that is not Ulfar has been wearing his body.",
      "Die Schuppe muss nach Illyron. Unterwegs warnt euch ein verwundeter Kundschafter, am Hügel nicht anzuhalten, und dann kommt der "
@@ -615,7 +628,7 @@ def story(ctx):
      "then one, then none. Then the amber closes around you.",
      "Als ihr ihn befreit habt, bleibt ihm ein Atemzug. Er sieht euch drei an und versteht es vor euch. „Blut erkennt Blut.“ Goldenes, "
      "blaues und rotes Licht füllt das Grab. Du kannst nur eine Hand festhalten. Im Dunkeln pfeifst du die drei Töne von zu Hause. Zwei "
-     "Töne antworten, dann einer, dann keiner. Dann schließt sich der Bernstein um dich.")], flip=True)}
+     "Töne antworten, dann einer, dann keiner. Dann schließt sich der Bernstein um dich.")])}
 
 {shots(ctx, [*pair(ctx, ("STORY-S14", ("Two hands slip away", "Zwei Hände entgleiten dir")), ("PLACE-L12", ("Four winters in the amber", "Vier Winter im Bernstein")))])}
 {two_winters(ctx)}
