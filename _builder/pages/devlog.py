@@ -192,6 +192,18 @@ VIDEOS = [
                "Ein Rundgang durch das Greyboxing des ersten Verlieses, des Hügelgrabs unter dem Hügel. Der Grundriss steht in voller "
                "Größe in der Unreal Engine, um zu sehen, wie sich das alte Grab zu Fuß anfühlt, bevor das endgültige "
                "Aussehen, das Licht und die Gegner dazukommen.")),
+    dict(loom="2ec39e3c6f4e466e825da3e327531451", series="gameplay", ratio="4 / 3", minutes=("12½ min", "12½ Min."), when=("December 2026", "Dezember 2026"),
+         title=("The opening fight", "Der Kampf am Anfang"),
+         text=("The beginning of the game, played from the first minute to the gates of Elmara: a ride on a cart, an ambush on the road, "
+               "the climb up the hill and the fight at the old stones, against a foreman with a sledgehammer and the two diggers who come "
+               "to help. Red areas on the ground show where a heavy blow will land, so there is time to step aside. People are still plain "
+               "test figures and the stones are simple blocks: this step is about the flow, when you watch, when you play and how the "
+               "fight feels.",
+               "Der Anfang des Spiels, gespielt von der ersten Minute bis vor die Tore von Elmara: eine Fahrt auf dem Karren, ein "
+               "Überfall auf der Straße, der Weg den Hügel hinauf und der Kampf bei den alten Steinen, gegen eine Vorarbeiterin mit "
+               "Vorschlaghammer und die zwei Gräber, die ihr zu Hilfe kommen. Rote Flächen am Boden zeigen, wo ein schwerer Schlag "
+               "landen wird, so bleibt Zeit zum Ausweichen. Die Leute sind noch schlichte Testfiguren und die Steine einfache Blöcke: "
+               "In diesem Schritt geht es um den Ablauf, wann man zusieht, wann man spielt und wie sich der Kampf anfühlt.")),
 ]
 
 
