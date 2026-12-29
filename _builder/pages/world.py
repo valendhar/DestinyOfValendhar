@@ -593,6 +593,9 @@ def story(ctx):
     *pair(ctx, ("STORY-S08", ("The morning after, and what the night watchman finds", "Der Morgen danach, und was der Nachtwächter findet")),
           ("STORY-S12", ("The promise at the burned trees", "Das Versprechen bei den verbrannten Bäumen"))),
 ])}
+{wide(ctx, "ACT-DRAGON-LAMPS", ("Four lamps on the field before the North Gate, and a whole town awake behind the wall", "Vier Lampen auf dem Feld vor dem Nordtor, und hinter der Mauer ist die ganze Stadt wach"))}
+{shots(ctx, pair(ctx, ("ACT-DRAGON-SAWMILL", ("The dragon comes in low over the sawmill", "Der Drache kommt tief über das Sägewerk")),
+          ("ACT-DRAGON-RUN", ("One lamp has gone out, and you run with the light for it", "Eine Lampe ist erloschen, und du läufst mit dem Licht zu ihr"))))}
 {wide(ctx, "STORY-S19", ("The morning you leave. Your grandfather comes to the gate, and he comes too late", "Der Morgen, an dem ihr aufbrecht. Dein Großvater kommt zum Tor, und er kommt zu spät"))}
 
 {feature(ctx, ("STORY-S13", "DG-01"), ("Under the hill", "Unter dem Hügel"), ("Blood knows blood", "Blut erkennt Blut"), [
