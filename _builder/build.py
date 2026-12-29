@@ -250,7 +250,7 @@ CUT_TOOL_TIME = (HERE.parent / "_Docs" / "Tools" / "cutout.py").stat().st_mtime 
 
 
 # pictures whose pale parts are the colour of the paper: these stay on their paper, a cut-out would eat into the wings
-ON_PAPER = {"NP-12", "SIGN-Z01", "SIGN-Z02", "SIGN-ILLYRON", "SIGN-FIVE", "SIGN-HOST", "SIGN-VIGIL", "SIGN-AMBER", "SIGN-CORTONA", "SIGN-ELLYRVALD"}   # the Host's black banner would vanish on a dark page
+ON_PAPER = {"SIGN-Z01", "SIGN-Z02", "SIGN-ILLYRON", "SIGN-FIVE", "SIGN-HOST", "SIGN-VIGIL", "SIGN-AMBER", "SIGN-CORTONA", "SIGN-ELLYRVALD"}   # the Host's black banner would vanish on a dark page
 # older prop sheets on another paper: the usual cut-out suits them better than the one for the new prop sheets
 OLD_PAPER = {"DK-01", "DK-01B", "DK-03", "DK-07", "EX-29", "IN-18", "IN-21"}
 # small enclosed spots here are teeth and flour, not gaps: they are put back after the cut
