@@ -15,7 +15,7 @@ from components import section
 VIDEOS = [
     ("story-trailer", ("Destiny of Valendhar: First Chapter Story Trailer", "Destiny of Valendhar: Story-Trailer zum ersten Kapitel"),
      ("Twelve lamps in a hall under the hill, and something very large that is putting them out. Between one blow and the next there is time to think of friends.",
-      "Zwölf Lampen in einer Halle unter dem Hügel, und etwas sehr Großes löscht sie aus. Zwischen zwei Hieben bleibt Zeit, an Freunde zu denken."), ("2 min 58 s", "2 Min. 58 Sek.")),
+      "Zwölf Lampen in einer Halle unter dem Hügel, und etwas sehr Großes löscht sie aus. Zwischen zwei Hieben bleibt Zeit, an Freunde zu denken."), ("2 min 53 s", "2 Min. 53 Sek.")),
     ("wolfwood-teaser", ("Destiny of Valendhar: First Chapter Teaser", "Destiny of Valendhar: Teaser zum ersten Kapitel"),
      ("A paladin, a ranger and three wolves on a forest path. The wolves are not the worst of it.",
       "Eine Paladinin, eine Waldläuferin und drei Wölfe auf einem Waldweg. Die Wölfe sind nicht das Schlimmste."), ("1 min 15 s", "1 Min. 15 Sek.")),
