@@ -397,16 +397,11 @@ def road(ctx):
      "the road. Best with other players.",
      "Vier Abschnitte voller Hallen, eine Brücke über einen Abgrund, drei Zwischenbosse, eine runde Bosskammer und ein Tunnel zurück "
      "zur Straße. Am besten mit anderen Spielern."),
-    ("It is the tomb of Ulfar, who carried a shield beside the hero Arcadhos 1,700 years ago. The halls are far too high for humans, because "
-     "they were built for somebody who could fly. The people he had helped to free swore to keep his lamps burning and called themselves the "
-     "Wolf Vigil. Today nobody remembers them, but their dead still stand guard.",
-     "Es ist das Grab von Ulfar, der vor 1.700 Jahren neben dem Helden Arcadhos den Schild trug. Die Hallen sind viel zu hoch für Menschen, "
-     "denn sie wurden für jemanden gebaut, der fliegen konnte. Die Leute, die er mit befreit hatte, schworen, seine Lampen am Brennen zu "
-     "halten, und nannten sich die Wolfswacht. Heute erinnert sich niemand mehr an sie, aber ihre Toten halten noch immer Wache.")],
+    ("It is the tomb of Ulfar, who carried a shield beside a hero 1,700 years ago. His lamps should have gone out long ago.",
+     "Es ist das Grab von Ulfar, der vor 1.700 Jahren neben einem Helden den Schild trug. Seine Lampen hätten längst ausgehen müssen.")],
+    extra=f'<p><a class="text-link" href="{ctx.url("world/barrow.html")}">{t("Go into the barrow", "Ins Hügelgrab gehen")}</a></p>',
     flip=True)}
 </div>
-{mini_bosses(ctx)}
-{barrow(ctx)}
 {road_end(ctx)}""")
 
 
@@ -418,65 +413,85 @@ def road_end(ctx):
     return f'<h2 style="margin-top:72px">{ctx.t("Where the road ends", "Wo die Straße endet")}</h2>{pics}' if pics else ""
 
 
-def mini_bosses(ctx):
-    """The three mini bosses on the way to the Warden; story in _Docs/Story/Compiled/25_Characters.md, Part B (24 Dec 2026)."""
+def barrow_pics(ctx, *items):
+    return shots(ctx, [*items], style="margin:-32px 0 88px")
+
+
+def barrow_page(ctx):
+    """The dungeon, in the order you walk it. Mini bosses: _Docs/Story/Compiled/25_Characters.md, Part B; rooms: _Docs/15 (29 Dec 2026)."""
     t = ctx.t
-    k = ("On the way to the Warden", "Auf dem Weg zum Wächter")
     when = ("About 270 years ago", "Vor etwa 270 Jahren")
-    night = [
-        ("One night a hired company came up the hill road. They wanted the amber in hundreds of lamps. The huntsman of the Wolf Vigil blew his "
-         "horn, and a hundred people from Elmara and the farms came running. The company did not get in. None of the hundred went home.",
-         "Eines Nachts kam eine angeheuerte Kompanie die Hügelstraße herauf. Sie wollte den Bernstein aus Hunderten von Lampen. Der Jäger der "
-         "Wolfswacht blies sein Horn, und hundert Menschen aus Elmara und von den Höfen kamen gerannt. Die Kompanie kam nicht hinein. Von den "
-         "hundert ging keiner nach Hause.")]
-    winter = [
-        ("One keeper was left. She carved every name into the wall and kept the lamps burning alone for one winter. Then the oil ran out, and "
-         "that was the end of the Vigil. All of them still do their duty, and all of them do it wrong.",
-         "Eine Hüterin blieb übrig. Sie ritzte jeden Namen in die Wand und hielt die Lampen einen Winter lang allein am Brennen. Dann ging das "
-         "Öl aus, und das war das Ende der Wolfswacht. Sie alle tun noch immer ihre Pflicht, und sie alle tun sie falsch.")]
-    if ctx.has("STORY-HORN"):
-        past = (feature(ctx, "STORY-HORN", when, ("The night of the horn", "Die Nacht des Horns"), night)
-                + feature(ctx, "STORY-LAMPS", ("The winter after it", "Der Winter danach"), ("One keeper left", "Eine Hüterin bleibt"), winter, flip=True))
-    else:
-        past = feature(ctx, "STORY-LAMPS", when, ("The night and the winter", "Die Nacht und der Winter"), night + winter, flip=True)
-    return (f'<h2 style="margin-top:72px;margin-bottom:28px">{t("The horn, the hundred and the names", "Das Horn, die Hundert und die Namen")}</h2>'
-            + past
-            + feature(ctx, "DG-GERWIN" if ctx.has("DG-GERWIN") else "EN-10-P", k, ("Garrick the Huntsman", "Garrick der Jäger"), [
-                ("He blew his horn that night until it broke. Now he lies by the door with his hounds Griff, Hask and old True in the arches "
-                 "around him, and guards the way in. He does not know that what he fears is already inside.",
-                 "In jener Nacht blies er sein Horn, bis es zerbrach. Jetzt liegt er an der Tür, in den Bögen um ihn herum seine Hunde Griff, "
-                 "Hask und der alte True, und bewacht den Eingang. Er weiß nicht, dass das, wovor er sich fürchtet, längst drinnen ist.")])
-            + feature(ctx, "DG-COLOSSUS" if ctx.has("DG-COLOSSUS") else "EN-11-P", k, ("The Bone Colossus", "Der Knochenkoloss"), [
-                ("A hundred people answered a horn one night, and none of them went home. Their bones were laid in one place, because no one "
-                 "could tell them apart. Something in the dark has picked them all up at once.",
-                 "Hundert Menschen folgten eines Nachts einem Horn, und keiner von ihnen kam nach Hause. Ihre Gebeine wurden an einem Ort "
-                 "bestattet, weil niemand sie mehr auseinanderhalten konnte. Etwas im Dunkeln hat sie alle auf einmal aufgehoben.")], flip=True)
-            + feature(ctx, "DG-MARGARETHE" if ctx.has("DG-MARGARETHE") else "EN-12-P", k, ("Margery Venn, the Last Keeper", "Margery Venn, die letzte Hüterin"), [
-                ("The last name on the altar of the Wolf Vigil. Margery was a weaver from Elmara, and she knew every name on the walls by heart. "
-                 "Once she kept the lamps. Now she puts them out, one after another.",
-                 "Der letzte Name auf dem Altar der Wolfswacht. Margery war eine Weberin aus Elmara und kannte jeden Namen an den Wänden auswendig. "
-                 "Einst hütete sie die Lampen. Jetzt löscht sie sie, eine nach der anderen.")]))
+    return section(f"""
+<div class="intro" style="margin-bottom:80px">
+  <div class="prose">
+    <p class="big">{t("After dark the merchant's cart cannot get past the hill, and it cannot go back. Between the stones pale figures are coming down, slowly, one behind another, as if to church.",
+                      "Nach Einbruch der Dunkelheit kommt der Händlerkarren nicht am Hügel vorbei, und zurück kann er auch nicht. Zwischen den Steinen kommen blasse Gestalten herunter, langsam, eine hinter der anderen, wie auf dem Weg zur Kirche.")}</p>
+    <p>{t("It is the tomb of Ulfar, who carried a shield beside the hero Arcadhos 1,700 years ago. The halls are far too high for humans, because "
+          "they were built for somebody who could fly. The people he had helped to free swore to keep his lamps burning and called themselves the "
+          "Wolf Vigil. Today nobody remembers them, but their dead still stand guard.",
+          "Es ist das Grab von Ulfar, der vor 1.700 Jahren neben dem Helden Arcadhos den Schild trug. Die Hallen sind viel zu hoch für Menschen, "
+          "denn sie wurden für jemanden gebaut, der fliegen konnte. Die Leute, die er mit befreit hatte, schworen, seine Lampen am Brennen zu "
+          "halten, und nannten sich die Wolfswacht. Heute erinnert sich niemand mehr an sie, aber ihre Toten halten noch immer Wache.")}</p>
+  </div>
+  {facts(ctx, [
+      (("Where", "Wo"), ("Under a hill on the road to Illyron", "Unter einem Hügel an der Straße nach Illyron")),
+      (("Players", "Spieler"), ("1 to 4; companions fill the empty places", "1 bis 4, Gefährten füllen freie Plätze")),
+      (("Level", "Stufe"), ("8 to 10", "8 bis 10")),
+      (("Bosses", "Bosse"), ("Three mini bosses and the Barrow Warden", "Drei Zwischenbosse und der Hügelgrabwächter")),
+      (("Time", "Dauer"), ("About 35 minutes the first time", "Etwa 35 Minuten beim ersten Mal")),
+  ])}
+</div>
+<h2 style="margin-bottom:28px">{t("The horn, the hundred and the names", "Das Horn, die Hundert und die Namen")}</h2>
+{feature(ctx, "STORY-HORN" if ctx.has("STORY-HORN") else "STORY-LAMPS", when, ("The night of the horn", "Die Nacht des Horns"), [
+    ("One night a hired company came up the hill road. They wanted the amber in hundreds of lamps. The huntsman of the Wolf Vigil blew his "
+     "horn, and a hundred people from Elmara and the farms came running. The company did not get in. None of the hundred went home.",
+     "Eines Nachts kam eine angeheuerte Kompanie die Hügelstraße herauf. Sie wollte den Bernstein aus Hunderten von Lampen. Der Jäger der "
+     "Wolfswacht blies sein Horn, und hundert Menschen aus Elmara und von den Höfen kamen gerannt. Die Kompanie kam nicht hinein. Von den "
+     "hundert ging keiner nach Hause.")])}
+{feature(ctx, "STORY-LAMPS", ("The winter after it", "Der Winter danach"), ("One keeper left", "Eine Hüterin bleibt"), [
+    ("One keeper was left. She carved every name into the wall and kept the lamps burning alone for one winter. Then the oil ran out, and "
+     "that was the end of the Vigil. All of them still do their duty, and all of them do it wrong.",
+     "Eine Hüterin blieb übrig. Sie ritzte jeden Namen in die Wand und hielt die Lampen einen Winter lang allein am Brennen. Dann ging das "
+     "Öl aus, und das war das Ende der Wolfswacht. Sie alle tun noch immer ihre Pflicht, und sie alle tun sie falsch.")], flip=True)}
 
-
-def barrow(ctx):
-    t = ctx.t
-    rooms = [(i, t(*c)) for i, c in [
-        ("DG-02", ("The first pack, in the entrance hall", "Das erste Rudel in der Eingangshalle")),
-        ("DG-03", ("The bridge: skeleton archers and a bone wolf over the chasm", "Die Brücke: Skelettbogenschützen und ein Knochenwolf über dem Abgrund")),
-        ("DG-07", ("The Wolf Vigil's altar, and a sealed door that starts to open", "Der Altar der Wolfswacht und eine versiegelte Tür, die sich öffnet")),
-        ("DG-04", ("The Barrow Warden wakes: step out of the line of its blow", "Der Hügelgrabwächter erwacht: Raus aus der Bahn seines Hiebs")),
-        ("DG-05", ("Phase two: the wolf spirit breaks free", "Phase zwei: Der Wolfsgeist bricht hervor")),
-        ("DG-06", ("Back into the light, out through the tunnel to the road", "Zurück ins Licht, durch den Tunnel hinaus zur Straße")),
-    ] if ctx.has(i)]
-    if not rooms:
-        return ""
-    lede = t("Past the bridge and the vigil chamber waits the Barrow Warden: an old guardian's body, and something else that wears it. "
-             "Halfway through the fight the armour cracks and what is inside breaks free.",
-             "Hinter der Brücke und der Kammer der Wolfswacht wartet der Hügelgrabwächter: der Körper eines alten Wächters und etwas "
-             "anderes, das ihn trägt. Mitten im Kampf bricht die Rüstung auf, und was in ihr steckt, kommt frei.")
-    return (f'<h2 style="margin-top:72px">{t("Inside the barrow", "Im Hügelgrab")}</h2>'
-            f'<p class="lede" style="margin-bottom:28px">{lede}</p>'
-            + ctx.gallery(rooms, "gallery-3 gallery-169"))
+<h2 style="margin-top:72px;margin-bottom:28px">{t("The way down", "Der Weg hinunter")}</h2>
+{feature(ctx, "DG-GERWIN", ("The upper barrow", "Das obere Grab"), ("Garrick the Huntsman", "Garrick der Jäger"), [
+    ("The door is wide enough to ride a house through. Behind it the dead climb out of the walls, slowly at first.",
+     "Durch die Tür könnte man ein ganzes Haus reiten. Dahinter steigen die Toten aus den Wänden, langsam zuerst."),
+    ("Garrick blew his horn that night until it broke. Now he lies by the door with his hounds Griff, Hask and old True in the arches "
+     "around him, and guards the way in. He does not know that what he fears is already inside.",
+     "In jener Nacht blies Garrick sein Horn, bis es zerbrach. Jetzt liegt er an der Tür, in den Bögen um ihn herum seine Hunde Griff, "
+     "Hask und der alte True, und bewacht den Eingang. Er weiß nicht, dass das, wovor er sich fürchtet, längst drinnen ist.")])}
+{barrow_pics(ctx, ("DG-02", ("The first pack, in the entrance hall", "Das erste Rudel in der Eingangshalle")),
+             ("TOMB-KENNEL", ("He lets the hounds loose", "Er lässt die Hunde los")))}
+{feature(ctx, "DG-COLOSSUS", ("The chasm", "Der Abgrund"), ("The Bone Colossus", "Der Knochenkoloss"), [
+    ("Stairs lead down to a chasm where dead lamps hang on long chains, and a bridge without a railing leads across it.",
+     "Eine Treppe führt hinunter zu einem Abgrund, in dem erloschene Lampen an langen Ketten hängen, und eine Brücke ohne Geländer führt hinüber."),
+    ("A hundred people answered a horn one night, and none of them went home. Their bones were laid in one place, because no one "
+     "could tell them apart. Something in the dark has picked them all up at once.",
+     "Hundert Menschen folgten eines Nachts einem Horn, und keiner von ihnen kam nach Hause. Ihre Gebeine wurden an einem Ort "
+     "bestattet, weil niemand sie mehr auseinanderhalten konnte. Etwas im Dunkeln hat sie alle auf einmal aufgehoben.")], flip=True)}
+{barrow_pics(ctx, ("TOMB-LEDGE", ("The ledge path, and a chain at the right moment", "Der Pfad am Abgrund, und eine Kette im richtigen Moment")),
+             ("DG-03", ("The bridge: skeleton archers and a bone wolf over the chasm", "Die Brücke: Skelettbogenschützen und ein Knochenwolf über dem Abgrund")))}
+{feature(ctx, "DG-MARGARETHE", ("The vigil halls", "Die Hallen der Wolfswacht"), ("Margery Venn, the Last Keeper", "Margery Venn, die letzte Hüterin"), [
+    ("Here the keepers lived, in small cells beside the long hall of lamps. Their oath still stands on the oldest wall.",
+     "Hier lebten die Hüter, in kleinen Kammern neben der langen Lampenhalle. An der ältesten Wand steht noch ihr Schwur."),
+    ("Margery's is the last name on the altar. She was a weaver from Elmara, and she knew every name on the walls by heart. "
+     "Once she kept the lamps. Now she puts them out, one after another.",
+     "Margerys Name ist der letzte auf dem Altar. Sie war eine Weberin aus Elmara und kannte jeden Namen an den Wänden auswendig. "
+     "Einst hütete sie die Lampen. Jetzt löscht sie sie, eine nach der anderen.")])}
+{barrow_pics(ctx, ("TOMB-LAMPS", ("The lamp hall, and what drifts between the lamps", "Die Lampenhalle, und was zwischen den Lampen schwebt")),
+             ("DG-07", ("The Wolf Vigil's altar, and a sealed door that starts to open", "Der Altar der Wolfswacht und eine versiegelte Tür, die sich öffnet")))}
+{feature(ctx, "DG-04", ("The last chamber", "Die letzte Kammer"), ("The Barrow Warden", "Der Hügelgrabwächter"), [
+    ("Behind the sealed door waits an old guardian's body, and something else that wears it. Step out of the line of its blow. Halfway through the fight the "
+     "armour cracks, and what is inside breaks free.",
+     "Hinter der versiegelten Tür wartet der Körper eines alten Wächters und etwas anderes, das ihn trägt. Geh aus der Bahn seines Hiebs. Mitten im "
+     "Kampf bricht die Rüstung auf, und was in ihr steckt, kommt frei."),
+    ("One lamp after another goes out while you fight. Stay near the ones that still burn.",
+     "Während ihr kämpft, geht eine Lampe nach der anderen aus. Bleibt bei denen, die noch brennen.")], flip=True)}
+{barrow_pics(ctx, ("DG-05", ("Phase two: the wolf spirit breaks free", "Phase zwei: Der Wolfsgeist bricht hervor")),
+             ("DG-06", ("Back into the light, out through the tunnel to the road", "Zurück ins Licht, durch den Tunnel hinaus zur Straße")))}
+""")
 
 
 def two_winters(ctx):
@@ -688,4 +703,8 @@ PAGES = {
         lede=("A cart to guard, an ambush, a tomb under a hill, and a city at the end.",
               "Ein Karren zum Beschützen, ein Hinterhalt, ein Grab unter einem Hügel und am Ende eine Stadt."),
         banner=["RD-03", "VW-08"], body=road),
+    "world/barrow.html": dict(night=True,
+        title=("The Wolf's Barrow", "Das Wolfsgrab"), kicker=("Dungeon", "Verlies"),
+        lede=("A tomb with a door for giants, and four stretches of dark behind it.", "Ein Grab mit einer Tür für Riesen, und dahinter vier Abschnitte Dunkelheit."),
+        banner=["TOMB-DOOR", "DG-01"], body=barrow_page),
 }

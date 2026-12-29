@@ -5,27 +5,35 @@ WOOD = '<div class="wood" aria-hidden="true"></div>'   # the line of spruces eve
 
 # The journey, Rune Portal to watchtower. Shared with pages/journey.py so the two never drift apart.
 ACTS = [
-    (("Act 0", "Akt 0"), ("The Rune Portal", "Das Runenportal"),
+    (("Act 0", "Akt 0"), ("The last cart", "Der letzte Karren"),
+     ("They only want the horse.", "Sie wollen nur das Pferd."), ""),
+    (("Act 1", "Akt 1"), ("The Rune Portal", "Das Runenportal"),
      ("The stone hums. The road leads north.", "Der Stein summt. Die Straße führt nach Norden."), ""),
-    (("Act 1", "Akt 1"), ("The Watch House", "Das Wachhaus"),
+    (("Act 2", "Akt 2"), ("The Watch House", "Das Wachhaus"),
      ("Captain Roland has a task, and not enough people.", "Hauptmann Roland hat eine Aufgabe und zu wenig Leute."), ""),
-    (("Act 2", "Akt 2"), ("Choose your path", "Wähle deinen Weg"),
+    (("Act 3", "Akt 3"), ("Choose your path", "Wähle deinen Weg"),
      ("Steel, bow, spring water or flame.", "Stahl, Bogen, Quellwasser oder Flamme."), ""),
-    (("Act 3", "Akt 3"), ("The training grounds", "Die Übungsplätze"),
+    (("Act 4", "Akt 4"), ("The training grounds", "Die Übungsplätze"),
      ("The dummy does not hit back. Yet.", "Die Puppe schlägt nicht zurück. Noch nicht."), ""),
-    (("Act 4", "Akt 4"), ("The forest edge", "Der Waldrand"),
+    (("Act 5", "Akt 5"), ("The forest edge", "Der Waldrand"),
      ("Silverleaf grows where the birches thin out.", "Silberblatt wächst dort, wo die Birken lichter werden."), ""),
-    (("Act 5", "Akt 5"), ("The pack", "Das Rudel"),
+    (("Act 6", "Akt 6"), ("The closed gate", "Das geschlossene Tor"),
+     ("Five children on a cart, and nobody at the reins.", "Fünf Kinder auf einem Karren, und niemand hält die Zügel."), ""),
+    (("Act 7", "Akt 7"), ("The night on the wall", "Die Nacht auf der Mauer"),
+     ("Four guilds, one wall, twelve lamps.", "Vier Gilden, eine Mauer, zwölf Lampen."), "boss"),
+    (("Act 8", "Akt 8"), ("The pack", "Das Rudel"),
      ("Grey shapes between the beeches.", "Graue Schatten zwischen den Buchen."), ""),
-    (("Act 6", "Akt 6"), ("Town life", "Stadtleben"),
+    (("Act 9", "Akt 9"), ("Town life", "Stadtleben"),
      ("Pelts for iron, iron for bracers.", "Felle gegen Eisen, Eisen für Armschienen."), ""),
-    (("Act 7", "Akt 7"), ("The Alpha", "Der Alpha"),
+    (("Act 10", "Akt 10"), ("The Alpha", "Der Alpha"),
      ("Bigger than the stories said.", "Größer, als die Geschichten erzählten."), "boss"),
-    (("Act 8", "Akt 8"), ("The road to Illyron", "Die Straße nach Illyron"),
+    (("Act 11", "Akt 11"), ("The dragon", "Der Drache"),
+     ("Somebody has to count to nine.", "Jemand muss bis neun zählen."), "boss"),
+    (("Act 12", "Akt 12"), ("The road to Illyron", "Die Straße nach Illyron"),
      ("One merchant's cart, and one already overturned.", "Ein Händlerkarren, und einer, der schon umgestürzt ist."), ""),
-    (("Act 9", "Akt 9"), ("Beneath the hill", "Unter dem Hügel"),
+    (("Act 13", "Akt 13"), ("Beneath the hill", "Unter dem Hügel"),
      ("Old stone, and something older behind it.", "Alter Stein, und dahinter etwas noch Älteres."), ""),
-    (("Act 10", "Akt 10"), ("The Southbank Watchtower", "Der Wachturm am Südufer"),
+    (("Act 14", "Akt 14"), ("The Southbank Watchtower", "Der Wachturm am Südufer"),
      ("Illyron below, and the end of the vertical slice.", "Unten liegt Illyron, und hier endet die Vertical Slice."), "end"),
 ]
 
@@ -251,8 +259,8 @@ def body(ctx):
       <div>
         
         <h2>{t("From the Rune Portal to the Southbank Watchtower", "Vom Runenportal bis zum Wachturm am Südufer")}</h2>
-        <p>{t("Eleven stops on one road. Each one teaches something new, from the first step to a boss fight and a dungeon.",
-              "Elf Stationen auf einer Straße. Jede bringt dir etwas Neues bei, vom ersten Schritt bis zum Bosskampf und zum Verlies.")}</p>
+        <p>{t("Fifteen stops on one road. Each one teaches something new, from the first step to a boss fight and a dungeon.",
+              "Fünfzehn Stationen auf einer Straße. Jede bringt dir etwas Neues bei, vom ersten Schritt bis zum Bosskampf und zum Verlies.")}</p>
       </div>
       {ctx.figure("TD-04", alt=t("Painted map of the Wolfwood", "Gemalte Karte des Wolfwoods"))}
     </div>

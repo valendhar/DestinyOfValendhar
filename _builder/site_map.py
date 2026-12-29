@@ -17,7 +17,10 @@ NAV = [
     (("The Journey", "Die Reise"), "journey/index.html", [
         (("From Portal to Watchtower", "Vom Portal zum Wachturm"), "journey/index.html", []),
         (("The Quest Chain", "Die Questreihe"), "journey/quests.html", []),
+        (("The Last Cart", "Der letzte Karren"), "journey/the-last-cart.html", []),
+        (("One Gate, One Night", "Ein Tor, eine Nacht"), "journey/the-closed-gate.html", []),
         (("The Alpha", "Der Alpha"), "journey/the-alpha.html", []),
+        (("The Dragon", "Der Drache"), "journey/the-dragon.html", []),
     ]),
     (("World", "Welt"), "world/index.html", [
         (("Valendhar", "Valendhar"), "world/index.html", []),
@@ -25,6 +28,7 @@ NAV = [
         (("Elmara", "Elmara"), "world/elmara.html", []),
         (("The Wolfwood", "Der Wolfwood"), "world/wolfwood.html", []),
         (("The Road to Illyron", "Die Straße nach Illyron"), "world/road.html", []),
+        (("The Wolf's Barrow", "Das Wolfsgrab"), "world/barrow.html", []),
     ]),
     (("Characters", "Figuren"), "characters/index.html", [
         (("People of Elmara", "Die Leute von Elmara"), "characters/index.html", []),
@@ -65,6 +69,8 @@ PAGE_PIC = {
     "game/index.html": ["GAME-WORLD", "KA-01"], "game/combat.html": ["CO-02", "KA-07"], "game/jobs.html": ["HOME-GUILDS", "VW-04"],
     "game/town-life.html": ["TOWNLIFE-BANNER", "KA-02"],
     "journey/index.html": ["JOURNEY-BANNER", "KA-03"], "journey/quests.html": ["SD-01", "VW-02"], "journey/the-alpha.html": ["ACT-CR-02", "KA-07"],
+    "journey/the-last-cart.html": ["ACT-CART-RIDE"], "journey/the-closed-gate.html": ["STORY-S06", "PLACE-L04"], "journey/the-dragon.html": ["ACT-DRAGON-SAWMILL"],
+    "world/barrow.html": ["DK-04", "DG-01"],
     "world/index.html": ["WORLD-BANNER"], "world/story.html": ["STORY-S13", "STORY-LAMPS"], "world/elmara.html": ["DAY-NIGHT", "KA-08"],
     "world/wolfwood.html": ["SD-03", "KA-06"], "world/road.html": ["RD-03", "VW-08"],
     "characters/index.html": ["PEOPLE-BANNER", "KA-02"], "characters/creatures.html": ["CREATURES-BANNER", "KA-05"],

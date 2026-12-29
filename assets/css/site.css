@@ -820,3 +820,36 @@ main { display: flow-root; }
 .film p { margin: 0; max-width: 62ch; text-wrap: pretty; }
 .film-length { position: absolute; right: 0; top: 24px; color: var(--soft); }
 @media (max-width: 860px) { .films { grid-template-columns: minmax(0, 1fr); } }
+/* ---------- four guilds, four finds (One Gate, One Night) ---------- */
+@media (min-width: 1001px) { .modes-4 .modes { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 1000px) and (min-width: 641px) { .modes-4 .modes { grid-template-columns: 1fr 1fr; } }
+
+/* what is said at the gate, beside what is happening there */
+.gate-talk { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: center; margin: 0 0 88px; }
+@media (max-width: 1000px) { .gate-talk { grid-template-columns: 1fr; gap: 28px; } }
+.quest-stop .feature { margin-bottom: 72px; }
+
+/* ---------- the children's game on the dragon page: chalk on slate, four lamps, a count to nine ---------- */
+.nine-field { position: relative; aspect-ratio: 2 / 1; border-radius: 6px; overflow: hidden; background: #1C2029;
+  background-image: radial-gradient(60% 80% at 50% 50%, rgba(140, 150, 180, .13), transparent 75%), linear-gradient(103deg, transparent 49.6%, rgba(0, 0, 0, .35) 49.8% 50.1%, transparent 50.3%), linear-gradient(2deg, transparent 47.4%, rgba(0, 0, 0, .3) 47.7% 48.1%, transparent 48.4%); }
+.nine-field::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 40%, #E2603A, #7A1F1C 75%); }
+.nine.is-fire .nine-field::after { opacity: .62; transition: opacity .12s; }
+.nine-wings { position: absolute; inset: 12% 24% auto; width: 52%; fill: none; stroke: #DCE3F2; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 9 1.6 15 2; opacity: .5; }
+.nine-count { position: absolute; left: 50%; top: 50%; translate: -50% -42%; font: 400 clamp(3.6rem, 11vw, 8rem)/1 var(--display); color: #F4F6FC; }
+.nine-lamp { position: absolute; z-index: 2; width: 19%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; cursor: pointer; translate: -50% -50%;
+  background: radial-gradient(circle, #FFE9B4, #F7BE5C 34%, rgba(242, 169, 59, .5) 62%, rgba(242, 169, 59, .12) 71%); transition: background-color .2s, opacity .3s; }
+.nine-lamp svg { display: block; width: 100%; fill: none; stroke: #FBE6BC; stroke-width: 2.6; stroke-dasharray: 21 1.4 9 1; stroke-linecap: round; }
+.nine-lamp:hover { background-color: rgba(242, 169, 59, .25); }
+.nine-lamp[data-k="0"], .nine-you[data-at="0"] { left: 14%; top: 26%; } .nine-lamp[data-k="1"], .nine-you[data-at="1"] { left: 86%; top: 26%; }
+.nine-lamp[data-k="2"], .nine-you[data-at="2"] { left: 14%; top: 75%; } .nine-lamp[data-k="3"], .nine-you[data-at="3"] { left: 86%; top: 75%; }
+.nine-lamp.is-out { background: none; cursor: default; opacity: .3; } .nine-lamp.is-out svg { stroke: #9FA8BF; }
+.nine-you { position: absolute; z-index: 3; left: 50%; top: 86%; width: 22px; height: 22px; translate: -50% -50%; rotate: 45deg; pointer-events: none; background: var(--rune); border: 3px solid #0F1626; box-shadow: 0 0 0 2px var(--rune), 0 0 18px rgba(127, 227, 234, .8);
+  transition: left .28s ease-out, top .28s ease-out; }
+.nine-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; margin-top: 18px; min-height: 60px; }
+.nine-say { margin: 0; font: 400 1.25rem/1.35 var(--display); color: var(--head); }
+.nine-go { flex: none; border: 0; background: none; cursor: pointer; }
+.nine-go[disabled] { visibility: hidden; }
+@media (max-width: 640px) { .nine-field { aspect-ratio: 1; } .nine-lamp { width: 33%; } .nine-wings { inset: 34% 12% auto; width: 76%; } .nine-bar { flex-direction: column; align-items: flex-start; }
+  .nine-lamp[data-k="0"], .nine-you[data-at="0"], .nine-lamp[data-k="2"], .nine-you[data-at="2"] { left: 20%; } .nine-lamp[data-k="1"], .nine-you[data-at="1"], .nine-lamp[data-k="3"], .nine-you[data-at="3"] { left: 80%; }
+  .nine-lamp[data-k="0"], .nine-you[data-at="0"], .nine-lamp[data-k="1"], .nine-you[data-at="1"] { top: 20%; } .nine-lamp[data-k="2"], .nine-you[data-at="2"], .nine-lamp[data-k="3"], .nine-you[data-at="3"] { top: 80%; } .nine-you { top: 74%; } }
+@media (prefers-reduced-motion: reduce) { .nine-you, .nine.is-fire .nine-field::after { transition: none; } .nine.is-fire .nine-field::after { opacity: .3; } }

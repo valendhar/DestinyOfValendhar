@@ -582,3 +582,50 @@
   document.addEventListener("contextmenu", e => { if (onImage(e.target)) e.preventDefault(); });
   document.addEventListener("dragstart", e => { if (e.target && e.target.tagName === "IMG") e.preventDefault(); });
 })();
+
+/* The children's game "Dragon" (journey/the-dragon.html): stand in a lamp at nine. Each round the lamp you stand in goes out while the count is running,
+   a little later every time, until only one is left. */
+(function () {
+  const box = document.querySelector(".nine");
+  if (!box) return;
+  const lamps = [...box.querySelectorAll(".nine-lamp")], you = box.querySelector(".nine-you"), count = box.querySelector(".nine-count");
+  const say = box.querySelector(".nine-say"), go = box.querySelector(".nine-go"), text = box.dataset;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1.5 : 1;
+  const ROUNDS = [{ step: 720, out: 4 }, { step: 640, out: 5 }, { step: 560, out: 6 }];
+  let at = -1, running = false;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const lit = k => k >= 0 && !lamps[k].classList.contains("is-out");
+  function stand(k) { at = k; if (k < 0) delete you.dataset.at; else you.dataset.at = k; }
+  function putOut(k) { lamps[k].classList.add("is-out"); lamps[k].setAttribute("aria-disabled", "true"); }
+  lamps.forEach((l, k) => l.addEventListener("click", () => { if (lit(k)) stand(k); }));
+  async function play() {
+    if (running) return;
+    running = true; go.disabled = true;
+    lamps.forEach(l => { l.classList.remove("is-out"); l.removeAttribute("aria-disabled"); });
+    say.textContent = text.ready;
+    let won = true;
+    for (const round of ROUNDS) {
+      for (let n = 1; n <= 9; n++) {
+        count.textContent = n;
+        if (n === round.out) {
+          const left = lamps.map((_, k) => k).filter(lit);
+          putOut(lit(at) ? at : left[Math.floor(Math.random() * left.length)]);
+          say.textContent = lit(at) || at < 0 ? text.ready : text.out;
+        }
+        await wait(round.step * calm);
+      }
+      won = lit(at);
+      box.classList.add("is-fire");
+      await wait(420);
+      box.classList.remove("is-fire");
+      if (!won) break;
+      if (round !== ROUNDS[ROUNDS.length - 1]) { say.textContent = text.safe; count.textContent = ""; await wait(1100 * calm); }
+    }
+    say.textContent = won ? text.won : text.lost;
+    count.textContent = "";
+    go.textContent = text.again; go.disabled = false; running = false;
+    stand(won ? at : -1);
+  }
+  go.addEventListener("click", play);
+  box.hidden = false;
+})();
