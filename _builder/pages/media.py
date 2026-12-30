@@ -40,7 +40,7 @@ def media(ctx):
     shots = [(i, t(*c)) for i, c in SHOTS if ctx.has(i)]
     pictures = ctx.gallery(shots, "gallery-2 gallery-169") if shots else (
         f'<p class="lede">{t("Screenshots from the game will be here as soon as Elmara is ready to be seen.", "Screenshots aus dem Spiel gibt es hier, sobald Elmara sich sehen lassen kann.")}</p>')
-    return section(f"""<h2>{t("Videos", "Videos")}</h2>
+    return section(f"""<h2>{t("Trailers", "Trailer")}</h2>
 <div class="films{" films-one" if len(VIDEOS) == 1 else ""}">{"".join(video(ctx, *v) for v in VIDEOS)}</div>
 <h2 style="margin-top:88px">{t("Screenshots", "Screenshots")}</h2>
 {pictures}""")
@@ -49,6 +49,6 @@ def media(ctx):
 PAGES = {
     "media/index.html": dict(
         title=("Media", "Medien"), kicker=("Media", "Medien"),
-        lede=("Videos and screenshots.", "Videos und Screenshots."),
+        lede=("Trailers and screenshots.", "Trailer und Screenshots."),
         banner="KA-03", body=media),
 }
