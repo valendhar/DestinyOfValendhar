@@ -54,20 +54,20 @@ def _T(ctx, v):
 
 
 
-# ---- Christmas 2026: from 24 December 2026 to 6 January 2027 the hero shows the Christmas picture with falling snow.
+# ---- New Year 2027: to 6 January 2027 the hero shows the New Year card with falling snow (from 24 December on it was the Christmas picture, XMAS-2026).
 # The visitor's own date decides; outside these days, or without JavaScript, the front page stays as it is.
 # Remove this block, its CSS (.is-xmas) and the snow in site.js after 6 January 2027.
 # Test in the preview with ?season=xmas or ?season=off.
-XMAS_ID = "XMAS-2026"
+XMAS_ID = "NEWYEAR-2027"
 
 
 def _xmas(ctx, t):
     if not ctx.has(XMAS_ID):
         return ""
-    alt = t("Christmas night on the snowy market square of Elmara: Lyvara with her staff, Joren with two steaming mugs and Liora "
-            "with a lantern stand before the lit Christmas tree, under a carved board that says Merry Christmas.",
-            "Weihnachtsnacht auf dem verschneiten Marktplatz von Elmara: Lyvara mit ihrem Stab, Joren mit zwei dampfenden Bechern und "
-            "Liora mit einer Laterne stehen vor dem leuchtenden Weihnachtsbaum, unter einer geschnitzten Tafel mit den Worten Merry Christmas.")
+    alt = t("New Year's night on the snowy hill above Elmara: Joren, Evran, Liora and Lyvara stand close together with sparklers, over the "
+            "lit town there are fireworks, one of them in the shape of a howling wolf, and the sky says Happy New Year 2027.",
+            "Neujahrsnacht auf dem verschneiten Hügel über Elmara: Joren, Evran, Liora und Lyvara stehen mit Wunderkerzen dicht beisammen, "
+            "über der hell erleuchteten Stadt steigt Feuerwerk auf, eines davon in Gestalt eines heulenden Wolfs, und am Himmel steht Happy New Year 2027.")
     src = ctx.img_src(XMAS_ID, "full")
     return ("<script>(function(){var q=/[?&]season=(xmas|off)/.exec(location.search),n=new Date(),"
             "d=n.getFullYear()*10000+(n.getMonth()+1)*100+n.getDate(),"
