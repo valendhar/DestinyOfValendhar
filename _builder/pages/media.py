@@ -13,9 +13,6 @@ from components import section
 
 # file name without ending, title, one line, length
 VIDEOS = [
-    ("channel-reboot-trailer", ("Channel Reboot Trailer", "Channel Reboot Trailer"),
-     ("This is how I build my game, with AI as my teammate. Everything starts as a grey box, and the channel starts again in Q1 2027.",
-      "So baue ich mein Spiel, mit KI als Teammitglied. Alles beginnt mit grauen Klötzen, und im ersten Quartal 2027 geht es auf dem Kanal wieder los."), ("1 min 20 s", "1 Min. 20 Sek.")),
     ("story-trailer", ("Destiny of Valendhar: First Chapter Story Trailer", "Destiny of Valendhar: Story-Trailer zum ersten Kapitel"),
      ("Twelve lamps in a hall under the hill, and something very large that is putting them out. Between one blow and the next there is time to think of friends.",
       "Zwölf Lampen in einer Halle unter dem Hügel, und etwas sehr Großes löscht sie aus. Zwischen zwei Hieben bleibt Zeit, an Freunde zu denken."), ("2 min 53 s", "2 Min. 53 Sek.")),
