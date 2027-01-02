@@ -864,9 +864,7 @@ def stub(title):
 
 
 MOVED = {"world/hayn.html": "world/elmara.html", "world/three-oaks.html": "world/elmara.html", "world/timberwatch.html": "world/elmara.html", "game/village-life.html": "game/town-life.html",
-         # the DevLog left the site on 1 Jan 2027
-         "devlog/index.html": "media/index.html", "devlog/greyboxing.html": "media/index.html", "devlog/dungeon.html": "media/index.html",
-         "devlog/gameplay.html": "media/index.html", "devlog/ui.html": "media/index.html", "devlog/bootcamp.html": "media/index.html",
+         "devlog/bootcamp.html": "devlog/gameplay.html",
          # the sheets left the site on 27 Dec 2026
          "concept/heroes.html": "game/jobs.html", "concept/gear.html": "game/jobs.html", "concept/people.html": "characters/index.html",
          "concept/creatures.html": "characters/creatures.html", "concept/props.html": "art/landmarks.html",

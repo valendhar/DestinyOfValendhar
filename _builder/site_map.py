@@ -40,6 +40,13 @@ NAV = [
         (("Views", "Ansichten"), "art/views.html", []),
         (("Interiors", "Innenräume"), "art/interiors.html", []),
     ]),
+    (("DevLog", "DevLog"), "devlog/index.html", [
+        (("Latest", "Neuestes"), "devlog/index.html", []),
+        (("Town greyboxing", "Greyboxing der Stadt"), "devlog/greyboxing.html", []),
+        (("Dungeon greyboxing", "Greyboxing der Verliese"), "devlog/dungeon.html", []),
+        (("Gameplay greyboxing", "Gameplay-Greyboxing"), "devlog/gameplay.html", []),
+        (("Interface", "Benutzeroberfläche"), "devlog/ui.html", []),
+    ]),
     (("Media", "Medien"), "media/index.html", []),
 ]
 
@@ -53,6 +60,7 @@ MENU = [
     (("Characters", "Figuren"), "characters/index.html", [(None, "Characters")]),
     (("Art", "Kunst"), "art/landmarks.html", [(None, "Art")]),
     (("Media", "Medien"), "media/index.html", []),
+    (("DevLog", "DevLog"), "devlog/index.html", [(None, "DevLog")]),
 ]
 
 # One picture per page, for the menu panels and the large link to the next page: first one that exists.
@@ -68,6 +76,8 @@ PAGE_PIC = {
     "characters/index.html": ["PEOPLE-BANNER", "KA-02"], "characters/creatures.html": ["CREATURES-BANNER", "KA-05"],
     "art/views.html": ["VW-02"], "art/interiors.html": ["IT-01"], "media/index.html": ["KA-03"],
     "art/landmarks.html": ["LAND-NORTHGATE", "DAY-EVENING"], "art/wolfwood.html": ["TOMB-WOLVES", "DK-04"],
+    "devlog/index.html": ["DL-69C90E95"], "devlog/greyboxing.html": ["DL-35B0E525"], "devlog/dungeon.html": ["DL-8E675D17"],
+    "devlog/gameplay.html": ["DL-6844CB63"], "devlog/ui.html": ["DL-4F529178"],
 }
 
 

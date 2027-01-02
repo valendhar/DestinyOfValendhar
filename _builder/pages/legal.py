@@ -20,7 +20,7 @@ DATA = dict(
     phone="",                   # optional
     vat_id="",                  # USt-IdNr., only if there is one (never the normal tax number)
     business_id="",             # Wirtschafts-IdNr., only if there is one
-    responsible=True,          # True: also name the person responsible for editorial content, § 18 Abs. 2 MStV
+    responsible=True,          # True: also name the person responsible for editorial content, § 18 Abs. 2 MStV (the DevLog could count as such)
 )
 READY = all(DATA[k].strip() for k in ("name", "street", "city", "email"))
 
@@ -41,7 +41,7 @@ def impressum(ctx):
     return section('<div class="legal">' + "".join(f"<h2>{h}</h2><p>{p}</p>" for h, p in out) + "</div>")
 
 
-CHECKED = ("1 January 2027", "1. Januar 2027")
+CHECKED = ("2 January 2027", "2. Januar 2027")
 
 # (heading, paragraphs), each text as (English, German)
 PRIVACY = [
@@ -49,8 +49,8 @@ PRIVACY = [
         ("{address}<br>Email: {mail}", "{address}<br>E-Mail: {mail}"),
     ]),
     (("In short", "Kurz gesagt"), [
-        ("This website has no accounts, no contact form, no advertising and no visitor statistics. I set no cookies. Data about you arises only when your browser loads the pages or when you write to me.",
-         "Diese Website hat keine Benutzerkonten, kein Kontaktformular, keine Werbung und keine Besucherstatistik. Ich setze keine Cookies. Daten über dich fallen nur an, wenn dein Browser die Seiten lädt oder wenn du mir schreibst."),
+        ("This website has no accounts, no contact form, no advertising and no visitor statistics. I set no cookies. Data about you arises only when your browser loads the pages, when you play a DevLog video, or when you write to me.",
+         "Diese Website hat keine Benutzerkonten, kein Kontaktformular, keine Werbung und keine Besucherstatistik. Ich setze keine Cookies. Daten über dich fallen nur an, wenn dein Browser die Seiten lädt, wenn du ein DevLog-Video abspielst oder wenn du mir schreibst."),
     ]),
     (("Hosting by GitHub", "Hosting bei GitHub"), [
         ("The website is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA, and GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Netherlands. When you open a page, your browser necessarily sends technical data such as your IP address, the page requested, the time and details of your browser. According to GitHub, the IP addresses of visitors are logged and stored for security purposes. I have no access to these logs.",
@@ -64,13 +64,17 @@ PRIVACY = [
         ("If you write me an email, I use your address and your message only to answer you. The legal basis is Art. 6 (1) (f) GDPR, or Art. 6 (1) (b) GDPR if it is about a contract. I delete the messages when the matter is settled and no law requires me to keep them.",
          "Wenn du mir eine E-Mail schreibst, verwende ich deine Adresse und deine Nachricht nur, um dir zu antworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO oder, wenn es um einen Vertrag geht, Art. 6 Abs. 1 lit. b DSGVO. Ich lösche die Nachrichten, wenn das Anliegen erledigt ist und keine gesetzliche Aufbewahrungspflicht besteht."),
     ]),
-    (("Videos, music, pictures and fonts", "Videos, Musik, Bilder und Schriften"), [
-        ("The videos on the Media page, the music and all pictures and fonts lie on this website itself. Nothing is loaded from other providers.",
-         "Die Videos auf der Medienseite, die Musik und alle Bilder und Schriften liegen auf dieser Website selbst. Von anderen Anbietern wird nichts geladen."),
+    (("DevLog videos from Loom", "DevLog-Videos von Loom"), [
+        ("The videos in the DevLog are stored with Loom, a service of the Atlassian group (Atlassian US, Inc., 350 Bush Street, Floor 13, San Francisco, CA 94104, USA). The player loads only after you have clicked \"Agree and play\". Your browser then connects to Loom and sends data such as your IP address, details of your browser and the video you watch. Loom may set cookies.",
+         "Die Videos im DevLog liegen bei Loom, einem Dienst der Atlassian-Gruppe (Atlassian US, Inc., 350 Bush Street, Floor 13, San Francisco, CA 94104, USA). Der Player lädt erst, nachdem du auf „Zustimmen und abspielen“ geklickt hast. Dann verbindet sich dein Browser mit Loom und überträgt Daten wie deine IP-Adresse, Angaben zu deinem Browser und das angesehene Video. Loom kann dabei Cookies setzen."),
+        ("The legal basis is your consent, Art. 6 (1) (a) GDPR and § 25 (1) TDDDG. It is remembered until you close the browser tab; closing the tab withdraws it for the future. What Loom has received by then is not undone by this. Data reaches the USA. Atlassian states that it takes part in the EU-U.S. Data Privacy Framework and uses the EU standard contractual clauses. More, also on storage periods, in the <a href=\"https://www.atlassian.com/legal/privacy-policy\" target=\"_blank\" rel=\"noopener\">Atlassian privacy policy</a>.",
+         "Rechtsgrundlage ist deine Einwilligung, Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG. Sie wird gemerkt, bis du den Browser-Tab schließt; mit dem Schließen widerrufst du sie für die Zukunft. Was Loom bis dahin erhalten hat, wird dadurch nicht rückgängig gemacht. Dabei gelangen Daten in die USA. Atlassian erklärt, am EU-U.S. Data Privacy Framework teilzunehmen und die EU-Standardvertragsklauseln zu verwenden. Mehr dazu, auch zur Speicherdauer, in der <a href=\"https://www.atlassian.com/legal/privacy-policy\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung von Atlassian</a>."),
+        ("The videos on the Media page, the music and all pictures and fonts lie on this website itself.",
+         "Die Videos auf der Medienseite, die Musik und alle Bilder und Schriften liegen auf dieser Website selbst."),
     ]),
     (("What is stored in your browser", "Was in deinem Browser gespeichert wird"), [
-        ("If you use these functions, the website remembers in your browser's local storage whether the music is on and which text size and colours you chose for reading. The place the music has reached is kept until you close the tab. Only if you click \"Count my places\" at the bottom of a page does it also remember which of its pages you have opened. \"Stop counting and delete the list\" in the same place ends this and deletes the list. All of this stays on your device and is never sent to me or anyone else. You can delete it at any time in your browser settings (website data).",
-         "Wenn du diese Funktionen benutzt, merkt sich die Website im lokalen Speicher deines Browsers, ob die Musik eingeschaltet ist und welche Schriftgröße und Farben du zum Lesen gewählt hast. Die Stelle, an der die Musik gerade ist, bleibt gespeichert, bis du den Tab schließt. Nur wenn du unten auf einer Seite auf „Meine Orte zählen“ klickst, merkt sie sich auch, welche ihrer Seiten du geöffnet hast. „Nicht mehr zählen und Liste löschen“ an derselben Stelle beendet das und löscht die Liste. All das bleibt auf deinem Gerät und wird weder an mich noch an andere gesendet. Du kannst es jederzeit in den Einstellungen deines Browsers löschen (Websitedaten)."),
+        ("If you use these functions, the website remembers in your browser's local storage whether the music is on and which text size and colours you chose for reading. The place the music has reached and your consent to the videos are kept until you close the tab. Only if you click \"Count my places\" at the bottom of a page does it also remember which of its pages you have opened. \"Stop counting and delete the list\" in the same place ends this and deletes the list. All of this stays on your device and is never sent to me or anyone else. You can delete it at any time in your browser settings (website data).",
+         "Wenn du diese Funktionen benutzt, merkt sich die Website im lokalen Speicher deines Browsers, ob die Musik eingeschaltet ist und welche Schriftgröße und Farben du zum Lesen gewählt hast. Die Stelle, an der die Musik gerade ist, und deine Zustimmung zu den Videos bleiben gespeichert, bis du den Tab schließt. Nur wenn du unten auf einer Seite auf „Meine Orte zählen“ klickst, merkt sie sich auch, welche ihrer Seiten du geöffnet hast. „Nicht mehr zählen und Liste löschen“ an derselben Stelle beendet das und löscht die Liste. All das bleibt auf deinem Gerät und wird weder an mich noch an andere gesendet. Du kannst es jederzeit in den Einstellungen deines Browsers löschen (Websitedaten)."),
         ("The legal basis for the list of places is your consent, § 25 (1) TDDDG. For the other settings it is § 25 (2) no. 2 TDDDG, because the functions you have chosen cannot work without them.",
          "Rechtsgrundlage für die Liste der Orte ist deine Einwilligung, § 25 Abs. 1 TDDDG. Für die übrigen Einstellungen ist es § 25 Abs. 2 Nr. 2 TDDDG, weil die von dir gewählten Funktionen ohne sie nicht arbeiten können."),
     ]),
