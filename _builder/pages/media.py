@@ -21,6 +21,13 @@ VIDEOS = [
       "Eine Paladinin, eine Waldläuferin und drei Wölfe auf einem Waldweg. Die Wölfe sind nicht das Schlimmste."), ("1 min 15 s", "1 Min. 15 Sek.")),
 ]
 
+# the same for videos about the making of the game; they stand under their own heading
+DEVLOG = [
+    ("devlog-showcase-1", ("DevLog Showcase 1", "DevLog Showcase 1"),
+     ("Everything starts as a grey box. Elmara grows from blocks to houses, and scenes from the game stand beside the same scenes as anime.",
+      "Alles beginnt mit einem grauen Klotz. Elmara wächst von Blöcken zu Häusern, und Szenen aus dem Spiel stehen neben denselben Szenen als Anime."), ("1 min 9 s", "1 Min. 9 Sek.")),
+]
+
 # picture id, caption. A screenshot that is not there yet is left out.
 SHOTS = []
 
@@ -39,6 +46,8 @@ def media(ctx):
         f'<p class="lede">{t("Screenshots from the game will be here as soon as Elmara is ready to be seen.", "Screenshots aus dem Spiel gibt es hier, sobald Elmara sich sehen lassen kann.")}</p>')
     return section(f"""<h2>{t("Trailers", "Trailer")}</h2>
 <div class="films{" films-one" if len(VIDEOS) == 1 else ""}">{"".join(video(ctx, *v) for v in VIDEOS)}</div>
+<h2 style="margin-top:88px">{t("DevLog", "DevLog")}</h2>
+<div class="films">{"".join(video(ctx, *v) for v in DEVLOG)}</div>
 <h2 style="margin-top:88px">{t("Screenshots", "Screenshots")}</h2>
 {pictures}""")
 
